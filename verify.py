@@ -1,0 +1,140 @@
+"""Check the finite entropy lemmas, maximal inequality and scalar bounds."""
+# Copyright 2026 Juan Soriano. SPDX-License-Identifier: Apache-2.0
+# Project led by Juan Soriano. Mathematics and code by OpenAI Codex (GPT-6).
+
+import argparse
+from pathlib import Path
+import re
+import subprocess
+import sys
+import tempfile
+
+ROOT = Path(__file__).resolve().parent
+AUDITS = {
+    "Audit": {
+        "Escape.hellinger",
+        "Escape.scalar",
+        "Escape.one_split",
+        "Escape.Tree.log_step",
+        "Escape.Tree.chain",
+        "Escape.Tree.total_cost",
+        "Escape.Tree.entropy_variation",
+        "Escape.excess_nonneg",
+        "Escape.excess_prefix",
+        "Escape.excess_attained",
+        "Escape.excessive_iff",
+        "Escape.maximal_budget",
+        "Escape.maximal",
+        "Escape.bessel_three",
+        "Escape.dilatation",
+        "Escape.strict_power",
+        "Escape.rate",
+        "Escape.local_gap",
+        "Escape.growth_gap",
+    }
+}
+AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
+
+
+def run(args, cwd=ROOT, success=True):
+    p = subprocess.run(
+        args, cwd=cwd, text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT
+    )
+    if success and p.returncode != 0:
+        raise SystemExit(p.stdout)
+    return p
+
+
+def check_lean():
+    for path in (ROOT / "lean").rglob("*.lean"):
+        if re.search(
+            r"\b(?:sorry|admit|axiom|native_decide|unsafe|implemented_by)\b",
+            path.read_text(),
+        ):
+            raise SystemExit(f"Review forbidden token in {path.name}")
+    for module, claims in AUDITS.items():
+        log = run(["lake", "env", "lean", f"lean/{module}.lean"]).stdout
+        print(log.strip())
+        reports = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", log)
+        if {t for t, _ in reports} != claims or len(reports) != len(claims):
+            raise SystemExit("Unexpected audit roster")
+        for decl, axioms in reports:
+            if set(x.strip() for x in axioms.split(",")) - AXIOMS:
+                raise SystemExit(f"Unexpected axiom in {decl}")
+        print(
+            f"PASS  all {len(claims)} declarations from {module} use standard axioms only"
+        )
+
+
+def controls():
+    cases = [
+        (
+            "Entropy",
+            "(t+1) * T.leaves 1 1",
+            "t * T.leaves 1 1",
+            "reducing the coefficient on terminal entropy",
+        ),
+        (
+            "Windows",
+            "t * (badStarts t xs : ℝ) ≤ xs.sum",
+            "2*t * (badStarts t xs : ℝ) ≤ xs.sum",
+            "doubling the maximal inequality",
+        ),
+        (
+            "Rates",
+            "(1:ℝ)/98 < log",
+            "(1:ℝ)/97 < log",
+            "claiming an exponent of 1/97",
+        ),
+    ]
+    checked = set()
+    with tempfile.TemporaryDirectory() as d:
+        for name, old, new, label in cases:
+            source = (ROOT / "lean" / f"{name}.lean").read_text()
+            if source.count(old) != 1:
+                raise SystemExit("Control no longer applies")
+            file = Path(d) / f"{name}Check.lean"
+            if name not in checked:
+                file.write_text(source)
+                run(["lake", "env", "lean", str(file)])
+                checked.add(name)
+            file.write_text(source.replace(old, new))
+            p = run(["lake", "env", "lean", str(file)], success=False)
+            if (
+                p.returncode == 0
+                or "error:" not in p.stdout
+                or any(
+                    s in p.stdout.lower()
+                    for s in (
+                        "unknown module",
+                        "unknown identifier",
+                        "timeout",
+                        "unexpected token",
+                    )
+                )
+            ):
+                raise SystemExit(f"Control failed for {name}")
+            print(f"PASS  Lean rejected {label}")
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--fresh", action="store_true", help="run leanchecker on the audit module"
+    )
+    args = parser.parse_args()
+    print(run([sys.executable, "-I", "-S", "review/check.py"]).stdout.strip())
+    check_lean()
+    controls()
+    if args.fresh:
+        for module in AUDITS:
+            print(
+                run(
+                    ["lake", "env", "leanchecker", "--fresh", "-v", module]
+                ).stdout.strip()
+            )
+            print(f"PASS  fresh kernel replay of {module} and its imports")
+
+
+if __name__ == "__main__":
+    main()

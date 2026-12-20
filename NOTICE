@@ -1,0 +1,19 @@
+Power bounds for escape from polynomial lemniscates
+Version 1.0.0 · 20 December 2026
+
+Juan Soriano (@juankysoriano) initiated and leads this project.
+OpenAI Codex (GPT-6) developed and wrote the mathematical arguments,
+proof files, tests and article.
+
+The software is distributed under the Apache License, Version 2.0.
+The article, TeX sources and explanatory text are licensed under
+Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+
+The proofs build on work of V. S. Pendyala and Plasma AI, including the
+inverse branch approach, the conformal barrier and the final completion
+to a monic polynomial. See the article for the precise references.
+The Python and Lean files are our own implementations.
+
+Lean, Mathlib and Python are external dependencies with their original
+licenses. No outside endorsement is implied.

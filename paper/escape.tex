@@ -1,0 +1,496 @@
+\input{layout.tex}
+\hypersetup{pdftitle={Power bounds for escape from polynomial lemniscates}}
+\newcommand{\shortname}{Power bounds}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\area}{\,dA}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\plasma}{https://github.com/plasma-ai/erdos/blob/5c555a89c6305fa110d3280c5e3561bfaff946da/wiki}
+\newcommand{\escwiki}{\plasma/theory/analysis/lemniscate_escape}
+\newcommand{\escarc}{\plasma/research/erdos_1120}
+\begin{document}
+\startpaper{COMPLEX ANALYSIS}{Power bounds for escape from\\polynomial lemniscates}
+
+How far must one travel from the origin to the unit circle while keeping the modulus of a polynomial at most one? We take the worst case over monic polynomials of degree \(n\) with all their roots in the closed unit disk. Denote the supremum of the shortest lengths by \(S(n)\). Write \(S_{\mathbb T}(n)\) when every root must lie on the circle.
+
+\thm{Theorem 1} For some absolute \(\epsilon>0\) and all sufficiently large \(n\),
+\[
+ n^{1/98}\ \ll\ (n/\log n)^\beta\ \ll\ S_{\mathbb T}(n)
+ \ \le\ S(n)\ \ll\ n^{1/2-\epsilon},
+ \qquad
+ \beta=\frac{\log(361/324)}{4\log 14}.
+\]
+The bounds hold for rectifiable path length and for one-dimensional Hausdorff measure of the image of a continuous path. Our upper exponent is qualitative. The proof does not give a numerical value of \(\epsilon\).
+
+\subhead{Upper bound} We show a power saving for the integral of the absolute logarithmic derivative on an arbitrary set where a polynomial is one-to-one. At an intermediate scale, a hypothetical near extremizer would force both its root measure and its area distribution to look flat. The distributional Cauchy--Riemann equation rules this out.
+
+\subhead{Lower bound} A lacunary conformal map gives a long narrow region. We approximate an exponential on it by placing zeros on a surrounding contour. The approximation controls the argument as well as the modulus and gives an explicit power.
+
+\subhead{Context} Erdős asked the question in Problem 4.22 of [1]. Pendyala [2] gives lower and upper bounds of orders \(\sqrt{\log n}\) and \(n\). The November Plasma notes [3,4] give \(o(\sqrt n)\) and a positive power without a numerical exponent. We build on both lines of work. The order of \(S(n)\) remains open.
+
+\info{Written proof with supplementary Lean and exact arithmetic checks. See \S14 for verification scope, references and credits.}
+
+\newpage
+\renewcommand{\shortname}{Inverse branches}
+\section{1\quad A polynomial estimate and its application}
+
+Write \(\DD=\{z:|z|<1\}\) and use ordinary area measure \(dA\). All logarithms are natural unless a base is indicated. Constants in \(\ll\) are independent of the degree.
+
+\thm{Theorem 2} There exist absolute constants \(0<\epsilon<1/2\) and \(C\) such that, if \(p\) is a polynomial of degree \(n\ge1\) and \(A\subseteq\DD\) is measurable, with \(p\) nonzero and injective on \(A\), then
+\[
+                 \int_A \left|\frac{p'}{p}\right|\area \le C n^{1/2-\epsilon}.
+\]
+The root measure used in the proof is positive. We make no assertion here about a general rational function in place of \(p\).
+
+\subhead{Deduction of the upper bound} Let \(f(z)=\prod_{j=1}^n(z-a_j)\) be admissible. As in [2,3], put \(g(z)=\prod_j(1-\overline a_j z)\). We have \(|f|\le|g|\) on the closed disk, since
+\[
+ |1-\bar a z|^2-|z-a|^2=(1-|z|^2)(1-|a|^2)\ge0.
+\]
+If \(g\) is constant take a radius. Otherwise \(R=(1-g)/g\) vanishes at zero and has no poles in \(\DD\). Wherever \(\Re R>0\), we have \(|g|=1/|1+R|<1\).
+
+Lift the rays \(s e^{i\theta}\), \(s>0\), \(-\pi/2<\theta<\pi/2\), by \(R\) from zero. Omit the finitely many directions of the nonzero finite critical values on the sphere. On each remaining sector choose one local inverse issuing from zero using the local power map. Continue each lift until it first meets the unit circle. This works by the covering property away from the critical values. A lift staying in \(\DD\) for all finite \(s\) tends to a pole as \(s\to\infty\), by the local form near the finitely many poles. This pole lies on the circle.
+
+The union \(A\) of the open lifts is open, by continuous dependence on compact subarcs. The map \(R\) is injective on \(A\), hence so are \(g\) and \(1-g\). Neither vanishes there. For lift length \(L(\theta)\), changing variables on the inverse branches gives
+\[
+ \int_{-\pi/2}^{\pi/2}L(\theta)\,d\theta
+ =\int_A |R'/R|\area
+ \le \int_A |g'/g|\area +\int_A |(1-g)'/(1-g)|\area.
+\]
+Indeed the first integral over \(A\) becomes \(\int |(R^{-1})'(w)|\,dA(w)/|w|\). Use polar coordinates and monotone limits. Theorem 2 bounds the sum by \(2Cn^{1/2-\epsilon}\), so some lift, including its endpoints, proves the upper bound.\proofend
+
+\newpage
+\renewcommand{\shortname}{Local root mass}
+\section{2\quad Where a large integral must live}
+
+Suppose Theorem 2 fails. Along a sequence with \(n\to\infty\), the integrals are at least \(n^{1/2-o(1)}\). Indeed, each fixed degree has a uniform bound \(O(n)\) by summing the simple kernels. Write
+\[
+ F=p'/p=\sum_a (z-a)^{-1},\qquad \mu=n^{-1}\sum_a\delta_a,
+\]
+with roots repeated by multiplicity. Choose \(e=e_n\to0\) slowly enough that the integrals are at least \(n^{1/2-e}\) and \(e\ge(\log n)^{-1/4}\). All estimates involving \(o(1)\) refer to this sequence.
+
+Remove the disks of radius \(n^{-4}\) about the roots. Their total area is at most \(\pi n^{-7}\), so the loss in the integral is \(O(n^{-5/2})\). Here we used \(\int_B|z-a|^{-1}\area\ll\sqrt{|B|}\), by splitting at radius \(\sqrt{|B|}\), where \(|B|\) denotes area.
+
+On the remaining set, \(\log|p|\) varies by \(O(n\log n)\). Each root with \(|a|\le2\) contributes \(O(\log n)\) to the oscillation, and each other root contributes \(O(1)\). For any measurable subset \(B\) of the remaining injectivity set,
+\[
+ \int_B |F|^2\area = \int_{p(B)} |w|^{-2}\,dA(w)
+ \le 2\pi\,\osc_B\log|p|. \tag{1}
+\]
+This follows from the area formula and integration over an annulus. We may take the original set Borel by restriction to a subset of full measure.
+
+The part where \(|F|<n^{1/2-3e}\) contributes at most \(\pi n^{1/2-3e}\) to the first moment. The part where \(|F|>n^{1/2+3e}\) contributes \(O(n^{1/2-3e}\log n)\) by (1). Thus the intermediate set \(E\) satisfies, for all large \(n\),
+\[
+ |E|\ge n^{-5e},\qquad n^{1/2-3e}\le |F|\le n^{1/2+3e}\quad\text{on }E. \tag{2}
+\]
+
+\subhead{Why the roots matter} We will show that every sufficiently occupied small square must have many nearby roots. Otherwise the logarithmic derivative is well approximated there, away from a small contribution, by a polynomial of low degree. Interpolation bounds the oscillation in (1) more tightly than (2) permits. This gives a comparison of distributions at one fine scale. Entropy will transfer it to an intermediate scale.
+
+\newpage
+\section{3\quad A lower bound on local root mass}
+
+Put \(\kappa=\sqrt e\) and take a square \(Q\) of side \(r\asymp n^{-1/10}\) with centre \(z_Q\). Write \(D(z,t)\) for an open disk. We claim, uniformly over all these squares,
+\[
+ |E\cap Q|\ge r^2 n^{-6e}
+ \quad\Longrightarrow\quad
+ \mu\big(D(z_Q,r n^\kappa)\big)\ge r^2 n^{-o(1)}. \tag{3}
+\]
+
+\subhead{Separating the roots} Let \(m\) count the roots in this disk, and split \(F=F_0+F_1\) into their kernels and the rest. The integral of \(|F_0|\) on \(Q\) is at most \(Cmr\). Thus on a subset of \(E\cap Q\) of at least half the area,
+\[
+                     |F_0|\le C(m/r)n^{6e}.
+\]
+This includes \(m=0\). Taylor expansion at \(z_Q\) of each distant kernel approximates \(F_1\) by a polynomial \(P\) of degree at most \(d=\lceil 2/\kappa\rceil\). The summed remainder on \(Q\) is at most \(2(n/r)n^{-\kappa(d+2)}\le1\) for large \(n\), by the geometric series and \(|z-z_Q|\le r\).
+
+\subhead{Interpolation} On the specified subset,
+\[
+                |P|\le 1+n^{1/2+3e}+C(m/r)n^{6e}.
+\]
+It contains \(d+1\) points separated by \(c r n^{-3e}/\sqrt{d+1}\). For small absolute \(c>0\), the disks of that radius about at most \(d\) points cannot yet cover the subset. Use these points for Lagrange interpolation. Each numerator factor on \(Q\) is at most \(2r\). The loss in passing to the supremum on \(Q\) is at most
+\[
+     (d+1)\big(C\sqrt{d+1}\, n^{3e}\big)^d=n^{o(1)}
+\]
+since \(ed\to0\) and \(d\log(d+1)=o(\log n)\). Hence \(\sup_Q |F_1|\le n^{o(1)}(\sqrt n+m/r)\).
+
+\subhead{Comparing oscillations} Integrate the far part on straight segments in \(Q\). For each near logarithm use the \(O(\log n)\) bound only at the two endpoints, which lie in \(E\). By (1) and (2),
+\[
+ (2\pi)^{-1}n^{1-12e}r^2\le\osc_{E\cap Q}\log|p|
+             \le n^{o(1)}(r\sqrt n +m).
+\]
+Since \(r\sqrt n\asymp n^{2/5}\) and \(n r^2\asymp n^{4/5}\), we have \(m\ge nr^2 n^{-o(1)}\). This proves (3).\proofend
+
+\newpage
+\renewcommand{\shortname}{Relative entropy}
+\section{4\quad Comparing two distributions with area}
+
+Take a half-open square \(W=[-4,4)^2+u\), \(u\in[-1,1]^2\), and its dyadic descendants. Every \(W\) contains \(\DD\) with a margin of at least two. The shift will be chosen later. Take the dyadic sides
+\[
+ n^{-1/10}\le r<2n^{-1/10},\qquad
+ rn^{2\kappa}\le R<2rn^{2\kappa}.
+\]
+The squares of side \(R\) occur at level \(K\asymp\log n\) below \(W\), with \(W\) itself at level zero.
+
+Discard the points of \(E\) in \(r\)-squares failing the hypothesis of (3) and those within \(3rn^\kappa\) of boundaries of \(R\)-squares. The areas removed are \(O(n^{-6e})\) and \(O(n^{-\kappa})\), respectively. The remainder \(E_u\) has relative area \(1-o(1)\) in \(E\), by (2). Write \(\nu\) for area on \(E_u\) normalized to a probability. It differs in total variation by \(o(1)\) from normalized area on \(E\), uniformly in \(u\).
+
+Every level \(K\) square \(Q\) of positive \(\nu\)-mass contains the disk in (3) for one of its \(r\)-squares. In particular
+\[
+ \mu(Q)\ge r^2 n^{-o(1)}= |Q|n^{-o(1)},\qquad
+ \nu(Q)\le |Q| n^{o(1)}. \tag{4}
+\]
+All exponents are uniform. Summing \(\mu(Q)\ge n^{-o(1)}\nu(Q)\) gives \(\mu(W)\ge n^{-o(1)}\).
+
+\subhead{The two comparisons} Use \(\lambda\) for normalized area on \(W\) and \(\mu_W\) for the normalized restriction of \(\mu\) to \(W\). A subscript \(K\) denotes the distribution on the level \(K\) partition. For two laws \(p,q\) with \(p\) supported where \(q>0\), set
+\[
+ D(p\Vert q)=\sum_{p_i>0}p_i\log(p_i/q_i).
+\]
+Both relative entropies satisfy
+\[
+ D(\nu_K\Vert\mu_{W,K})=o(K),\qquad D(\nu_K\Vert\lambda_K)=o(K).
+\]
+Indeed each logarithm in the sums is bounded above by \(o(\log n)\) by (4), and relative entropy is nonnegative. It is important here that only one comparison level is needed. The cost of the enlargement in (3) is absorbed by the factor \(n^{o(1)}\).
+
+\newpage
+\section{5\quad Entropy and changes along a branch}
+
+Sample \(z\) according to \(\nu\) and denote its level \(j\) square by \(Q_j(z)\). For either measure \(\sigma=\nu,\mu\), let
+\[
+ b_j(\sigma,z)=\sigma(Q_j(z))/\sigma(Q_{j-1}(z)).
+\]
+These conditional probabilities are positive almost surely by (4). Put
+\[
+ d_j(z)=|\log(4b_j(\nu,z))|+|\log(4b_j(\mu,z))|.
+\]
+We claim that
+\[
+                  \int\sum_{j=1}^K d_j(z)\,d\nu(z)=o(K). \tag{5}
+\]
+
+\subhead{One split} Write \(a,b\) for the probabilities of a child under two conditional laws, with \(b>0\) whenever \(a>0\). Put \(D_{a,b}=a\log(a/b)-a+b\), taking the log term with its coefficient as zero when \(a=0\). We have
+\[
+ (\sqrt a-\sqrt b)^2\le D_{a,b},\qquad
+ a|\log(a/b)|\le D_{a,b}+|a-b|.
+\]
+For \(a>0\) the first inequality follows from \(\log x\le x-1\) at \(x=\sqrt{b/a}\), and the second from the triangle inequality. Both hold for \(a=0\). For any \(t>0\),
+\[
+ t|a-b|\le \tfrac12(\sqrt a-\sqrt b)^2+\tfrac12t^2(\sqrt a+\sqrt b)^2
+ \le D_{a,b}+t^2(a+b).
+\]
+Consequently for a pair of probability vectors \(p,q\) on the four children,
+\[
+ t\sum_i p_i|\log(p_i/q_i)|\le 2t^2+(1+t)D(p\Vert q).
+\]
+
+\subhead{From leaves to the path} Take \(p\) from \(\nu\) and \(q\) from \(\mu_W\) or \(\lambda\). Sum over the levels, weighting each parent by its \(\nu\)-mass. The entropy terms add to the terminal relative entropy. This follows by writing each terminal likelihood ratio as a product of the successive conditional ratios and taking the \(\nu\)-expectation of its logarithm.
+
+Divide the inequality by \(tK\). For fixed \(t\), the average expected absolute log ratio per step has limsup at most \(2t\). Let \(t\) decrease to zero. Since \(\lambda\) has conditional probabilities \(1/4\), the triangle inequality for the two comparisons proves (5), uniformly in the shift.
+
+\newpage
+\renewcommand{\shortname}{Choice of scale}
+\section{6\quad An intermediate square}
+
+Choose \(u\) uniformly on \([-1,1]^2\), then \(z\) according to its corresponding \(\nu\), and independently an integer \(k\) uniformly from \([K/4,K/2]\). For some \(\tau=\tau_n\to0\), with probability tending to one,
+\[
+ \begin{aligned}
+ \sum_{j=k-h+1}^{k}d_j(z)&\le\tau h &&(1\le h\le k),\\
+ \sum_{j=k+1}^{k+h}d_j(z)&\le\tau h &&(1\le h\le K-k).
+ \end{aligned} \tag{6}
+\]
+
+\subhead{A finite maximal inequality} For a finite list \(a_i\ge0\), count the starts \(i\) admitting some initial block from \(i\) with average greater than \(\tau\). If the last index is \(m\), set \(u_{m+1}=0\) and compute \(u_i=\max(0,a_i-\tau+u_{i+1})\) backwards. This is the maximum block sum in excess of \(\tau\) times the block length, allowing the empty block. Thus
+\[
+              \tau\mathbf1_{\{u_i>0\}}\le a_i+u_{i+1}-u_i .
+\]
+Summing bounds the count by \(\sum_i a_i/\tau\). Apply this in both directions to the \(d_j(z)\). By (5) the failure probability in (6) is at most \(C\mathbb E(\sum_j d_j)/(K\tau)=o(1)\) if \(\tau\) decreases sufficiently slowly.
+
+\subhead{Room inside the ancestors} Set \(l=8\cdot 2^{-k}\) and \(Q=Q_k(z)\). For some absolute \(c_0>0\), with probability at least \(3/4\) for large \(n\),
+\[
+ \dist(z,\partial Q_{k-h}(z))\ge c_0 l\,2^{9h/10}
+                 \qquad(0\le h\le k). \tag{7}
+\]
+Indeed, replace \(\nu\) here by the shift-independent normalized area on \(E\), at cost \(o(1)\). For fixed \(z,k,h\), the chance of being within the specified distance of a grid line is at most \(C c_0 2^{-h/10}\), by summing interval lengths in the shift coordinates. The grid spacings are at most eight. Sum over \(h\) and take \(c_0\) small.
+
+The first line of (6) is constant on each \(Q\). By conditioning on \(u,k,Q\), the expected fraction of \(\nu\)-mass in \(Q\) failing the second line tends to zero. Markov's inequality lets us fix \(u,z,k\) satisfying the first line and (7), with the conditional fraction satisfying the second line tending to one. Write \(G_Q\subset Q\) for this last good set.
+
+\newpage
+\renewcommand{\shortname}{Magnified measures}
+\section{7\quad The limiting distributions}
+
+Use the similarity \(T(\zeta)=z_Q+l\zeta\) from \(Q_*=[-1/2,1/2)^2\) to \(Q\), with \(z_Q\) its centre. Define
+\[
+ \sigma(B)=\frac{\mu(T(B))}{\mu(Q)},\qquad
+ \rho(B)=\frac{\nu(T(B)\cap G_Q)}{\nu(Q)}.
+\]
+We keep the dependence on \(n\) implicit. Here \(\sigma\) is defined on the entire plane and \(\rho\) is supported on the closed unit square.
+
+\subhead{Weak convergence} Both \(\sigma\) restricted to \(Q_*\) and \(\rho\) converge weakly on the closed square to area measure there. First consider the full conditional probability \(\nu|_Q/\nu(Q)\). In each descendant at a fixed depth \(j\) containing a point of \(G_Q\), the conditional masses of both \(\nu\) and \(\mu\) lie between \(4^{-j}e^{-\tau j}\) and \(4^{-j}e^{\tau j}\), by (6). These descendants carry conditional \(\nu\)-mass tending to one. For each fixed \(j\) all \(4^j\) descendants must therefore be represented eventually and their masses tend to \(4^{-j}\). Approximation of continuous functions by dyadic step functions proves the assertion. Restriction to \(G_Q\) loses \(o(1)\) of the conditional probability.
+
+\subhead{Bounds at small and large radii} We will use the estimates
+\[
+ \rho(D(a,t))\le C t^{3/2}\quad(0<t\le1),\qquad
+ \sigma(D(0,t))\le C t^{5/2}\quad(t\ge1). \tag{8}
+\]
+The backward estimate in (6) gives
+\[
+ \nu(Q)\ge 4^{-k}e^{-\tau k},\qquad
+ \mu(Q)\ge\mu(W)4^{-k}e^{-\tau k}\ge l^2 n^{-o(1)}. \tag{9}
+\]
+For \(j\le K-k\), a depth \(j\) descendant carrying good mass has \(\rho\)-mass at most \(4^{-j}e^{\tau j}\le2^{-3j/2}\). At finer depths the density of \(\rho\) is at most \(n^{o(1)}\) by (2) and (9). For \(j>K-k\ge K/2\) this factor is at most \(2^{j/2}\) eventually. A disk meets a bounded number of grid squares at a comparable scale. This proves the first bound of (8).
+
+For the second take the least \(h\ge0\) with \(c_0 2^{9h/10}>t+2\). If \(h\le k\), the original disk lies in the level \(k-h\) ancestor by (7). Its mass ratio is at most \(4^h e^{\tau h}=O(t^{5/2})\), since \((2+\tau/\log 2)/(9/10)<5/2\) eventually. If \(h>k\), use \(t+2\ge c_0 2^{9k/10}\) and the total mass bound \(1/\mu(Q)\le4^k n^{o(1)}\). This suffices because \(k\asymp\log n\).
+
+\newpage
+\renewcommand{\shortname}{Cauchy transforms}
+\section{8\quad A contradiction in the unit square}
+
+Write \(U=(-1/2,1/2)^2\). Split the Cauchy transform into the part \(J_n\) from \(Q_*\) and the part \(H_n\) from its complement,
+\[
+ C_n(\zeta)=\int\frac{d\sigma(w)}{\zeta-w}=J_n(\zeta)+H_n(\zeta).
+\]
+The latter part is holomorphic on \(U\). At \(\rho\)-almost every point, (2) and (9) give
+\[
+ |C_n(\zeta)|=\frac{l}{n\mu(Q)} |F(T(\zeta))|
+             \le n^{-1/2+o(1)}/l=o(1), \tag{10}
+\]
+uniformly, since \(l\ge r\asymp n^{-1/10}\).
+
+\subhead{The local part} For every continuous \(\varphi\) of compact support in \(U\),
+\[
+ \int\varphi J_n\,d\rho\ \longrightarrow\ \int_U\varphi J\area,
+ \qquad J(\zeta)=\int_U\frac{dA(w)}{\zeta-w}. \tag{11}
+\]
+Indeed, by the first bound in (8) and dyadic annuli, for \(0<t\le1\),
+\[
+ \sup_w\int_{|\zeta-w|<t}|\zeta-w|^{-1}\,d\rho(\zeta)\le C\sqrt t .
+\]
+Since \(\sigma(Q_*)=1\), this controls the error of cutting off the kernel continuously near the diagonal, uniformly in \(n\). The same holds for the limiting measures. At any fixed cutoff apply weak convergence of the two measures on the compact square to the bounded continuous kernel, by uniform approximation with finite sums of products.
+
+\subhead{The exterior part} On compact subsets of \(U\), \(H_n''\) is uniformly bounded. For bounded \(w\) outside \(Q_*\) use separation and (8). For large \(w\) sum \(O(|w|^{-3})\) over dyadic annuli using the second bound of (8). Integrating from zero gives \(H_n(\zeta)=a_n+b_n\zeta+O(1)\) locally uniformly. The coefficients are bounded. Otherwise, divide by the diverging \(|a_n|+|b_n|\) on a subsequence and pass to a nonzero affine limit. By (10), (11) and weak convergence of \(\rho\), its integral against every compactly supported test function and area measure is zero, a contradiction.
+
+Pass to a further subsequence \(H_n\to H\) locally uniformly with \(H\) holomorphic. Equations (10) and (11) give \(J+H=0\) in distributions on \(U\). But \(\partial_{\bar\zeta}(1/\zeta)=\pi\delta_0\), so \(\partial_{\bar\zeta}J=\pi\) there, whereas \(\partial_{\bar\zeta}H=0\). This proves Theorem 2.\proofend
+
+\newpage
+\renewcommand{\shortname}{A lacunary map}
+\section{9\quad A family with controlled distortion}
+
+We now turn to the lower bound. We will bend a thin rectangle so that every path from its starting point to the far end must have large length. Three sides will then be excluded by a polynomial. The idea of using a conformal rectangle occurs in [4]. Here the bending is quantified by a lacunary series.
+
+Fix \(q=14,\ a=2/3,\ \delta=q^{-N},\ r=e^{-\delta}\), with \(N\) a large integer. Let \(f_N\) be the entire function determined by
+\[
+          f_N(0)=0,\qquad f_N'(z)=\exp\left(a\sum_{j=0}^N z^{q^j}\right).
+\]
+We need the bound
+\[
+ \sup_{x>0}\sum_{j\in\mathbb Z}g(q^j x)<9/20,\qquad g(t)=t e^{-t}. \tag{12}
+\]
+By scaling, take \(1/2\le x\le7\). The following short rational calculation gives the constants in (12). Put \(V(t)=t/\sum_{j=0}^{16}t^j/j!\). For \(50\le k<700\) put \(u=k/100,\ v=(k+1)/100\) and \(w=\min(v,\max(1,u))\). On \([u,v]\) the sum is at most
+\[
+ \frac{v}{182}+V(v/14)+V(w)+V(14u)
+           +\frac{24}{98^3(1-14^{-3})}
+ <\frac{447434}{10^6}. \tag{13}
+\]
+Indeed use \(g(t)\le t\) for the terms \(j\le-2\), monotonicity on either side of one for \(j=-1,0,1\), and \(g(t)\le24/t^3\) for \(j\ge2\). The last comparison in (13) is a finite rational check. The largest upper bound occurs at \(k=122\). The supplied \href{\repo/blob/v1.0.0/review/check.py}{short script} evaluates the displayed expression on all 650 intervals.
+
+\subhead{Extension to the plane} For \(x=-\log|z|>0\), use \(1-e^{-2x}\le2x\) to obtain
+\[
+ |z|(1-|z|^2)|f_N''/f_N'|(z)\le 2a\sum_{j=0}^N g(q^j x)<3/5.
+\]
+Extend \(f_N\) to \(|z|>1\) by \(\widehat f_N(z)=f_N(w)+(z-w)f_N'(w)\), \(w=1/\bar z\). Its two complex derivatives are \(f_N'(w)\) and \(-(z-w)w^2f_N''(w)\), respectively. The ratio of their moduli, smaller over larger, is at most \(3/5\), with the first derivative dominant. The derivatives match across the circle and the Jacobian is positive. Since \(\widehat f_N(z)=z+O_N(1)\) at infinity, this is a proper local diffeomorphism of the plane. It is a homeomorphism by the covering theorem, and is \(4\)-quasiconformal.
+
+\newpage
+\renewcommand{\shortname}{Length in a bounded region}
+\section{10\quad Long images of a fixed interval}
+
+The maps \(f_N\) are uniformly bounded on the closed disk. For \(0<s<1\), put \(x=-\log s\). At most \(1+\log^+(1/x)/\log q\) of the terms have \(q^jx\le1\), and the other terms \(s^{q^j}\) have bounded sum. Thus
+\[
+          |f_N'(s e^{it})|\le C(1-s)^{-a/\log q}.
+\]
+The exponent is less than one. Integration on radii gives boundedness and uniform convergence on the closed disk, since the functions converge on interior compact sets and the radial tails are uniformly small. The limit has derivative one at zero. Its boundary values cannot be constant on any open arc, by Schwarz reflection after subtracting the constant.
+
+\subhead{An integral lower bound} Each factor \(\exp(a r^{q^j}\cos(q^jt))\) has nonnegative Fourier coefficients by the exponential series. Keeping just the product of their constant terms gives
+\[
+ \frac{1}{2\pi}\int_0^{2\pi}|f_N'(r e^{it})|\,dt
+ \ge \prod_{j=0}^N I_0(a r^{q^j})\gg I_0(a)^N,\qquad
+ I_0(u)=\sum_{k\ge0}\frac{(u/2)^{2k}}{(k!)^2}.
+\]
+In fact \(I_0(u)\) is the mean of \(e^{u\cos t}\), so \(|(\log I_0)'|\le1\). Also
+\(\sum_{j=0}^N(1-r^{q^j})\le\delta\sum_{j=0}^Nq^j\le14/13\).
+Retaining three terms gives \(I_0(a)\ge B=1+1/9+1/324=361/324\).
+
+\subhead{The parameter interval} Take finitely many rotations of the Möbius map \(S(t)=(1+it)/(1-it)\) so the arcs \(S([0,1])\) cover the circle. For each \(N\), use a rotation with integral of \(|f_N'|\) on its arc at radius \(r\) at least a fixed multiple of \(B^N\). Set
+\[
+                W(t)=b\big(f_N(rS(t))-f_N(rS(0))\big).
+\]
+Take \(b>0\) fixed so that \(|W(t)|\le1/4\) whenever \(|rS(t)|<1\). We have \(W(0)=0\) and
+\[
+                    \int_0^1 |W'(t)|\,dt\gg B^N . \tag{14}
+\]
+The diameter of \(W([0,1])\) is bounded below independently of \(N\), by uniform convergence and nonconstancy on each of the finitely many arcs. For fixed small \(c_1>0\), the map \(W\) is conformal on the \(c_1\delta\)-neighborhood of \([-1/2,3/2]\), since \(1-r\asymp\delta\) and \(S'\) is bounded there. It extends using \(\widehat f_N\) to a \(4\)-quasiconformal sphere homeomorphism \(\widehat W\).
+
+\newpage
+\renewcommand{\shortname}{Exterior control}
+\section{11\quad An ellipse and its exterior map}
+
+Let \(E\) now denote the filled ellipse centred at \(1/2\) of horizontal semiaxis \(3/4\) and vertical semiaxis \(\tau\delta\), where \(0<\tau<c_1/10\) is fixed. Set \(K=W(E)\). This is a closed Jordan region with \(0\) in its interior and \(\diam K\ge c_*>0\). Denote by \(\Psi\) its exterior conformal map from \(|w|>1\), normalized at infinity by \(\Psi(w)=a_*w+O(1)\) with \(a_*>0\).
+
+\thm{Collar estimate} For some fixed sufficiently small \(c_2>0\) and \(\eta=c_2\delta^4\),
+\[
+ \Psi\big(\{1<|w|<e^\eta\}\big)\ \subset\
+ W\big(\{t:\dist(t,[-1/2,3/2])<c_1\delta/2\}\big). \tag{15}
+\]
+
+The exterior of \(E\) has the explicit parametrization
+\[
+ J(v)=\tfrac12+\tfrac12(3/4+\tau\delta)v+
+                  \tfrac12(3/4-\tau\delta)v^{-1},\qquad |v|>1 .
+\]
+This maps the circle onto the ellipse and is univalent outside by subtraction. It is uniformly Lipschitz on \(1\le |v|\le2\). The pole \(t_*=\widehat W^{-1}(\infty)=S^{-1}(\infty)\) stays a fixed distance from \(E\). Hence \(v_*=J^{-1}(t_*)\) has \(|v_*|\ge1+c_3\) with \(c_3>0\) fixed. Choose an exterior disk automorphism \(M\) taking infinity to \(v_*\). By the disk automorphism formula after inversion, its derivative is bounded uniformly in a fixed collar of the unit circle.
+
+The exterior disk homeomorphism \(H=\Psi^{-1}\circ\widehat W\circ J\circ M\) is \(4\)-quasiconformal and fixes infinity. Apply Mori's theorem [5] to \(H^{-1}\) after inversion. The resulting disk map fixes zero and is uniformly Hölder of exponent \(1/4\). Comparing with the nearest boundary point gives \(|H^{-1}(w)|-1\le C\eta^{1/4}\) for \(1<|w|<e^\eta\), using continuity at the boundary. Thus \(J(M(H^{-1}(w)))\) lies within \(C'\eta^{1/4}\) of \(\partial E\). Choosing \(c_2\) small proves (15).\proofend
+
+Fix \(C_7\) sufficiently large, put \(\lambda=C_7/\delta\), and set \(F(z)=\lambda W^{-1}(z)\) on \(K\) and the collar. The function is holomorphic there, \(F(0)=0\), and \(|\Im F|\) is bounded independently of \(N\). Constants below may depend on the fixed choice of \(C_7\).
+
+\newpage
+\renewcommand{\shortname}{Logarithmic approximation}
+\section{12\quad A polynomial from a contour}
+
+We construct a polynomial \(P\) of degree \(d\ll\eta^{-1}\log(1/\eta)\) with \(P(0)=1\) such that, for a continuous choice of logarithm on \(K\),
+\[
+ \sup_K|\log P-F|\le1/10,
+ \qquad \sup_{|z|\le1}|P(z)|\le e^{Cd}. \tag{16}
+\]
+This construction pays for the oscillation of \(F\) across the narrow direction of the rectangle. The real part of \(F\) can be very large at its far end.
+
+\subhead{Cauchy's formula} Put \(\Gamma(\theta)=\Psi(e^{\eta/2+i\theta})\) and denote the average over \(0\le\theta\le2\pi\) by \(\av{\,\cdot\,}\). The real contour is positively oriented around \(K\). For complex \(|\Im\theta|<\eta/2\), (15) bounds \(|\Im(F\circ\Gamma)|\) by a constant. The interior gradient bound for harmonic functions and the Cauchy--Riemann equations give
+\[
+  D(\theta)=i(F\circ\Gamma)'(\theta),\qquad
+  |D(\theta)|\ll \eta^{-1}\quad (|\Im\theta|<\eta/4).
+\]
+For \(z\in K\) define \(L_z(\theta)=\log(1-z/\Gamma(\theta))\) by continuation in the exterior coordinate \(w\) from infinity, where it is zero. This works since \(\Psi(w)\) avoids both \(0\) and \(z\) and the exterior disk with infinity included is simply connected. The logarithm is continuous in \(z\), by integration of its logarithmic derivative on fixed paths from infinity. Its Laurent expansion in \(w\) gives only strictly negative Fourier modes in \(\theta\).
+
+Koebe's quarter theorem on a disk of radius \(|w|-1\) around \(w=e^{\eta/2+i\theta}\) yields
+\[
+ |\Gamma'(\theta)|\le C\,\dist(\Gamma(\theta),K)/\eta
+                      \qquad (|\Im\theta|<\eta/4).
+\]
+Thus \(|L_z'|=|\Gamma'/(\Gamma-z)-\Gamma'/\Gamma|\le 2C/\eta\) there. The mean is zero on each horizontal period, so \(|L_z|\le C'/\eta\) on the same strip. Cauchy's formula followed by integration by parts now gives
+\[
+ F(z)-F(0)=\frac{1}{2\pi i}\int_0^{2\pi} F(\Gamma(\theta))L_z'(\theta)\,d\theta
+                  =\av{L_z D}. \tag{17}
+\]
+
+\newpage
+\renewcommand{\shortname}{Equal weights}
+\section{12.1\quad A real density and equal weights}
+
+Let \(D_+\) retain the strictly positive Fourier modes of \(D\). On \(|\Im\theta|<\eta/8\) we have
+\[
+        |D_+|\le C\eta^{-1}\log(1/\eta).
+\]
+To see this, integrate for the coefficients on \(\Im\theta=-3\eta/16\) and sum the geometric kernel. Its denominator in modulus is bounded below by a constant times \(\eta+\dist(\Re\theta-t,2\pi\mathbb Z)\) for real integration variable \(t\). This gives the logarithm by integration over a period.
+
+Choose a large absolute \(C_4\), and set
+\[
+ d=\lceil C_4\eta^{-1}\log(1/\eta)\rceil,\qquad
+ \rho(\theta)=d+D_+(\theta)+\overline{D_+(\bar\theta)}.
+\]
+Then \(|\rho/d-1|\le1/4\) on the smaller strip. The density is real and positive on the real axis, with mean \(d\). Since \(L_z\) has only strictly negative modes, (17) becomes \(F(z)=\av{L_z\rho}\).
+
+\subhead{Changing the angle} Put \(T(\theta)=d^{-1}\int_0^\theta\rho(v)\,dv\). This map is increasing on the real line, satisfies \(T(\theta+2\pi)=T(\theta)+2\pi\), and is injective on the strip by integrating \(|T'-1|\le1/4\) on line segments. Its inverse \(J_0\) is holomorphic on \(|\Im u|<\eta/32\), with values in \(|\Im\theta|<\eta/8\). Indeed, take real \(\theta_0\) with \(T(\theta_0)=\Re u\). On \(|\theta-\theta_0|=\eta/16\), compare \(T(\theta)-u\) with \(\theta-\theta_0\) by Rouché's theorem. The error is at most \(\eta/64+\eta/32\).
+
+\subhead{Sampling} Put \(u_j=2\pi(j+1/2)/d\), \(b_j=\Gamma(J_0(u_j))\), and
+\[
+                   P(z)=\prod_{j=0}^{d-1}(1-z/b_j).
+\]
+The mean of \(L_z\circ J_0\) is \(F(z)/d\). The function is periodic and bounded by \(C'/\eta\) in \(|\Im u|<\eta/32\). Shifting the Fourier integrals to \(\Im u=\pm\eta/64\) and summing the nonzero multiples of \(d\) retained by the sample gives
+\[
+ \left|\sum_{j=0}^{d-1} L_z(J_0(u_j))-F(z)\right|
+ \le\frac{2C'd}{\eta}\frac{e^{-d\eta/64}}{1-e^{-d\eta/64}}\le1/10
+\]
+for sufficiently large \(C_4\). The sum provides the logarithm required in (16).
+
+\newpage
+\renewcommand{\shortname}{The polynomial}
+\section{12.2\quad Growth on the unit disk}
+
+It remains to bound the normalization cost in (16). On the real line \(|\Gamma|<1\). The nonvanishing exterior function \(\Psi(w)/(a_*w)\) has value one at infinity, so
+\[
+                   \av{\log|\Gamma|}=\log a_*+\eta/2 .
+\]
+Also \(a_*\ge\diam(K)/4\). For distinct \(z_0,z_1\in K\), apply Koebe's quarter theorem to the univalent function \(1/(\Psi(1/w)-z_0)\) on the disk, continued by zero at the origin. Its derivative there is \(1/a_*\), and it omits \(1/(z_1-z_0)\).
+
+The substitution from the preceding page gives
+\[
+ \av{-\log|\Gamma(J_0(u))|}
+    =\av{-\frac{\rho(\theta)}{d}\log|\Gamma(\theta)|}
+    \le \frac54\log(4/c_*).
+\]
+Here \(|\Gamma'/\Gamma|\le C/\eta\) and \(|J_0'|\le4/3\). The derivative bound on each sampling interval gives a mean error \(O((d\eta)^{-1})\). Thus \(\sum_j-\log|b_j|=O(d)\). The bound \(|1-z/b_j|\le 2/|b_j|\) on the unit disk now proves (16).\proofend
+
+\section{13\quad Putting all roots on the circle}
+
+Use the completion of [4]. For some sufficiently small \(\xi=e^{-C_5 d}>0\), the polynomial \(Q(z)=1+\xi(1-P(z))\) has \(|Q-1|<1/2\) on the closed unit disk, by (16). For \(n>d\), put
+\[
+ Q^*(z)=z^d\overline{Q(1/\bar z)},\qquad
+                 f(z)=Q(z)+z^{n-d}Q^*(z).
+\]
+This is a monic polynomial of degree \(n\), since \(Q(0)=1\). The ratio \(Q^*/Q\) has modulus one on the circle, hence at most one throughout the disk. Consequently \(f\) has no roots inside the disk. The identity \(f(z)=z^n\overline{f(1/\bar z)}\) excludes roots outside as well.
+
+On \(|z|\le1/4\), the reflected term has modulus at most \((3/2)4^{-(n-d)}\). For \(n\ge C_6d\) this is less than \(\xi/4\). In particular \(\Re f>1\) wherever \(|z|\le1/4\) and \(\Re(1-P(z))\ge1/2\).
+
+\newpage
+\renewcommand{\shortname}{Crossing the rectangle}
+\section{13.1\quad The lower bound for every path}
+
+Take \(C_7\) sufficiently large in \(\lambda=C_7/\delta\), once and for all, so the rectangle
+\[
+             \mathcal R=[-1/\lambda,1]+i[-\pi/\lambda,\pi/\lambda]
+\]
+lies in the ellipse \(E\) of \S11. There is a fixed margin at both ends of \([0,1]\) in the horizontal projection. On the images under \(W\) of the top and bottom sides, \(\Im F=\pm\pi\). On the image of the back side, \(\Re F=-1\). Hence (16) gives \(\Re(1-P)\ge1/2\) on these three images, by the argument on the first two and the modulus on the last.
+
+Every path from \(0\) to the circle with \(|f|\le1\) therefore leaves \(W(\mathcal R)\) through the front, where \(\Re W^{-1}=1\). Up to first exit it has a continuous parameter \(t=W^{-1}(z)\) starting at zero. We now show that crossing this rectangle costs length comparable from below to (14).
+
+Partition \([0,1]\) into equal steps \(\sigma\) with \(c_1\delta/16\le\sigma\le c_1\delta/8\) for large \(N\). At each left endpoint \(x\), Koebe's growth and distortion theorems on \(D(x,c_1\delta/2)\) give
+\[
+ |W(x+\sigma)-W(x)|\gg \sigma|W'(x)|,\qquad
+ \max_{0\le h\le\sigma}|W'(x+h)|\ll |W'(x)|.
+\]
+For \(|y|\le\pi/\lambda\), displacement from either endpoint image on replacing that endpoint by its translate by \(iy\) is \(O((\delta/C_7)|W'(x)|)\). Increase \(C_7\) in advance so that both displacements together cost at most half the chord lower bound.
+
+For each step take the first hit of \(\Re t=x+\sigma\) and the last preceding hit of \(\Re t=x\). The open portion between them lies in the open slab \(x<\Re t<x+\sigma\). Its image has one-dimensional Hausdorff measure at least the distance between its endpoint images, by projection onto their joining line and continuity. These Borel images lie in disjoint slabs under \(W^{-1}\). Thus even with repeated visits the total measure is
+\[
+ \gg \sum_x\sigma|W'(x)|\gg\int_0^1|W'(t)|\,dt\gg B^N .
+\]
+This holds for every \(n\ge C_8(N+1)14^{4N}\) by (15)--(16) and \S13. Choose the largest such \(N\) for a given \(n\). Then \(N=O(\log n)\) and \(14^{4N}\gg n/\log n\). This gives \(S_{\mathbb T}(n)\gg(n/\log n)^\beta\). Finally \(361^{49}>14^2\,324^{49}\) gives \(\beta>1/98\), proving Theorem 1.\proofend
+
+\newpage
+\renewcommand{\shortname}{Verification and sources}
+\section{14\quad Verification and credits}
+
+The arguments above are written proofs. The accompanying
+\href{\repo/tree/v1.0.0/lean}{Lean files} check the following parts in Lean 4.34.1 with a pinned version of Mathlib.
+
+\subhead{Entropy} The scalar estimate of \S5, the chain identity for two probability laws on a finite tree with four children per split, and the bound on expected absolute log changes in terms of terminal relative entropy and expected depth. Conditional laws at zero-mass parents may be filled in arbitrarily subject to the support condition.
+
+\subhead{Intervals and exponents} The finite one-sided maximal inequality of \S6, the elementary exponent comparisons, the conversion of the envelope to a dilatation bound, the three-term value used for \(B\) and the strict comparison \(\beta>1/98\).
+
+The \href{\repo/blob/v1.0.0/review/check.py}{rational arithmetic script} checks (13) on all intervals. The \href{\repo/blob/v1.0.0/review/README.md}{verification guide} gives rebuild commands, negative controls and the \href{\repo/blob/v1.0.0/evidence/replay.txt}{audit output}. The measure limits, conformal mapping arguments and the full theorems have not been formalized.
+
+\subhead{Contributions} Juan Soriano initiated and directs the project. OpenAI Codex (GPT-6) developed and wrote the mathematical arguments, the software and this article. Separate Codex work contributed the lacunary construction and internal proof checks. No external review or claim of priority is implied.
+
+\section{References}
+
+{\small
+[1] W. K. Hayman and E. F. Lingham, \href{https://arxiv.org/pdf/1809.07200#page=79}{\emph{Research Problems in Function Theory}}, Problem 4.22 and update, pp.~78--79. See also the \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1120.lean}{Formal Conjectures formulation}.
+
+[2] V. S. Pendyala, \href{https://arxiv.org/abs/2606.19178}{\emph{Shortest paths in polynomial lemniscate sublevel sets and a problem of Erdős}}, preprint, June 2026.
+
+[3] Plasma AI, \href{\escwiki/L279_injective_log_derivative_sub_square_root/_index.md}{L279}, \href{\escwiki/L280_sub_square_root_escape/_index.md}{L280} and \href{\escarc/inverse_fan_upper.md}{\emph{Inverse fans and the upper bound}}, November 2026. These notes describe the local root estimates and formulate the power-saving target. Our entropy argument addresses the polynomial case.
+
+[4] Plasma AI, \href{\escwiki/L282_unit_root_barrier_completion/_index.md}{L282}, \href{\escwiki/L283_koch_channel_escape_power_bound/_index.md}{L283} and \href{\escarc/barrier_lower_route.md}{\emph{Barrier constructions and the lower bound}}, November 2026. This includes the earlier Koch construction, the completion and a separate sketch using positive charges.
+
+[5] A. Mori, \emph{On an absolute constant in the theory of quasi-conformal mappings}, J. Math. Soc. Japan \textbf{8} (1956), 156--166. See also \href{https://arxiv.org/abs/0906.2853}{Bhayo and Vuorinen} for the normalized disk estimate.
+}
+
+\end{document}
