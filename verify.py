@@ -1,4 +1,4 @@
-"""Check the finite entropy lemmas, maximal inequality and scalar bounds."""
+"""Reproduce the exact arithmetic and Lean checks in Notes I and II."""
 # Copyright 2026 Juan Soriano. SPDX-License-Identifier: Apache-2.0
 # Project led by Juan Soriano. Mathematics and code by OpenAI Codex (GPT-6).
 
@@ -31,6 +31,16 @@ AUDITS = {
         "Escape.rate",
         "Escape.local_gap",
         "Escape.growth_gap",
+        "Escape.Banks.parameter",
+        "Escape.Banks.choose_exponents",
+        "Escape.Banks.diameter_step",
+        "Escape.Banks.diameter_sum",
+        "Escape.Banks.sample_margins",
+        "Escape.Banks.convex_ratio",
+        "Escape.Banks.transfer",
+        "Escape.Banks.wave_rate",
+        "Escape.Banks.quartic_gain",
+        "Escape.Banks.quadrature_error",
     }
 }
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -86,6 +96,18 @@ def controls():
             "(1:ℝ)/97 < log",
             "claiming an exponent of 1/97",
         ),
+        (
+            "Banks",
+            "d ≤ (1+C*(1+2*K))*(x-y)",
+            "d ≤ (1+C*(1+2*K))*(x-y)/4",
+            "dividing the loop estimate by four",
+        ),
+        (
+            "Banks",
+            "179/100 < (7/20)/r",
+            "180/100 < (7/20)/r",
+            "increasing the gain threshold from 1.79 to 1.80",
+        ),
     ]
     checked = set()
     with tempfile.TemporaryDirectory() as d:
@@ -124,6 +146,8 @@ def main():
     )
     args = parser.parse_args()
     print(run([sys.executable, "-I", "-S", "review/check.py"]).stdout.strip())
+    print(run([sys.executable, "-I", "-S", "review/waves.py"]).stdout.strip())
+    print(run([sys.executable, "-I", "-S", "review/moments.py"]).stdout.strip())
     check_lean()
     controls()
     if args.fresh:

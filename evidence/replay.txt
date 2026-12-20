@@ -2,6 +2,20 @@ PASS  g sum < 9/20 on all 650 rational intervals
       largest enclosure on [61/50, 123/100], below 447434/1000000
 PASS  K = 4 and 1/98 < log(361/324)/(4 log 14) < 1/97
 PASS  controls detected the stronger envelope 11/25 and exponent 1/97
+PASS  Jensen lower bound and sampling margins
+PASS  strip 1, upper bounds for 1000 M: (1403, 1407, 1413, 1421, 1433)
+PASS  strip 2, upper bounds for 1000 M: (2011, 1968, 1935, 1912, 1903)
+PASS  strip 3, upper bounds for 1000 M: (2699, 2492, 2339, 2239, 2203)
+PASS  strip 4, upper bounds for 1000 M: (3424, 2303, 1733, 1390, 1176)
+PASS  20 nodes x 128 angles, with symmetric samples counted twice
+PASS  certified chord sum in (5.742348, 5.742349) and exponent 58/577 > 1/10
+PASS  strip 1, exact arcsine moments confirm all five bounds
+PASS  strip 2, exact arcsine moments confirm all five bounds
+PASS  strip 3, exact arcsine moments confirm all five bounds
+PASS  strip 4, exact arcsine moments confirm all five bounds
+PASS  Bernstein bounds 0.352 < J < 2.241 and 0.215 < E2
+PASS  alternating series confirms chord sum in (5.742348, 5.742349)
+PASS  logarithmic gain > 0.582 by the exponential series
 'Escape.hellinger' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Escape.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Escape.one_split' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -21,9 +35,21 @@ PASS  controls detected the stronger envelope 11/25 and exponent 1/97
 'Escape.rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Escape.local_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Escape.growth_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS  all 19 declarations from Audit use standard axioms only
+'Escape.Banks.parameter' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Banks.choose_exponents' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Banks.diameter_step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Banks.diameter_sum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Banks.sample_margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Banks.convex_ratio' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Banks.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Banks.wave_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Banks.quartic_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Banks.quadrature_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  all 29 declarations from Audit use standard axioms only
 PASS  Lean rejected reducing the coefficient on terminal entropy
 PASS  Lean rejected doubling the maximal inequality
 PASS  Lean rejected claiming an exponent of 1/97
+PASS  Lean rejected dividing the loop estimate by four
+PASS  Lean rejected increasing the gain threshold from 1.79 to 1.80
 replaying Audit with --fresh
 PASS  fresh kernel replay of Audit and its imports

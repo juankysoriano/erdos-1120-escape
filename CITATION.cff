@@ -2,28 +2,29 @@ cff-version: 1.2.0
 message: >-
   Cite this release as a project led by Juan Soriano (@juankysoriano).
   OpenAI Codex (GPT-6) developed and wrote the mathematics, proof files,
-  checks and article. Please keep this contribution statement with the citation.
-title: "Power bounds for escape from polynomial lemniscates"
+  checks and articles. Please keep this contribution statement with the citation.
+title: "Two-sided estimates for escape from polynomial lemniscates"
 type: software
 authors:
   - family-names: Soriano
     given-names: Juan
     website: "https://github.com/juankysoriano"
-version: "1.0.0"
+version: "1.1.0"
 date-released: "2026-12-20"
 repository-code: "https://github.com/juankysoriano/erdos-1120-escape"
-url: "https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.0.0"
+url: "https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.1.0"
 license: Apache-2.0
 abstract: >-
-  Partial progress on Erdős Problem 1120. An entropy argument gives a
-  power saving in the upper bound for the worst shortest escape length,
-  and a lacunary construction gives an explicit lower exponent of 1/98.
-  Written proofs with exact arithmetic checks and supplementary Lean
-  proofs of finite entropy, maximal and scalar inequalities.
-  The article and TeX are licensed separately under CC BY 4.0.
+  Partial progress on Erdős Problem 1120. The worst shortest escape
+  length has a lower exponent strictly above 1/10 and an upper exponent
+  strictly below 1 minus the reciprocal of the square root of two.
+  The written proofs include a geometric transfer theorem, with exact
+  numerical checks and supplementary Lean proofs of selected inequalities.
+  The articles and TeX are licensed separately under CC BY 4.0.
 keywords:
   - Erdős problems
   - polynomial lemniscates
   - complex analysis
-  - relative entropy
+  - quasiconformal mappings
+  - integral means
   - Lean

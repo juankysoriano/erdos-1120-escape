@@ -1,0 +1,592 @@
+\input{layout.tex}
+\hypersetup{pdftitle={Two-sided estimates for escape from polynomial lemniscates}}
+\fancyfoot[L]{\footnotesize\color{muted}20 December 2026\quad v1.1.0\quad
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\newcommand{\shortname}{Two-sided estimates}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\area}{\,dA}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\capc}{\operatorname{cap}}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\bankpage}[2]{\newpage\renewcommand{\shortname}{#1}\section{#2}}
+\newcommand{\plasma}{https://github.com/plasma-ai/erdos/blob/5c555a89c6305fa110d3280c5e3561bfaff946da/wiki}
+\newcommand{\escwiki}{\plasma/theory/analysis/lemniscate_escape}
+\begin{document}
+\startpaper{COMPLEX ANALYSIS\quad ·\quad NOTE II}{Two-sided estimates for escape\\from polynomial lemniscates}
+
+Let \(f\) be a monic polynomial of degree \(n\), with all zeros in the closed unit disk. How short a path can we find from \(0\) to the unit circle on which \(|f|\le1\)? Write \(S(n)\) for the supremum, over \(f\), of the infimum of the lengths. Restricting the roots to the circle gives \(S_{\TT}(n)\).
+
+\thm{Theorem 1} There is an absolute \(\varepsilon>0\) such that, for all sufficiently large \(n\),
+\[
+ n^{1/10}\ll (n/\log n)^{58/577}\ll S_{\TT}(n)
+ \le S(n)\ll n^{1-1/\sqrt2-\varepsilon}.
+\]
+The bounds hold also for one-dimensional Hausdorff measure of the image of a continuous path. The upper exponent is strictly below \(0.292894\).
+
+\subhead{Finding a path} The two sides of an inverse arc carry the same polynomial values in opposite orders. We use both sides to control the start of the path, which can be hard to reach from the exterior. We then apply a strict integral means estimate of Binder, Ivrii, Prause and Smirnov~[4].
+
+\subhead{Forcing a detour} A lower bound comes from intrinsic distance in a neighborhood defined by a Green function. We construct arcs by composing periodic deformations at successive scales. Random phases separate the calculation of length gain from that of the distortion on either side.
+
+\subhead{Context} Erdős asked Problem 4.22 in [1]. Pendyala [2] and Plasma AI [3] gave earlier bounds. Our first note [5] gave exponents \(1/98\) and \(1/2-\epsilon\) for some unspecified \(\epsilon>0\). The present upper bound uses a different argument. The lower bound uses the polynomial approximation method of [5]. The optimal order remains open.
+
+\subhead{Guide} Sections 1--9 prove the upper bound. Theorem 2 in Section 9 reduces the lower bound to geometry. Sections 10--12 prove that reduction, and Sections 13--21 construct an example.
+
+\info{Written proof. The accompanying exact computations and auxiliary Lean proofs have the limited scope described in the final section.}
+
+\bankpage{Integral means}{1\quad A uniform estimate on disks}
+
+Use the constants
+\[
+ p=4-2\sqrt2,\qquad 1<p<2,\qquad p^2/4=2(p-1).
+\]
+We need \(B\) with \(0<B<p^2/4\) and an absolute \(C\) such that for every univalent \(g\) on \(\DD\) with \(|g|\le1\) and every \(0<r<1\),
+\[
+ M_p(g,r):=\int_0^{2\pi}|g'(re^{i\theta})|^p\,d\theta
+                 \le C(1-r)^{-B}. \tag{1}
+\]
+We detail the uniformity in [4, Theorem 1.1], since a bound for the limiting exponent of each individual function would be insufficient.
+
+\subhead{The error from the inner disk} In [4] put \(t=p,\ \alpha=2-p,\ r_0=1/3\), and take \(k\) in a compact interval in \((0,1)\) about \(\alpha/4\). Write \(g_\rho(z)=g(\rho z)/\rho\) for \(1/2<\rho<1\), and \(d=|g'(0)|\). The target radius \(L\) in [4, Proposition 2.5] can be fixed uniformly by the Cauchy estimate there and \(\|g_\rho\|_\infty\le2\).
+
+On \(|z|\le r_0\), Koebe distortion gives \(|g_\rho'|\asymp d\) and \(|g_\rho''/g_\rho'|\ll1\). Both boundary terms involving \(M_p\) and \(M_p'\) at \(r_0\) are \(O(d^p)\). In the notation of [4, (2.2)], the condition \(|G_\rho(z)|\le L\) in this disk implies \(|z|\ge c d\), since the correction to \(g_\rho\) has size comparable to \(d/|z|\). Equations (2.3) and (2.12) there give
+\[
+ |T_\rho^\alpha J_\rho|\ll d^p |z|^{-2-p},\qquad
+ d^p\int_{cd\le |z|\le r_0}|z|^{-2-p}\area\ll 1.
+\]
+Thus the error in [4, (3.2)] stays bounded even as \(d\) tends to zero.
+
+\subhead{The strict gain} The local estimate [4, Proposition 3.1] is uniform over univalent functions. In [4, (3.3)] the same \(L\) works, and the bounded range of radii omitted near the center costs \(O(1)\) by Cauchy's estimate. Combining the two estimates as in [4, (3.4)] gives, for some fixed \(d_0>0\) and \(b=(k-1)\alpha>-1\),
+\[
+ \int_{r_0}^1 r^{1-p}(1-r^2)^b M_p(g_\rho,r)
+                   (4r^2-\alpha/k+p^2 d_0)\,dr\ll 1.
+\]
+
+\bankpage{One real arc}{2\quad From the disk to an inverse arc}
+
+Choose \(k=\alpha/(4+\lambda p^2)\) with \(0<\lambda<d_0\) sufficiently small. Then \(0<B=1+b<p^2/4\) and the last factor in the integral is bounded below by a positive constant near one. The range away from one contributes \(O(1)\) in absolute value. Integrate from \(r\) to \((1+r)/2\) near one and use monotonicity of the integral means by subharmonicity. Letting \(\rho\) increase to one proves~(1).
+
+\subhead{Local form} Let \(I\) be a real interval of length \(L\). Suppose \(Z\) is univalent on the upper half-disk of radius \(2L\) centered at the midpoint of \(I\), with image of diameter \(D_I\). For \(0<s<L/10\),
+\[
+ \int_I |L Z'(x+is)|^p\,\frac{dx}{L}\ll D_I^p(L/s)^B. \tag{2}
+\]
+Rescale the half-disk to a fixed size, map it conformally to the unit disk, and translate and divide the range by \(D_I\). Along the central part of the diameter the chart extends by reflection with derivative bounded above and away from zero. At small height \(s/L\) the image has distance comparable to \(s/L\) from the circle, and its argument is a coordinate with derivative bounded above and away from zero. Koebe distortion moves the derivative estimate to a single radius \(1-cs/L\), where (1) applies. Heights comparable to \(L\) follow directly by Cauchy's estimate. Distortion also compares the derivatives at \(x+is\) and \(x+iy\) for \(s\le y\le2s\).
+
+\subhead{A polynomial on the arc} Write \(f(z)=\prod_{j=1}^n(z-b_j)\) and
+\[
+       P(z)=1-\prod_{j=1}^n(1-\overline b_j z).
+\]
+For \(|z|\le1\) one has \(|f(z)|\le|1-P(z)|\), by comparing each factor. If \(P\) is constant use a radius. Otherwise \(1\le m=\deg P\le n\), \(P(0)=0\), and \(P\) omits 1 in the open disk.
+
+Lift the increasing real interval from zero under \(P\), starting at zero. At each critical value continue through the critical point, if necessary, in a local root coordinate for \(P-P(c)\). There are finitely many critical values. A lift staying in the disk has a limit at a finite endpoint, since its compact connected cluster set lies in one finite fiber. It must meet the circle by the time the target reaches 1. Stop at first contact. The increasing parameter gives a simple arc \(\gamma\) on which \(P\) maps bijectively to \([0,M]\), \(0<M\le1\).
+
+\bankpage{Boundary values}{3\quad A monotone trigonometric polynomial}
+
+Let \(\Psi\) map the exterior disk conformally onto the exterior of \(\gamma\), fixing infinity. Rotate its argument so that \(\Psi(1)=0\). The boundary extension has two arcs, called banks, each running once along \(\gamma\), and meeting at its tips. This follows from the prime ends of a slit. Here one can also use reflection on the analytic subarcs and local sector charts at the finitely many corners and at the two tips. Put
+\[
+ Z(\zeta)=\Psi(e^{-i\zeta}),\quad A(\zeta)=P(Z(\zeta))
+                 \qquad(\Im\zeta>0).
+\]
+The map \(Z\) is univalent on any vertical strip of width less than \(2\pi\) in the upper half-plane. It is uniformly bounded for \(0<\Im\zeta\le1\) by the maximum principle applied to \(\Psi(w)/w\), including infinity.
+
+The real function \(A(x)\) is a nonnegative trigonometric polynomial of degree \(m\). Indeed, \(P\circ\Psi\) has a Laurent expansion at infinity with highest degree \(m\). Continuity to the circle and reality there force the series to terminate at the other end at degree \(-m\). This gives an entire extension of \(A\). There is \(a\in(0,2\pi)\) with \(A(a)=M\). On \([0,a]\) the function increases strictly and on \([a,2\pi]\) it decreases strictly. Bernstein's inequality \(\|A'\|_\infty\le mM\) on the real axis gives
+\[
+                    \min(a,2\pi-a)\ge1/n. \tag{3}
+\]
+
+By Fejér--Riesz factorization choose \(c_0>0\) and \(|u_l|\le1\) such that
+\[
+ A(x)=c_0\prod_{l=1}^m|e^{ix}-u_l|^2,\qquad
+ h(\zeta)=\sum_{l=1}^m\frac{1+\bar u_l e^{i\zeta}}{1-\bar u_l e^{i\zeta}}.
+\]
+At least one \(u_l\) equals 1, the only possible boundary root. Define \(V(x)=\log A(x)\) away from \(2\pi\mathbb Z\). Direct differentiation gives
+\[
+                  V'(x)=\Im h(x). \tag{4}
+\]
+In the upper half-plane \(\Re h>0\). On each bank \(\Im h\) has a fixed weak sign. These two observations give a local integrability exponent arbitrarily close to two.
+
+\bankpage{Local control}{4\quad The cost of a narrow passage}
+
+Write \(cI\) for the interval concentric with \(I\) and of length \(c|I|\). Suppose \(L=|I|\le1/100\) and \(10I\) lies inside one open bank. For every fixed \(1<q<2\),
+\[
+ \int_{2I}|h(x)|^q\,\frac{dx}{L}\ll_q(n/L)^q . \tag{5}
+\]
+Indeed \(|h(x+iy)|\ll n/y\) for \(0<y\le1\). On the increasing bank use the rectangle of base \(8I=[\alpha_0,\alpha_1]\) and height \(L\). The harmonic function
+\[
+ \Im h(x+iy)+Cn\left(\frac1L+
+       \frac{y}{(x-\alpha_0)^2+y^2}+\frac{y}{(x-\alpha_1)^2+y^2}\right)
+\]
+is nonnegative by the minimum principle. At the two bottom corners \(h\) is continuous and the added terms are nonnegative. On the rectangle of base \(6I\) and height \(L\), the values of \(H=h+iC'n/L\) therefore lie in the closed first quadrant. The positive harmonic function
+\[
+                 \Re(e^{-i\pi q/4}H^q)\ge \cos(\pi q/4)|H|^q
+\]
+is \(O_q((n/L)^q)\) at the center. Harmonic measure from there on \(2I\) has density bounded below by \(c/L\), by scaling a fixed rectangle. This proves (5). For the decreasing bank shift down and use the fourth quadrant. The argument works with \(n\) replaced by \(m_0\) if \(|h(x+iy)|\le C m_0/y\) throughout the indicated chart.
+
+\subhead{Root distances} For \(d_l(x)=|e^{ix}-u_l|\) put \(T(x)^2=\sum_l d_l(x)^{-2}\), \(T>0\). We claim
+\[
+                   \int_I T^q\,\frac{dx}{L}\ll_q(n/L)^q . \tag{6}
+\]
+Let \(\mu\) be the sum of the \(m\) Poisson probability measures of the points \(u_l\), with atoms for boundary points. Its density relative to normalized angular measure on \(2I\) is \(\Re h\). If \(d_l(x)\le s\), the \(l\)-th measure gives at least a fixed positive mass to the arc of radius \(Cs\) about \(x\), by the Poisson kernel formula. Thus the number of such terms is at most \(Cs\,\mathcal M\mu(x)\) for centered maximal density \(\mathcal M\mu\). Starting at the resulting lower bound \(d_l(x)\gtrsim 1/\mathcal M\mu(x)\), dyadic summation gives \(T(x)\ll\mathcal M\mu(x)\). Large intervals cost \(O(n/L)\) on \(I\). The small ones stay in \(2I\), so (5) and the Hardy--Littlewood maximal inequality give (6).
+
+\bankpage{Length on each interval}{5\quad A path above the first bank}
+
+For \(0<x<a\) let
+\[
+ w(x)=\frac{c_*}{|V'(x)|+T(x)+1/x+1/(a-x)}
+\]
+with a small absolute \(c_*>0\). This is Lipschitz with absolute constant, since \(|V''|\le C T^2\) by (4) and \(|T'|\le T^2\) by \(|d_l'|\le1\). We have
+\[
+              |1-A(x+iy)|\le1\qquad (0\le y\le w(x)). \tag{7}
+\]
+Indeed \(A(\zeta)=c_0\prod_l(1-\bar u_l e^{i\zeta})(1-u_l e^{-i\zeta})\). For \(|\zeta-x|\le c/T(x)\), each factor has modulus at least half the corresponding \(d_l(x)\) and \(|(\log A)''|\le C T(x)^2\). Taylor expansion on the vertical segment gives
+\[
+ \left|\log\frac{A(x+iy)}{A(x)}\right|\le c_*+C c_*^2<1/10.
+\]
+Since \(0<A(x)\le1\), this implies \(|A(x+iy)|^2\le2\Re A(x+iy)\), proving (7). The same conclusion holds on \(|\zeta-a|\le c/n\) for an absolute \(c>0\), since Bernstein's inequality on all derivatives gives
+\(
+ |A(\zeta)-M|\le M(e^{n|\zeta-a|}-1).
+\)
+This disk is also free of zeros of \(A\).
+
+\subhead{Summing over widths} On an interval as in Section 4 with \(10I\subset (0,a)\), (5) and (6) give
+\[
+             \int_I (L/w)^q\,\frac{dx}{L}\ll_q n^q. \tag{8}
+\]
+Assume \(w\le L/100\) on \(I\). On the subset where \(2^{-j}\le w/L<2^{1-j}\), the length of the image of the graph \(x+iw(x)\) under \(Z\) is at most
+\[
+         C_q D_I\,2^{j B/p}\min\{1,(n2^{-j})^{q(p-1)/p}\}.
+\]
+This follows from (2) at height \(2^{-j}L\), distortion, Hölder's inequality and the measure bound from (8). Since \(B<2(p-1)\), choose \(q<2\) with \(q(p-1)>B\). Both geometric sums about \(2^j\asymp n\) converge with the required scale. In total,
+\[
+       \operatorname{length} Z\big(\{x+iw(x):x\in I\}\big)
+                                  \ll D_I n^{B/p}. \tag{9}
+\]
+
+\bankpage{The initial tip}{6\quad Matching the two sides at the start}
+
+Write \(B_r^+=\{\Im\zeta>0,\ |\zeta|<r\}\) and put
+\[
+ D(r)=\diam Z(B_r^+),\quad A_r=\operatorname{area} Z(B_r^+),\quad
+ m(r)=\sum_{l=1}^m\min\{1,r/d_l(0)\}.
+\]
+A term with zero denominator counts as one. In particular \(1\le m(r)\le n\). We will show that for \(r_0=c/n\) with a small absolute \(c>0\),
+\[
+                  \sum_{j\ge0}D(4^{-j}r_0)\ll 1+\log n. \tag{10}
+\]
+This handles an initial tip that could be deeply screened from infinity. The terminal tip will be accessible directly from outside the unit disk.
+
+\subhead{Radii with little change} Fix a small absolute \(\delta>0\), then a smaller \(\eta>0\). Call \(r\le r_0\) good if
+\[
+                 m(16r)-m(\delta r)\le \eta m(r). \tag{11}
+\]
+There are \(O(1+\log n)\) exceptions in the sum (10). Indeed the intervals from \(\log(\delta r)\) to \(\log(16r)\) have bounded overlap and failure entails an increase in \(\log m\) of at least \(\log(1+\eta)\).
+
+Write \(d_l=d_l(0)\). For a good radius, the number of intermediate roots \(2\delta r<d_l<8r\) is at most \(2\eta m(r)\) as each contributes at least \(1/2\) in (11). The far roots \(d_l\ge8r\) satisfy \(\sum_{\rm far}r/d_l\ll\eta m(r)\). Thus the number \(k\) of near roots \(d_l\le2\delta r\) lies between \((1-C\eta)m(r)\) and \(m(r)\).
+
+\subhead{One constant for both banks} With \(j_0\) intermediate roots put
+\[
+ b_r=\log c_0+2\sum_{\rm far}\log d_l+2(k+j_0)\log r .
+\]
+Then for both choices of sign,
+\[
+ \frac1r\int_r^{2r}|V(\pm s)-b_r-2k\log(s/r)|\,ds
+                 \ll(\delta+r^2+\eta)m(r). \tag{12}
+\]
+For near roots use \(\log|e^{\pm is}-u_l|=\log s+O(\delta+r^2)\), and for far ones use \(\log d_l+O(r/d_l)\). For an intermediate root subtract \(\log r\), giving absolute integral \(O(r)\) per root. After scaling, the positive part is bounded and the possible logarithmic singularity is integrable, since \(|e^{\pm is}-u_l|\gtrsim|s\mp\arg u_l|\) with the principal argument.
+
+\bankpage{Area contraction}{7\quad A loop around the initial subarc}
+
+On \([r,2r]\), both \(V(s)\) and \(V(-s)\) are increasing by (3). For \(\delta,\eta,c\) small enough their ranges contain
+\[
+                    J_r=[b_r+0.4 k,\ b_r+0.9 k].
+\]
+Indeed (12) gives a value below the lower endpoint on \([r,1.1r]\) and a value above the upper endpoint on \([1.9r,2r]\), on each side.
+
+On the same intervals the argument of (5) gives
+\[
+ \frac1r\int_r^{2r}|V'(\pm s)|^q\,ds\ll_q (m(r)/r)^q. \tag{13}
+\]
+Cover each interval by a fixed number of smaller intervals of lengths comparable to \(r\) whose tenfold enlargements stay in \(r/2\le |x|\le3r\) on the same side. At height \(0<y\le r\), at most \(8m(r)\) terms have \(d_l<8r\), each \(O(1/y)\). The others total \(O(m(r)/r)\) in absolute value, by the triangle inequality. This proves the claimed localization.
+
+\subhead{Choosing the loop} Let \(E=A_{4r}-A_r\). Except on a set of length at most \(\sigma r\) on each side, vertical segments of height \(2r\) from these intervals have image length \(\ll_\sigma\sqrt E\). Indeed, their squared lengths integrate to at most \(2rE\) on each side by Cauchy--Schwarz and the area formula. The segments of finite length extend to the real axis by continuity. The exceptional sets together have \(V\)-image of length \(O_q(\sigma^{1-1/q}m(r))\) by (13). Choose \(\sigma\) small enough to leave some value in \(J_r\). We get \(s,t\in[r,2r]\) with both lengths controlled and
+\[
+                         V(s)=V(-t),\qquad Z(s)=Z(-t),
+\]
+the latter by injectivity of \(P\) on \(\gamma\). Join the verticals at some height between \(r\) and \(2r\) by a horizontal segment of image length \(O(\sqrt E)\), using the same area estimate.
+
+The image of this three-segment crosscut is a Jordan curve. The rectangle below contains \(B_r^+\), and its bottom traces the same subarc twice with opposite orientations. The winding number around each interior image point is one by the argument principle on slightly contracted rectangles, followed by uniform continuity. Such a point lies off the boundary image by univalence and avoidance of \(\gamma\). Thus the loop encloses \(Z(B_r^+)\).
+
+\bankpage{The terminal tip}{8\quad Completing the escape}
+
+The loop gives \(D(r)\ll\sqrt{A_{4r}-A_r}\), hence \(A_r\le\lambda_0 A_{4r}\) with a fixed \(\lambda_0<1\) at each good radius, by \(A_r\le\pi D(r)^2\). At the other radii area still decreases. Since \(A_{4r_0}\ll1\), the good terms in (10) are bounded by a geometric series indexed by the number of preceding good radii. The exceptional terms are each bounded by an absolute constant. This proves (10).
+
+\subhead{Sum of the lengths} Follow \(Z(x+iw(x))\) for \(0<x\le x_*=a-\xi/n\) with \(\xi>0\) small and fixed. This extends continuously to \(Z(0)=0\). Divide each half of \((0,a)\) into dyadic shells measured from the nearer endpoint. Split each shell into a fixed sufficiently large number of equal parts \(I\) to have \(L\le1/100\) and \(10I\subset (0,a)\). Choose \(c_*\) in Section 5 small enough to have \(w\le L/100\).
+
+By (3), \(O(1+\log n)\) parts meet \([r_0/10,x_*]\). Their \(D_I\) are bounded. The remaining half-disks at the left lie in half-disks from (10) of comparable radii to their distances from zero, at most a fixed number per radius. By (9) and (10) the length so far is \(O((1+\log n)n^{B/p})\).
+
+\subhead{A short final segment} For small \(\xi\), the zero-free disk about \(a\) from (7) gives \(d_l(x_*)\gtrsim 1/n\), since a closer root would give a zero there by a local logarithm. Thus \(T(x_*)\ll n^{3/2}\). Bernstein's inequality and \(A(x_*)\ge M/2\) give \(|V'(x_*)|\le 2n\), so \(w(x_*)\gtrsim n^{-3/2}\).
+
+Let \(z_*=Z(a)\), \(z_s=(1+s)z_*\) and \(u_s=1/\Psi^{-1}(z_s)\) for \(0<s<1/10\). Then \(u_s\to e^{ia}\). Schwarz's lemma gives \(|u_s|\le(1+s)^{-1}\). The univalent disk function \(1/(\Psi(1/u)-z_*)\) vanishes at zero and omits \(-1/z_*\), so its initial derivative has modulus at most four. By Koebe growth at \(u_s\) we get \(1-|u_s|\ll\sqrt s\). Schwarz--Pick on the disk of radius \(s\) about \(z_s\) gives \(|du_s/ds|\ll s^{-1/2}\), hence \(|u_s-e^{ia}|\ll\sqrt s\).
+
+\bankpage{Intrinsic distance}{9\quad A geometric lower bound}
+
+Take \(s=c_1/n^2\) with small fixed \(c_1>0\). Choose \(\zeta_s\) near \(a\) with \(e^{i\zeta_s}=u_s\). Then \(|\zeta_s-a|<c/(10n)\), \(\Im\zeta_s\gtrsim n^{-2}\) and \(Z(\zeta_s)=z_s\) is outside the disk. In the admissible half-disk of Section 5, join \(x_*+iw(x_*)\) to \(\zeta_s\) by vertical segments and a horizontal segment at height \(c/(4n)\). We take \(\xi\) sufficiently small here. Since \(|Z'(x+iy)|\ll 1/y\) for \(0<y<1/2\), the image length is \(O(1+\log n)\).
+
+Stop at first contact with the circle. Equations (7) and \(|f|\le|1-P|\) in the disk give the required path. Since \(B/p<p/4=1-1/\sqrt2\), we absorb the logarithm by taking \(\varepsilon=(p/4-B/p)/2\). This proves the upper bound.\proofend
+
+\subhead{The converse construction} Let \(K\) be a compact connected set of diameter one in the plane with connected complement. Its normalized conformal exterior map \(\Psi\) takes the exterior of \(\DD\) onto the complement of \(K\) in the sphere and fixes infinity. Write \(G(\Psi(w))=\log|w|\) and set \(G=0\) on \(K\). Put \(U_t=\{G<t\}\), the domain inside the corresponding level curve. Write \(d_{U_t}\) for the infimum of Euclidean lengths of joining paths contained in \(U_t\).
+
+\thm{Theorem 2} There are absolute \(c,C>0\) such that, if \(0<t<1/10\), \(a,b\in K\) and \(n\ge Ct^{-1}\log(1/t)\), then
+\[
+                 S_{\TT}(n)\ge c\,d_{U_t}(a,b)-C. \tag{14}
+\]
+This remains true for the Hausdorff measure convention.
+
+We can assume \(a\ne b\). Translate \(a\) to zero. Since \(K\) is then inside the closed unit disk, \(G(z)\ge\log|z|\) for \(|z|>1\) by Schwarz's lemma after inversion. Scale by \(1/8\), so \(U_t\) lies inside \(|z|<1/4\). The Green parameter is unchanged. For Sections 10--12, \(K,a,b\) denote these rescaled objects and \(D=U_t\). All constants are uniform in \(K\).
+
+\bankpage{A buffer near the geodesic}{10\quad Keeping away from the boundary}
+
+Let \(\gamma_0\) be the hyperbolic geodesic from \(a\) to \(b\) in \(D\). We claim that for some absolute \(\delta,c_2>0\), its hyperbolic \(c_2\)-neighborhood in \(D\) lies in \(U_{(1-\delta)t}\).
+
+For every angle \(\theta\) use the chart
+\[
+            \Phi(\zeta)=\Psi(\exp(t+i\theta+t\zeta)),\qquad |\zeta|<1/2.
+\]
+It is injective, and the part in \(D\) corresponds to the left half-plane \(H\). On \(H\cap\{|\zeta|\le1/4\}\) the pulled-back hyperbolic metric of \(D\) is uniformly comparable with that of \(H\). Indeed, for \(u=|\Re\zeta|\) the disk of radius \(u\) about \(\zeta\) maps into \(D\), so Koebe gives
+\[
+          \dist(\Phi(\zeta),\partial D)\ge u|\Phi'(\zeta)|/4.
+\]
+The segment to \(i\Im\zeta\) stays in the chart of radius \(1/4\), giving the reverse bound up to a constant by distortion. Apply the comparison of hyperbolic density with reciprocal boundary distance in a simply connected proper domain.
+
+\subhead{Excursions} The endpoints of \(\gamma_0\) are outside the chart. Each excursion into the smaller half-disk pulls back to a curve in \(H\) with ends on the geodesic \(\mathcal L=\{|\zeta|=1/4\}\cap H\). Every subarc has hyperbolic length in \(H\) at most \(M_0\) times the distance between its ends in \(H\), for a fixed \(M_0\). Use metric comparison twice, since the geodesic of \(H\) between the ends stays in the closed half-disk by hyperbolic convexity.
+
+In signed distance \(u\) and arclength \(v\) along \(\mathcal L\) the metric of curvature \(-1\) is \(du^2+\cosh^2(u)\,dv^2\), with \(u>0\) inside. This follows by mapping the line to a vertical geodesic in the upper half-plane and using \(e^v(\tanh u+i/\cosh u)\). Choose \(B_0\) with \(\cosh B_0\ge2M_0\). A subarc of length \(l\) above \(B_0\) with ends at \(B_0\) has \(|\Delta v|\le l/\cosh B_0\). Joining the ends via \(\mathcal L\) gives \(l\le M_0(2B_0+l/\cosh B_0)\), so \(l\le4M_0 B_0\). The distance \(u\) is uniformly bounded.
+
+\bankpage{A strip coordinate}{11\quad Approximating a barrier}
+
+Distance to \(\mathcal L\) is at least \(\log((1/4)/|\zeta|)\), by integrating the hyperbolic metric of \(H\). The geodesic therefore misses \(|\zeta|<2\delta\) in every chart for some absolute \(0<\delta<1/8\). A point of \(D\) with \(G\ge(1-\delta)t\) has \(|\zeta|\le\delta\) in its own angular chart. Reaching the geodesic costs a fixed positive distance just to leave \(|\zeta|<2\delta\), by the same comparison. This proves the claim of Section 10.
+
+Let \(q\) map \(D\) conformally onto the strip \(|\Im w|<\pi/2\), taking \(a\) to zero and \(b\) to \(L>0\). The segment \([0,L]\) corresponds to \(\gamma_0\). For a sufficiently large absolute \(\lambda\), the rectangle
+\[
+           \mathcal R=[-1/\lambda,L]+i[-\pi/\lambda,\pi/\lambda]
+\]
+lies in the hyperbolic \(c_2\)-neighborhood of the segment, since the strip density is bounded on its central half. Hence \(q^{-1}(\mathcal R)\subset U_{(1-\delta)t}\).
+
+Put \(K'=\overline{U_{(1-\delta)t}}\), \(\eta=\delta t/2\) and \(F=\lambda q\). We need a polynomial \(P\) of degree \(d\ll t^{-1}\log(1/t)\), \(P(0)=1\), satisfying
+\[
+ \|\log P-F\|_{K'}\le1/10,\qquad \|P\|_{\overline\DD}\le e^{C_3d}. \tag{15}
+\]
+Here the logarithm is continuous on \(K'\). We give the argument of [5, Section 12] for this setting.
+
+\subhead{A contour identity} Let \(\Psi_0(w)=\Psi(e^{(1-\delta)t}w)\), the exterior map of \(K'\), and set
+\[
+ \Gamma(v)=\Psi_0(e^{\eta/2+iv}),\quad D_0(v)=i(F\circ\Gamma)'(v),
+ \qquad L_z(v)=\log(1-z/\Gamma(v)).
+\]
+In \(|\Im v|<\eta/2\) the contour values lie in \(D\setminus K'\). Since \(|\Im F|\) is bounded by an absolute constant, the harmonic gradient estimate gives \(|D_0|\ll1/\eta\) in \(|\Im v|<\eta/4\). For \(z\in K'\) take the logarithm that vanishes at infinity in the exterior coordinate. It exists since \(1-z/\Psi_0(w)\) is holomorphic and nonzero there, including infinity. This also shows that \(L_z\) has only strictly negative Fourier modes and varies continuously with \(z\).
+
+\bankpage{Positive charges}{11.1\quad Sampling a real density}
+
+In \(|\Im v|<\eta/4\), Koebe's quarter theorem applied on the disk of radius \(|w|-1\) at \(w=e^{\eta/2+iv}\) gives \(|\Gamma'|\ll \dist(\Gamma,K')/\eta\). Hence
+\[
+ |L_z'|=|\Gamma'/(\Gamma-z)-\Gamma'/\Gamma|\ll 1/\eta .
+\]
+The mean of \(L_z\) on each horizontal period is zero, so \(|L_z|\ll1/\eta\) there. Write \(\av{\cdot}\) for the normalized mean over a period. Cauchy's formula and integration by parts give
+\[
+ F(z)=F(z)-F(0)=\frac{1}{2\pi i}\int_0^{2\pi} F(\Gamma(v))L_z'(v)\,dv
+                 =\av{L_zD_0}. \tag{15a}
+\]
+For \(D_+\), the strictly positive Fourier part of \(D_0\), we have
+\(
+ |D_+|\ll\eta^{-1}\log(1/\eta)
+\)
+in \(|\Im v|<\eta/8\). Compute coefficients on \(\Im v=-3\eta/16\) and sum the geometric kernel. Its modulus at real integration variable \(u\) is at most \(C/(\eta+\dist(\Re v-u,2\pi\mathbb Z))\).
+
+Set \(d=\lceil C_4\eta^{-1}\log(1/\eta)\rceil\) with \(C_4\) large enough for
+\[
+ \rho(v)=d+D_+(v)+\overline{D_+(\bar v)},\qquad |\rho/d-1|\le1/4
+\]
+on the smaller strip. The density is real and positive on the real axis. By the modes of \(L_z\), (15a) gives \(F(z)=\av{L_z\rho}\). Put \(T_0(v)=d^{-1}\int_0^v\rho\). It commutes with shifts by \(2\pi\) and is injective by integrating the derivative estimate on line segments. Its inverse \(J_0\) is holomorphic on \(|\Im u|<\eta/32\) with values in \(|\Im v|<\eta/8\). Indeed choose real \(v_0\) with \(T_0(v_0)=\Re u\). On \(|v-v_0|=\eta/16\), compare \(T_0(v)-u\) with \(v-v_0\). The error is at most \(3\eta/64\), so Rouché applies.
+
+At \(u_j=2\pi(j+1/2)/d\), \(0\le j<d\), let \(b_j=\Gamma(J_0(u_j))\) and \(P(z)=\prod_j(1-z/b_j)\). The mean of \(L_z\circ J_0\) is \(F(z)/d\). Shift its Fourier integrals to heights \(\pm\eta/64\) and sum the nonzero multiples of \(d\) retained by sampling. The sum of the \(d\) sampled logarithms differs from \(F(z)\) by at most
+\[
+            \frac{Cd}{\eta}\frac{e^{-d\eta/64}}{1-e^{-d\eta/64}} \le 1/10
+\]
+for large enough \(C_4\).
+
+\bankpage{Forcing a detour}{12\quad The polynomial and the exit}
+
+Let \(a_*\) be the leading coefficient of \(\Psi_0\) at infinity. Its modulus is at least \(\diam(K')/4\), by Koebe's theorem on \(1/(\Psi_0(1/w)-z_0)\), which omits \(1/(z_1-z_0)\) for any distinct \(z_0,z_1\in K'\). By the mean value property for \(\log|\Psi_0(w)/(a_* w)|\) at infinity,
+\[
+                 \av{\log|\Gamma|}=\log|a_*|+\eta/2 .
+\]
+Since \(|\Gamma|<1\) on the real line, \(\av{-\log|\Gamma\circ J_0|}\le (5/4)\log(1/|a_*|)\). The derivative bound \(O(1/\eta)\) gives mean sampling error \(O(1/(d\eta))\), so \(\sum_j-\log|b_j|\ll d\). The bound \(|1-z/b_j|\le 2/|b_j|\) for \(|z|\le1\) finishes (15).
+
+\subhead{Completion} Following [3], take \(\xi=e^{-C_5d}\) with \(C_5\) large and put
+\[
+ Q=1+\xi(1-P),\qquad Q^*(z)=z^d\overline{Q(1/\bar z)},\qquad
+ f(z)=Q(z)+z^{n-d}Q^*(z).
+\]
+Here \(|Q-1|<1/2\) in the disk by (15). For \(n>d\), \(f\) is monic of degree \(n\), since \(Q(0)=1\). On the circle \(|Q^*/Q|=1\), so the ratio has modulus at most one throughout the disk. Thus \(f\) has no roots inside, and \(f(z)=z^n\overline{f(1/\bar z)}\) excludes exterior roots.
+
+On \(|z|\le1/4\), the reflected term has modulus at most \((3/2)4^{-(n-d)}<\xi/4\) for \(n\ge C_6d\). On the images under \(q^{-1}\) of the horizontal sides of \(\mathcal R\), \(\Im F=\pm\pi\). On the back side \(\Re F=-1\). Equation (15) gives \(\Re(1-P)\ge1/2\) on all three sides, hence \(\Re f>1\) there.
+
+\subhead{First exit} Every admissible path reaches the front. That point is joined to \(b\) within \(D\) at bounded Euclidean cost, since a vertical segment to \(L\) in the strip has bounded hyperbolic length, and the density on \(D\) dominates the disk density. The function \(z\mapsto d_D(a,z)\) is 1-Lipschitz on each ball in \(D\). By partitioning into Borel pieces in countably many such balls, it cannot increase \(\HH^1\). Its image up to the front contains an interval of length at least \(d_D(a,b)-O(1)\). Undo the scaling to get (14).\proofend
+
+\bankpage{A periodic deformation}{13\quad A two-frequency map}
+
+We now construct a simple arc to which Theorem 2 applies. The constants for this construction are
+\[
+ q=20,\quad h=1/5,\quad T=4=qh,\quad A=2,\quad B=7/20.
+\]
+Write \(w=x+iy\). Use \(W(w)=w\) for \(|x|\ge T\), and set
+\[
+ W(w)=w+A\cosh w+B\sinh(2w)\qquad (|x|\le h).
+\]
+On \(h\le x\le T\) take
+\[
+ W(w)=x+a\cos y+c\cos(2y)+i\big(y+b\sin y+d\sin(2y)\big).
+\]
+Interpolate \(a,b,c,d\) linearly in \(x\) between consecutive rows of the following table. Decimals throughout denote exact rationals.
+\[
+\begin{array}{c@{\quad}rrrr}
+\toprule
+ x&a&b&c&d\\ \midrule
+ .2&A\cosh h&A\sinh h&B\sinh(2h)&B\cosh(2h)\\
+ .5&1.9&.65&.2&.34\\
+ 1&1.65&.85&.2&.23\\
+ 2&1.1&.9&.125&.08\\
+ 4&0&0&0&0\\ \bottomrule
+\end{array}
+\]
+Complete by the symmetry \(W(-w+i\pi)=-W(w)+i\pi\), which holds also on the central strip. All formulas agree on the seams.
+
+\subhead{Differential} On each positive transition strip write the columns as
+\[
+\begin{aligned}
+ D&=(1+a'\cos y+c'\cos(2y),\ b'\sin y+d'\sin(2y)),\\
+ E&=(-a\sin y-2c\sin(2y),\ 1+b\cos y+2d\cos(2y)).
+\end{aligned}
+\]
+Put \(J=\det(D,E)\), \(H=(|D|^2+|E|^2)/2\). Sections 16 and 17 verify the numerical inequalities we will need. In particular
+\[
+          .3<J<2.4,\qquad E_2>0 \tag{16}
+\]
+uniformly on the closure of each transition strip, taking the derivative from inside that strip at either endpoint. The symmetry transfers these estimates to the negative strips.
+
+\bankpage{Disjoint strips}{14\quad Composition with a uniform distortion bound}
+
+On the central strip \(\Re W'\) is positive. Its boundary values are \(E_2\) by tangential differentiation, so this follows from the minimum principle on the periodic cylinder. For fixed \(x\), the map \(y\mapsto\Im W(x+iy)\) is strictly increasing onto \(\RR\). Along the locus where this output is fixed the derivative of the real output with respect to \(x\) is the Jacobian divided by \(\partial_y\Im W\). It is positive on each piece. Continuity and the identity outside the strips prove global bijectivity. The map is a homeomorphism by properness, and quasiconformal by the piecewise derivative bounds.
+
+\subhead{Frequencies} Fix \(N\ge1\). Choose phases \(\theta_j\) independently and uniformly on \([0,2\pi]\). Define
+\[
+ m_j=q^j,\quad W_j(w)=\frac{W(m_jw+i\theta_j)-i\theta_j}{m_j},
+ \qquad \mathcal F=W_0\circ\cdots\circ W_N.
+\]
+Each \(W_j\) preserves the strip \(|x|<T/m_j\) and fixes its complement. At a point with \(h/m_j<|x|<T/m_j\), all finer factors are the identity. After \(W_j\), all coarser factors act conformally, since \(T/m_j=h/m_{j-1}\) for \(j>0\). Thus at almost every point at most one factor contributes distortion. On the innermost strip \(|x|<h\delta\), where \(\delta=q^{-N}\), the composite is conformal.
+
+\subhead{The plane map} The relation \(\mathcal F(w+2\pi i)=\mathcal F(w)+2\pi i\) defines a homeomorphism \(f\) by
+\[
+ f(e^w)=\exp\mathcal F(w),\qquad f(0)=0.
+\]
+It is the identity off \(e^{-T}<|z|<e^T\). It is uniformly quasiconformal, hence uniformly quasisymmetric [6]. By this we mean that \(|f(u)-f(v)|/|f(u)-f(w)|\) is at most \(\eta(|u-v|/|u-w|)\) for distinct inputs and one increasing homeomorphism \(\eta\) of \([0,\infty)\), independent of \(N\) and all phases. The inverse has the same type of bound.
+
+\bankpage{Growth of derivatives}{15\quad Mean logarithmic gain}
+
+The \(y\)-average of \(\log|W'(x+iy)|\) on the central strip is independent of \(x\). It is affine by harmonicity and periodicity, and even by symmetry. To evaluate it put \(z=e^{iy}\). Then
+\[
+ z^2 W'(iy)=Bz^4+(A/2)z^3+z^2-(A/2)z+B.
+\]
+There are no real zeros. For real \(z\ne0\) the quotient by \(z^2\) is \(1+2B+Av+4Bv^2\) with \(v=(z-1/z)/2\), and \(A^2<16B(1+2B)\). Nor are there zeros on the unit circle. The zeros are invariant under conjugation and \(z\mapsto-1/z\). Write \(r\) for the product of the inner pair and \(u\) for its sum. Thus \(0<r<1\) and the quartic is
+\[
+ B(z^2-uz+r)(z^2+(u/r)z+1/r).
+\]
+Comparison gives \(u=Ar/(2B(1-r))\) and
+\[
+          1=B(r+1/r)-\frac{A^2r}{4B(1-r)^2}.
+\]
+The right side decreases strictly on \((0,1)\) and is less than one at \(B/1.79\). Jensen's formula therefore gives a mean
+\[
+                  \mu=\log(B/r)>\log(1.79)>.582 .
+\]
+
+\subhead{Adding the gains} Fix \(y_0\). At the input \(w_j\) to \(W_j\) in the evaluation of \(\mathcal F(iy_0)\), we have \(|\Re w_j|< h/m_j\) by strip preservation. Conditional on the phases with index larger than \(j\), this input is fixed. Averaging over \(\theta_j\) now gives mean \(\mu\) for \(\log|W_j'(w_j)|\). These bounded increments, after centering, are pairwise orthogonal by conditional expectation. Their sum has variance \(O(N+1)\), so with probability tending to one uniformly in \(y_0\),
+\[
+             \log|\mathcal F'(iy_0)|\ge .58(N+1). \tag{17}
+\]
+
+\bankpage{Distortion certificate}{16\quad Bounding an angular integral}
+
+For a map \(F\) with positive Jacobian define the directional distortion
+\[
+ \mathcal D(F,\alpha)=\frac{|DF\,(\cos\alpha,\sin\alpha)|^2}{\det DF}.
+\]
+Its average over any half-circle of directions for \(F=W\) equals \(H/J\). Write
+\[
+ M(x)=\frac1{2\pi}\int_0^{2\pi}\frac{H(x,y)}{J(x,y)}\,dy
+\]
+on each transition strip, using that strip's values at its endpoints.
+
+\subhead{Samples} At fixed \(x\), all of \(H,J,E_2\) are trigonometric polynomials of degree at most four. The rational interval calculation in \href{\repo/blob/v1.1.0/review/waves.py}{\texttt{review/waves.py}} checks at the two ends and the three internal quarter-division points of each of the four positive strips that
+\[
+ .34<J<2.30,\qquad .2<E_2<3
+ \quad\text{at } y=2\pi j/128,\quad 0\le j<128.
+\]
+At either extremum of a real trigonometric polynomial \(P\) of degree at most four, the nearest sample differs by at most
+\[
+ \tfrac12(\pi/128)^2\|P''\|_\infty
+ \le 8(\pi/128)^2\|P\|_\infty<.005\|P\|_\infty
+\]
+by Bernstein's inequality. Thus \(\|J\|_\infty\le 2.30/.995<2.4\) and \(J>.34-.005\cdot2.4>.3\). Likewise \(\|E_2\|_\infty\le3/.995\) and \(E_2>0\). Since \(D\) is constant and \(E\) affine in \(x\) on each strip at fixed \(y\), these bounds extend by interpolation. This proves (16).
+
+\subhead{Quadrature} We now have \(|1-3J/4|\le .8\). The polynomial
+\[
+              R=\tfrac34 H\sum_{\ell=0}^{29}(1-3J/4)^\ell
+\]
+has degree at most 120 in the angular variable. Its mean is exactly its sample mean by orthogonality of the 128th roots of unity.
+
+\bankpage{Integration across strips}{17\quad The cost per scale}
+
+With \(\rho=.8^{30}\), the geometric sum gives
+\[
+        (1-\rho)H/J\le R\le (1+\rho)H/J.
+\]
+At each of the 20 sample abscissae, \(M\) is therefore at most the discrete mean of \(H/J\) multiplied by \((1+\rho)/(1-\rho)\). The resulting upper bounds for \(1000 M\), rounded up, are listed in order of increasing \(x\) on each strip.
+\[
+\begin{array}{c@{\qquad}rrrrr}
+\toprule
+ {}[a,b]& a & (3a+b)/4 & (a+b)/2 & (a+3b)/4 & b\\ \midrule
+ {}[.2,.5]&1403&1407&1413&1421&1433\\
+ {}[.5,1]&2011&1968&1935&1912&1903\\
+ {}[1,2]&2699&2492&2339&2239&2203\\
+ {}[2,4]&3424&2303&1733&1390&1176\\ \bottomrule
+\end{array}
+\]
+
+\subhead{Convexity} In a single strip \(H\) is a sum of squares of affine functions of \(x\) with positive weights. A square of an affine function divided by a positive affine function is convex by Cauchy--Schwarz. This proves convexity of \(M\) separately in each row. Between adjacent nodes \(s<t\) with bounds \(u,v\) for \(M\), the chord integrates against \(dx/x\) to
+\[
+           \frac{ut-vs}{t-s}\log(t/s)+v-u .
+\]
+Summing the sixteen contributions gives
+\[
+             \int_h^T M(x)\,\frac{dx}{x}<5.743<5.76. \tag{18}
+\]
+The cost on the other side is identical by symmetry.
+
+\subhead{Reproduction} The script encloses the exponentials at the first node by Taylor series with geometric tails, then uses reciprocals. The angular samples require only \(\cos y\), \(\cos(2y)=2\cos^2y-1\) and \(\sin^2 y=1-\cos^2 y\). Repeated half-angle formulas use integer square roots with outward rounding. Logarithms use the series for \(2\operatorname{arctanh}((z-1)/(z+1))\), again with geometric tails. No floating-point estimates enter (16)--(18).
+
+\bankpage{Selection of phases}{18\quad Measuring both sides of the arc}
+
+Put \(\zeta=x+iy\) and, for each sign, let \(S_j^\pm\) be the infinite strip where \(h/m_j<\pm x<T/m_j\). With base angle \(y_0\) define
+\[
+ X_j^\pm(y_0)=\frac1\pi\iint_{S_j^\pm}
+ \mathcal D\big(\mathcal F(iy_0+\cdot),\arg\zeta\big)
+              \frac{\area(\zeta)}{|\zeta|^2}.
+\]
+The differential is evaluated at \(\zeta\). Each variable is bounded by the quasiconformal constant times \(\log q\), since integrating \(dy/(x^2+y^2)\) gives \(\pi/|x|\). By Section 14 the distortion depends only on \(\theta_j\), as conformal postcomposition cancels out of the quotient. For either fixed sign we thus have independence over \(j\).
+
+\subhead{Expectation} Fix \(x\). Substituting \(y=x\tan\alpha\) turns \(dy/(x^2+y^2)\) into \(d\alpha/|x|\) over a half-circle, with orientation adjusted if necessary. Averaging over \(\theta_j\) first makes \(m_j(y_0+y)+\theta_j\) uniform modulo \(2\pi\) for every \(\alpha\). The subsequent average over directions gives exactly \(M(m_j|x|)\), using symmetry on the negative side. Hence
+\[
+       \mathbb E X_j^\pm=\int_h^T M(x)\,\frac{dx}{x}<5.76.
+\]
+Chebyshev's inequality gives, simultaneously with (17),
+\[
+ \sum_{j=0}^N X_j^+(y_0)\le 5.77(N+1),\qquad
+ \sum_{j=0}^N X_j^-(y_0)\le 5.77(N+1) \tag{19}
+\]
+with probability tending to one uniformly in \(y_0\). A union bound suffices for the three estimates.
+
+\subhead{Good angles} Put \(I=[-1/4,1/4]\) and \(I'=[-1/2,1/2]\). An angle is good if (17) and (19) hold. By Fubini, for each sufficiently large \(N\) some choice of phases makes at least half the measure of \(I\) good. Fix such a choice and set \(K=f(e^{i I'})\).
+
+\bankpage{Boundary coordinates}{19\quad Exterior coordinates on each side}
+
+Let \(\Psi\) and \(G\) be the exterior map and Green function of \(K\) as in Section 9, without yet normalizing its diameter. We claim, for absolute \(c,c_1>0\), that for each good \(y_0\)
+\[
+ G(f(e^{x+iy_0}))\ge c\exp(-5.77N)
+                \qquad(h\delta\le |x|\le c_1). \tag{20}
+\]
+
+\subhead{A fixed reference arc} Write \(J_0\) for the normalized exterior map of \(e^{iI'}\). The inverse has a conformal continuation across either side of the open arc, taken separately. This follows by sending the circle to a line with a pole outside the arc and using the Joukowski map for a segment. The map
+\[
+             P_0=\Psi^{-1}\circ f\circ J_0
+\]
+is a quasiconformal self-map of the exterior disk fixing infinity. By boundary extension and reflection in the unit circle [6] it extends to a uniformly quasisymmetric map of the plane fixing zero.
+
+\subhead{One side at a time} For \(\Re\zeta>0\), \(|\zeta|<r_0\), set
+\[
+           L(\zeta)=\Psi^{-1}\big(f(\exp(iy_0+\zeta))\big).
+\]
+Reflect across the imaginary axis by \(L(-\bar\zeta)=1/\overline{L(\zeta)}\). On this disk \(L\) is the extension of \(P_0\) composed with the corresponding continued coordinate \(J_0^{-1}\circ\exp(iy_0+\cdot)\). Choose \(0<r_0<T\) small and fixed. By compactness of \(I\) inside \(I'\), these latter charts are uniformly bi-Lipschitz up to the closed disk. Hence \(L\) is uniformly quasisymmetric. Its outer circle stays a fixed distance from \(L(0)\), by comparison under \(P_0\) with the distance of the base point on the unit circle to zero.
+
+For \(0<x\le r_0/2\), quasisymmetry and reflection give
+\[
+ |L(x)-L(0)|\asymp |L(x)-L(-x)|
+     =|L(x)|-|L(x)|^{-1}\asymp |L(x)|-1.
+\]
+Also \(|L(x)|\) is uniformly bounded by the same normalization.
+
+\bankpage{Winding and energy}{20\quad The energy of a transported angle}
+
+Set \(r=h\delta\) and \(d=|L(r)-L(0)|\). The image of \(r<|\zeta|<r_0\) contains the round annulus about \(L(0)\) between radii \(C d\) and \(c_0\) for fixed \(C,c_0>0\). Indeed, quasisymmetry bounds the inner boundary distance by \(C d\), and Section 19 bounds the outer distance below by \(c_0\). If the radii are reversed the logarithmic lower bound below is automatic.
+
+Transport \(\arg\zeta\) by \(L^{-1}\) as a circle-valued function. Its Dirichlet energy on the image annulus is
+\[
+ \mathcal E=\iint_{r<|\zeta|<r_0}
+           \mathcal D(L,\arg\zeta)\,\frac{\area(\zeta)}{|\zeta|^2}.
+\]
+In fact the tangent unit vector transforms by the inverse transpose of \(DL\) to a vector of norm \(|DL\,e_r|/\det DL\), where \(e_r=\zeta/|\zeta|\). The formula follows by division by \(|\zeta|\), squaring and changing variables. One can use local branches of the angle and the Sobolev chain rule for the quasiconformal inverse [6].
+
+\subhead{Lower estimate} On almost every concentric circle of radius \(s\) in the contained round annulus the transported angle is absolutely continuous in local charts, by Sobolev slicing in polar coordinates. Its winding number is one. Cauchy--Schwarz bounds the integral of the squared tangential derivative along that circle below by \(2\pi/s\). Thus \(\mathcal E\ge 2\pi\log(c_0/(C d))\).
+
+\subhead{Upper estimate} Reflection doubles the contribution of the right half. There conformal postcomposition leaves just the distortion of \(\mathcal F(iy_0+\cdot)\). The part \(0<x<r,\ |\zeta|>r\) costs \(O(1)\), by scaling and the convergence of the integral of \(1/|\zeta|^2\) on this region. The remaining half lies in the strips of Section 18. Hence
+\[
+       \log(1/d)\le O(1)+\mathcal E/(2\pi)
+             \le O(1)+\sum_{j=0}^N X_j^+(y_0)\le O(1)+5.77N .
+\]
+For \(r\le x\le r_0/2\), quasisymmetry gives \(|L(x)-L(0)|\gtrsim d\). Now \(G=\log|L(x)|\gtrsim d\). Starting on the left with \(X_j^-\) proves (20) for negative \(x\) as well.
+
+\bankpage{Forced length}{21\quad Counting crossings}
+
+Take \(t=c_2\exp(-5.77N)\) with \(0<c_2<c\) from (20). The preimage \(f^{-1}(U_t)\) lies in a fixed small neighborhood of \(e^{iI'}\) for large \(N\). Indeed, its points off that arc have the form \(J_0(v)\) with \(1<|P_0(v)|<e^t\). The normalization and quasisymmetry of \(P_0^{-1}\) give \(\dist(v,\TT)=o(1)\) uniformly, by comparison with the radial projection and zero. Use continuity of the fixed \(J_0\) up to the circle. The neighborhood admits a single argument extending \(I'\) and lies in \(|\log|z||<c_1\).
+
+Pull back any path joining the endpoints of \(K\) inside \(U_t\), starting at the image of \(e^{-i/2}\). It crosses every angle of \(I\) in order by first hitting times. At good angles the preimage crossing must satisfy \(|\log|z||<h\delta\) by (20).
+
+\subhead{Separation} Partition \(I\) into equal intervals of length comparable to \(\delta\). At least half the intervals meet the good set. Retain the more numerous parity class of those intervals and choose a good angle \(y_j\) from each, in increasing order. The corresponding crossings \(z_j\) of the pulled-back path satisfy \(|z_j-z_{j+1}|\gtrsim\delta\), taking the terminal endpoint for the last comparison. Both \(e^{iy_j}\) and \(e^{i(y_j+c_3\delta)}\) are within \(O(\delta)\) of \(z_j\). Hence
+\[
+\begin{aligned}
+ |f(z_j)-f(z_{j+1})|&\gtrsim |f(e^{iy_j})-f(e^{i(y_j+c_3\delta)})|\\
+ &\gtrsim \delta |f'(e^{iy_j})|\gtrsim \delta e^{.58N}.
+\end{aligned}
+\]
+Use quasisymmetry, then Koebe distortion in the disk of radius \(h\delta/2\) about \(e^{iy_j}\) with \(c_3<h/8\), then (17) and \(|f(e^{iy_j})|\ge e^{-T}\).
+
+Summing gives length \(\gtrsim e^{.58N}\). The diameter of \(K\) is bounded above and below by normalization and quasisymmetry. Scale it to one and apply (14). Thus \(S_{\TT}(n)\gtrsim e^{.58N}\) for \(n\ge C(N+1)e^{5.77N}\). Taking the largest admissible \(N\) proves Theorem 1, since \(.58/5.77=58/577>1/10\).\proofend
+
+\bankpage{Scope and sources}{22\quad What can be checked automatically}
+
+The \href{\repo/blob/v1.1.0/review/waves.py}{rational certificate} checks the quartic comparison and logarithmic gain, both bounds at the angular samples, the interpolation margins, the twenty entries of the table and the weighted sum of chords. The analytic passage from samples to integrals is given in Sections 16 and 17. A \href{\repo/blob/v1.1.0/review/moments.py}{second calculation} verifies the table independently by enclosing polynomial coefficients and integrating against the exact moments of \(\cos y\).
+
+The \href{\repo/blob/v1.1.0/lean/Banks.lean}{Lean supplement} includes the summation over good and exceptional radii, the quartic implication, and the convexity and sampling inequalities. See the \href{\repo/blob/v1.1.0/review/README.md}{verification guide} for the exact statements, negative controls and \href{\repo/blob/v1.1.0/evidence/replay.txt}{audit output}. Theorems 1 and 2 are written proofs. Neither the conformal mapping arguments nor the entire theorems have been checked in Lean.
+
+\subhead{Contributions} Juan Soriano initiated and directs the project. OpenAI Codex (GPT-6) developed the mathematical arguments, software and article. Separate Codex work contributed the two-sided construction and internal proof checks. We make no claim of external verification or priority here.
+
+\section{References}
+
+{\small
+[1] W. K. Hayman and E. F. Lingham, \href{https://arxiv.org/pdf/1809.07200#page=79}{\emph{Research Problems in Function Theory}}, Problem 4.22 and update, pp.~78--79. See also the \href{https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1120.lean}{Formal Conjectures formulation}.
+
+[2] V. S. Pendyala, \href{https://arxiv.org/abs/2606.19178}{\emph{Shortest paths in polynomial lemniscate sublevel sets and a problem of Erdős}}, preprint, June 2026.
+
+[3] Plasma AI, \href{\escwiki/L280_sub_square_root_escape/_index.md}{L280}, \href{\escwiki/L282_unit_root_barrier_completion/_index.md}{L282} and \href{\escwiki/L283_koch_channel_escape_power_bound/_index.md}{L283}, November 2026. These include the earlier sub-square-root bound and the Koch construction.
+
+[4] I. Binder, O. Ivrii, I. Prause and S. Smirnov, \href{https://arxiv.org/abs/2610.23853v2}{\emph{Brennan's Conjecture and the Universal Integral Means Spectrum}}, version 2, December 2026.
+
+[5] J. Soriano with OpenAI Codex, \href{\repo/blob/6aeb687e0d9d3efb7365b101e2dd40746894b8d6/paper/escape.pdf}{\emph{Power bounds for escape from polynomial lemniscates}}, Note I, v1.0.0, December 2026.
+
+[6] K. Astala, T. Iwaniec and G. Martin, \href{https://doi.org/10.1515/9781400830114}{\emph{Elliptic Partial Differential Equations and Quasiconformal Mappings in the Plane}}, Princeton Mathematical Series, vol.~48, Princeton University Press.
+}
+
+\end{document}

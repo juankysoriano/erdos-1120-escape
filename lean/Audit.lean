@@ -5,6 +5,7 @@ Project led by Juan Soriano. Mathematics and code by OpenAI Codex (GPT-6).
 import Entropy
 import Windows
 import Rates
+import Banks
 
 #print axioms Escape.hellinger
 #print axioms Escape.scalar
@@ -25,3 +26,13 @@ import Rates
 #print axioms Escape.rate
 #print axioms Escape.local_gap
 #print axioms Escape.growth_gap
+#print axioms Escape.Banks.parameter
+#print axioms Escape.Banks.choose_exponents
+#print axioms Escape.Banks.diameter_step
+#print axioms Escape.Banks.diameter_sum
+#print axioms Escape.Banks.sample_margins
+#print axioms Escape.Banks.convex_ratio
+#print axioms Escape.Banks.transfer
+#print axioms Escape.Banks.wave_rate
+#print axioms Escape.Banks.quartic_gain
+#print axioms Escape.Banks.quadrature_error
