@@ -1,4 +1,4 @@
-"""Reproduce the exact arithmetic and Lean checks in Notes I through III."""
+"""Reproduce the exact arithmetic and Lean checks in Notes I through IV."""
 # Copyright 2026 Juan Soriano. SPDX-License-Identifier: Apache-2.0
 # Project led by Juan Soriano. Mathematics and code by OpenAI Codex (GPT-6).
 
@@ -53,6 +53,10 @@ AUDITS = {
         "Escape.Radial.segment4",
         "Escape.Radial.obstruction",
         "Escape.Radial.no_safe_radius",
+        "Escape.Exponent.lower_rate",
+        "Escape.Exponent.common_limit",
+        "Escape.Exponent.parent_loss",
+        "Escape.Exponent.exponent",
     }
 }
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -125,6 +129,20 @@ def controls():
             "1 + 1/10000000 ≤ ‖sextic.eval",
             "1 + 1/10 ≤ ‖sextic.eval",
             "raising the squared modulus margin from one ten-millionth to a tenth",
+        ),
+        (
+            "Exponent",
+            "h - 4 * δ ≤ (g - δ * d) / d",
+            "h - 2 * δ ≤ (g - δ * d) / d",
+            "halving the permitted loss for one parent",
+        ),
+        (
+            "Exponent",
+            "0 ≤ a ∧ Tendsto h atTop (𝓝 a) ∧ Tendsto s atTop (𝓝 a) ∧\n"
+            "      Tendsto t atTop (𝓝 a) ∧ ∀ᶠ n in atTop, h n ≤ a + e n",
+            "0 ≤ a ∧ Tendsto h atTop (𝓝 a) ∧ Tendsto s atTop (𝓝 a) ∧\n"
+            "      Tendsto t atTop (𝓝 a) ∧ ∀ᶠ n in atTop, h n ≤ a - e n",
+            "reversing the sign of the parent error",
         ),
     ]
     checked = set()

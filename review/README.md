@@ -1,6 +1,17 @@
 # Reproducing the checks
 
-Use the repository root for the following commands. See [Note I](../paper/escape.pdf), [Note II](../paper/banks.pdf) and [Note III](../paper/detour.pdf) for the full written arguments. The checks are deliberately limited to parts that can be replayed independently.
+Use the repository root for the following commands. See [Note I](../paper/escape.pdf), [Note II](../paper/banks.pdf), [Note III](../paper/detour.pdf) and [Note IV](../paper/exponent.pdf) for the full written arguments. The checks are deliberately limited to parts that can be replayed independently.
+
+## Note IV · A conditional limit theorem
+
+[Exponent.lean](../lean/Exponent.lean) proves a theorem about three real-valued sequences of logarithmic rates. In the application these come from harmonic escape, monic polynomials and monic polynomials with unit-circle roots. The input is the comparison in Section 1 and the existence, at each sufficiently good parent degree, of the estimates on cost and length in Sections 32–33. Section 35 gives the dictionary between the symbols and the code.
+
+- `lower_rate` passes from one repeated example to eventual strict lower bounds for every smaller rate.
+- `common_limit` takes the supremum of all simultaneous eventual lower bounds and proves convergence.
+- `parent_loss` bounds the loss in converting from the degree of the parent to that of a repeated example.
+- `exponent` combines these steps. It gives the same limit for all three sequences and the one-sided error for the first two.
+
+The hypotheses about the comparison, charts, repetition and polynomial construction are not machine checked. In particular a mathematical review should check the two graph scales in Sections 13–19, the range and normalization of the inserted charts in Sections 20–25, and the normal derivative jumps and weighted estimates in Sections 26–31.
 
 ## Note III · Exact finite coverage
 
@@ -50,7 +61,7 @@ lake build
 python3 verify.py --fresh
 ~~~
 
-The last command reruns all eight scripts, audits [41 declarations](../lean/Audit.lean), checks six negative controls and replays the audit module with its dependencies in a fresh kernel. See the [saved output](../evidence/replay.txt).
+The last command reruns all eight scripts, audits [45 declarations](../lean/Audit.lean), checks eight negative controls and replays the audit module with its dependencies in a fresh kernel. See the [saved output](../evidence/replay.txt).
 
 - [Entropy.lean](../lean/Entropy.lean) treats two probability laws on a finite tree with four children at each split. The support hypothesis is one-sided and zero probabilities are allowed. The file proves the scalar Hellinger lower bound for relative entropy, the absolute log estimate, the chain identity from the leaf masses, and the expected variation estimate in Section 5. The theorem covers trees with leaves at different depths.
 - [Windows.lean](../lean/Windows.lean) defines maximum excess over the initial segments of a finite list. It proves attainment, the equivalence with a violating prefix, and the count bound for all bad starting positions in Section 6. Apply it also to the reversed list.
@@ -58,9 +69,9 @@ The last command reruns all eight scripts, audits [41 declarations](../lean/Audi
 - [Banks.lean](../lean/Banks.lean) checks the parameter choice in Note II and the existence of exponents that allow summation and absorption of a logarithm. Its diameter estimate uses square roots of areas as inputs and proves a finite telescoping version of the sum in Section 8, conditional on the loop inequalities. It checks the quartic implication, sampling margins, geometric error bound, transfer via an exact mean, convexity of the squared affine ratio, and the final rational exponent comparison.
 - [Sextic.lean](../lean/Sextic.lean) checks that the example in Section 2 of Note III is monic of degree six and that its roots are on the unit circle. It proves the failure of every radius via a squared modulus margin of at least one ten-millionth at one of three points. It does not formalize the deduction about the length.
 
-The first three mutations reduce the coefficient of terminal entropy in the variation bound, double the left side in the maximal inequality, and ask for the larger exponent $1/97$. Two further controls divide the diameter bound by four and increase the quartic gain threshold to $1.80$. The sixth increases the squared modulus margin in Note III to one tenth. All six are run on temporary copies, after compiling the unchanged sources. The verifier expects Lean to reject the modified proof in each case.
+The first three mutations reduce the coefficient of terminal entropy in the variation bound, double the left side in the maximal inequality, and ask for the larger exponent $1/97$. Two further controls divide the diameter bound by four and increase the quartic gain threshold to $1.80$. The sixth increases the squared modulus margin in Note III to one tenth. The last two halve the parent loss in Note IV and reverse the sign of the allowed upper error. All eight are run on temporary copies, after compiling the unchanged sources. The verifier expects Lean to reject the modified proof in each case.
 
-**Scope.** The main results of all three notes depend on the written proofs. In particular, the local mass argument, the passage to a limiting Cauchy transform, the quasiconformal extension, the contour approximation and the geometry of the crossing are written proofs. In Note II, particular care is needed with the uniform constant in Section 1, the matched crosscuts in Sections 6–8, the buffer and logarithmic discretization in Sections 10–12, and the two boundary charts in Sections 19–21.
+**Scope.** The main results of all four notes depend on the written proofs. In particular, the local mass argument, the passage to a limiting Cauchy transform, the quasiconformal extension, the contour approximation and the geometry of the crossing are written proofs. In Note II, particular care is needed with the uniform constant in Section 1, the matched crosscuts in Sections 6–8, the buffer and logarithmic discretization in Sections 10–12, and the two boundary charts in Sections 19–21.
 
 ## Articles
 
@@ -70,6 +81,7 @@ From the repository root with Tectonic and the TeX Gyre Pagella fonts available,
 SOURCE_DATE_EPOCH=1797724800 tectonic --untrusted paper/escape.tex
 SOURCE_DATE_EPOCH=1797724800 tectonic --untrusted paper/banks.tex
 SOURCE_DATE_EPOCH=1797811200 tectonic --untrusted paper/detour.tex
+SOURCE_DATE_EPOCH=1797811200 tectonic --untrusted paper/exponent.tex
 ~~~
 
-The title, theorem statements, attribution and verification scope are in [escape.tex](../paper/escape.tex), [banks.tex](../paper/banks.tex) and [detour.tex](../paper/detour.tex). The [layout](../paper/layout.tex) is separate. A local rebuild with the same TeX resources reproduced all three PDFs byte for byte. Different TeX distributions may produce different binary output.
+The title, theorem statements, attribution and verification scope are in [escape.tex](../paper/escape.tex), [banks.tex](../paper/banks.tex), [detour.tex](../paper/detour.tex) and [exponent.tex](../paper/exponent.tex). The [layout](../paper/layout.tex) is separate. A local rebuild with the same TeX resources reproduced all four PDFs byte for byte. Different TeX distributions may produce different binary output.

@@ -3,25 +3,26 @@ message: >-
   Cite this release as a project led by Juan Soriano (@juankysoriano).
   OpenAI Codex (GPT-6) developed and wrote the mathematics, proof files,
   checks and articles. Please keep this contribution statement with the citation.
-title: "The first detour and a value formula for polynomial lemniscates"
+title: "A growth exponent for escape from polynomial lemniscates"
 type: software
 authors:
   - family-names: Soriano
     given-names: Juan
     website: "https://github.com/juankysoriano"
-version: "1.2.0"
+version: "1.3.0"
 date-released: "2026-12-21"
 repository-code: "https://github.com/juankysoriano/erdos-1120-escape"
-url: "https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.2.0"
+url: "https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.3.0"
 license: Apache-2.0
 abstract: >-
-  We determine when a safe radius always exists for a monic polynomial
-  with roots in the closed unit disk. The first degree at which a
-  detour can be necessary is six.
-  We give a convergent integer series for the worst escape length,
-  with a uniform truncation bound. The sharp growth order remains open.
-  Two earlier notes give lower and upper power bounds. The articles and
-  TeX are licensed separately under CC BY 4.0.
+  We prove existence of a common logarithmic growth exponent for
+  escape from polynomial lemniscates with roots in the disk and on
+  the circle, and for escape in a positive region of a harmonic
+  polynomial. Its exact value and sharp growth up to constants
+  remain open. Three earlier notes give bounds, determine the first
+  degree where a detour can be necessary, and give a convergent
+  value formula. Articles and TeX are separately licensed under
+  CC BY 4.0.
 keywords:
   - Erdős problems
   - polynomial lemniscates

@@ -1,0 +1,809 @@
+\input{layout.tex}
+\hypersetup{pdftitle={A growth exponent for escape from polynomial lemniscates},pdfsubject={Erdős Problem 1120. Mathematical work and writing by OpenAI Codex.}}
+\fancyfoot[L]{\footnotesize\color{muted}21 December 2026\quad v1.3.0\quad
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\newcommand{\shortname}{The escape exponent}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\area}{\,dA}
+\newcommand{\escwiki}{https://github.com/plasma-ai/erdos/blob/5c555a89c6305fa110d3280c5e3561bfaff946da/wiki/theory/analysis/lemniscate_escape}
+\newcommand{\src}{\repo/blob/v1.3.0}
+\newcounter{stage}
+\newcommand{\stage}[2]{\newpage\stepcounter{stage}\renewcommand{\shortname}{#1}\hypertarget{p\thestage}{}\pdfbookmark[1]{\thestage. #2}{stage\thestage}\section{\thestage\quad #2}}
+\newcommand{\jump}[2]{\hyperlink{p#1}{#2}}
+\begin{document}
+\pdfbookmark[0]{The escape exponent}{top}
+\startpaper{COMPLEX ANALYSIS\quad ·\quad NOTE IV}{A growth exponent for escape\\from polynomial lemniscates}
+
+
+Let \(S(n)\) be the worst shortest length of a path from zero to the unit circle in \(\{|f|\le1\}\), where \(f\) is monic of degree \(n\) and its zeros lie in the closed unit disk. For \(S_{\TT}(n)\) require all zeros to be on the circle. In both cases take the infimum over paths before the supremum over polynomials. This is the extremal question in Problem 4.22 of Hayman's collection [1].
+
+\thm{Theorem 1} There is a common logarithmic growth exponent \(\alpha\) with
+\[
+           S_{\TT}(n)=n^{\alpha+o(1)},\qquad S(n)=n^{\alpha+o(1)}.
+\]
+For an absolute constant \(C\) and \(n\ge2\) one has the one-sided estimate
+\[
+                         S(n)\le n^\alpha e^{C\sqrt{\log n}} .
+\]
+The same exponent occurs for escape in a positive region of a harmonic polynomial and for a geometric extremum on pairs of monotone graphs.
+
+\subhead{Why the limit exists} A large example at a single degree supplies a finite piece of a curve with many places for inserting smaller copies. The copies can be fitted on both sides at once, even if the two sides have very different scales. Iteration then forces long paths at every sufficiently large degree.
+
+\subhead{Scope} In conjunction with the bounds of Note II [4] the theorem gives
+\(58/577\le\alpha<1-1/\sqrt2\). The proof of existence is independent of those bounds. We do not evaluate \(\alpha\) or establish comparability with \(n^\alpha\) up to constants. Note III [5] treats the first detour and gives a convergent value formula at each degree.
+
+\info{Written proof. See \jump{35}{Section~35} for the scope of the accompanying formal checks.}
+
+
+\newpage\renewcommand{\shortname}{Proof guide}
+\pdfbookmark[1]{Proof guide}{guide}
+\section{How a long path produces further examples}
+
+We use two kinds of comparison. The first takes a large escape length at one degree and extracts a finite geometric model. The second runs in reverse and converts a model with a long central curve into a polynomial that forces a long escape. The iteration takes place between these comparisons.
+
+\subhead{\jump{1}{Sections 1--5. Finding an inverse arc}} Pass to the positive region of a harmonic polynomial. The large part of the length can be found on one analytic arc on which the polynomial takes values \(e^v\). The discarded cost is a logarithmic factor in the degree.
+
+\subhead{\jump{6}{Sections 6--12. The two sides of a curve}} Identify the boundaries of two graph domains, using a common parameter \(v\). Each side has its own increasing profile. We can change their slopes independently without changing the physical shape of the curve. A relative regularity estimate limits the cost of repeating this operation.
+
+\subhead{\jump{13}{Sections 13--19. Choosing a usable portion}} A potential on the complement of the inverse arc supplies the two graphs in a finite cylinder. Cut it open where both sides have room, retaining enough length at well-separated points. The logarithmic energy of two measures controls the cost of this cut.
+
+\subhead{\jump{20}{Sections 20--25. A new copy at each site}} Alter the two boundary profiles locally to insert a scaled child curve. The key estimates concern how much physical length is retained and how much the regularity parameter grows. Both estimates hold for an arbitrary smooth child of the specified size.
+
+\subhead{\jump{26}{Sections 26--31. Making the walls}} Separate the two sides by a narrow strip. A subharmonic weight lets us approximate an exponential on its center by a polynomial. Two level curves then block sideways escape. Reflection makes a monic polynomial with all its roots on the circle.
+
+\subhead{\jump{32}{Sections 32--35. Taking the limit}} Keep one parent fixed for many repetitions before varying the initial degree. Compare all sufficiently large degrees with consecutive repetition counts. This gives the common limit and the stated upper bound.
+
+Throughout the paper \(c,C\) denote positive absolute constants that can change from line to line. Dependence on fixed additional parameters is indicated by subscripts or in the statement. All logarithms are natural.
+
+
+\stage{An auxiliary extremum}{From lemniscates to harmonic polynomials}
+
+Define \(H(n)\) by the same escape question for \(\{\re P\ge0\}\), where \(P\) is a complex polynomial of degree at most \(n\), \(P(0)=0\). This extremum is nondecreasing. All path infima in this article are unchanged by using one-dimensional Hausdorff measure of the image, as in the Formal Conjectures formulation [1]. Indeed a compact connected image of finite measure \(m\) has finite open covers of mesh tending to zero with sum of diameters at most \(m+o(1)\). Join the endpoints through a simple chain of intersecting cover sets by straight segments through intersection points. The resulting paths have length at most \(m+o(1)\) and stay within the mesh of the image. Constant-speed parametrization and compactness give a path in the image of length at most \(m\). The reverse inequality follows from the definition of length.
+
+\thm{Comparison} For \(n\ge1\),
+\[
+                S(n)\le 2 H(2n)+C\sqrt{\log(2n)}.                 \tag{H}
+\]
+To see this write \(f(z)=\prod(z-b_j)\). Put \(g=\prod(1-\bar b_j z)\), \(P=1-g\). Inside the disk one has \(|f|\le|g|\) factor by factor [2]. The case \(P=0\) is immediate. Otherwise start along a short inverse arc from zero on which \(P\) increases to \(\delta>0\). Its length tends to zero with \(\delta\), by the local power map at the zero. Write \(z_\delta\) for its end.
+
+Apply \(H(2n)\) in the disk of radius 2 about \(z_\delta\) to \(P^2-\delta^2\), using an arbitrarily small error in the infimum. Stop at first contact with the unit circle or with \(|P|=1/5\). Until then \(\re P\ge |P|/\sqrt2\) by continuity in the sector, so \(|g|\le1\). If the endpoint \(z_*\) is interior, then
+\[
+ |g(z_*)|^2\le 1-\sqrt2/5+1/25 .
+\]
+For \(\lambda=-\sum_j\log(1-\bar b_jz)\) with principal logarithms, \(\lambda=-\log(1-P)\) along this path. Hence \(w_0=\lambda(z_*)\) satisfies \(|w_0|\le1\) and \(\re w_0\ge c=1/10\).
+
+\stage{An auxiliary extremum}{The short final part of the path}
+
+From \(z_*\) take a straight segment toward the circle, stopping at first contact with \(|\lambda-w_0|=c/8\) or the circle. It stays admissible. Unless done, let \(w_1\) be the value at this new interior point. For one of
+\[
+                        v_\pm=w_0-c/2\pm i c/4
+\]
+the arguments of \(w_0-v_\pm\) and \(w_1-v_\pm\) differ by at least an absolute constant. Indeed at least one of the planar determinants of \(w_0-v_\pm\) with \(w_1-w_0\) has modulus at least a constant times \(c^2\). The trace stays strictly to the right of either center at distances between \(3c/8\) and \(c\).
+
+Write \(v\) for the chosen center. For each intermediate argument \(\theta\) take one point of the segment mapping to that argument and lift the ray \(v+t e^{i\theta}\) outward until the unit circle. The lift stays in \(\re\lambda>0\). Exclude the finitely many angles of critical values, since \(\lambda'=-g'/g\). The nonconstant argument function on the segment is real analytic past both ends, so the starting choices can be made piecewise smooth. At a finite maximal parameter the connected cluster set lies in the finite set of solutions of \(g(z)=\exp(-v-te^{i\theta})\). Thus the lift converges and must reach the circle by local inversion. At infinity use instead the finite zero set of \(g\), since \(\cos\theta>0\).
+
+On the union of open lifts \(\lambda\) is injective by the ray parameters. Change of variables is justified by local inversion, since each compact initial lift before contact stays in the disk and avoids critical points. On \(2^{-k-1}<1-|z|\le2^{-k}\), \(k\ge0\), we have \(|\lambda|\le C n(k+1)\). For \(E_k\) the lifted portions there, polar coordinates give
+\[
+ \int_{E_k}|\lambda'/(\lambda-v)|^2\,dA_z
+               \le 2\pi\log(C'n(k+1)).
+\]
+The integral of lengths in angle equals the sum of the integrals of \(|\lambda'/(\lambda-v)|\) on \(E_k\). Since their areas are \(O(2^{-k})\), Cauchy--Schwarz and summation give \(O(\sqrt{\log(2n)})\). Choose one angle and let \(\delta\) decrease to zero.\proofend
+
+
+\stage{An inverse arc}{A large atom at infinity}
+
+\thm{Strip lemma} Fix \(\eta=1/100\). If \(H(n)\ge C_0\log(n+2)\) for a sufficiently large absolute \(C_0\), there is a univalent map \(\gamma\) on the open \(\eta\)-neighborhood of an interval \([a,T]\) of length at most \(4n\log(n+2)\), with
+\[
+  |\gamma|<2,\qquad P(\gamma(w))=e^w,\qquad
+  \int_a^T|\gamma'(v)|\,dv\ge c H(n)/\log(n+2),                  \tag{S}
+\]
+for a polynomial \(P\) of degree at most \(n\). Also \(H(n)\ll n\log^2(n+2)\).
+
+Take any nonconstant trial polynomial \(P\) of degree \(d\le n\), normalized by \(\|P\|_{\overline{\DD}}=1\). Start as before along a positive real inverse branch to \(z_0\) at cost at most \(1/10\). Let \(\Omega\) be its component of \(\re P>0\) in the entire plane. It is simply connected by the minimum principle inside each Jordan curve. The map \(P\) on \(\Omega\) is proper onto the right half-plane, by growth at infinity and vanishing real part on the finite boundary.
+
+Take a Riemann map \(\phi\) from the right half-plane onto \(\Omega\) with \(\phi(1)=z_0\). Then \(p=P\circ\phi/P(z_0)\) is a proper self-map with \(p(1)=1\). In disk coordinates it is a finite Blaschke product of degree at most \(d\). Indeed divide off the zeros and use properness to see that the zero-free quotient has modulus tending uniformly to one at the boundary. The positive harmonic function \(\re p\) therefore has at most \(d\) boundary atoms, including any at infinity. This follows by reflection or the rational formula with purely imaginary boundary values apart from poles.
+
+The weights at 1 sum to one. Use an automorphism fixing 1 to put a largest atom at infinity. Partial fractions give
+\[
+ p(w)=a_0w+ic_0+\sum_j b_j/(w-it_j),
+ \quad a_0\ge1/n,\quad b_j>0,\quad c_0,t_j\in\RR .
+\]
+Here positivity of the real part forces simple boundary poles with positive residues.
+
+\stage{An inverse arc}{Most of the parameter interval}
+
+Follow \(z(s)=\phi(e^s)\) for \(0\le s\le S\) to first contact with \(|z|=1\), which occurs in finite time since \(p(e^s)\) tends to infinity. Koebe's quarter theorem in the disk of radius \(x=e^s\) about \(x\) gives
+\[
+             |z'(s)|=x|\phi'(x)|\le4|\phi(x)|\le4
+\]
+since \(0\notin\Omega\). Put
+\[
+ q(s)=\frac{\re p(x)}x=a_0+\sum_j\frac{b_j}{x^2+t_j^2},\qquad
+ D(s)=-\frac12(\log q(s))'
+      =\frac{1}{q(s)}\sum_j\frac{b_j x^2}{(x^2+t_j^2)^2}.
+\]
+Thus \(q(0)=1,\ q\ge 1/n,\ D\ge0\), and \(\int_0^S D(s)\,ds\le(\log n)/2\). For \(|w-1|\le1/2\),
+\[
+ |p'(xw)-q(s)|
+   \le C\sum_j\frac{b_j}{x^2+t_j^2}\frac{x}{|x-it_j|}
+   \le Cq(s)\sqrt{D(s)}.                                        \tag{S1}
+\]
+Compare \(-(xw-it)^{-2}\) with \((x^2+t^2)^{-1}\), using
+\(|xw-it|\ge |x-it|/2\), then use Cauchy--Schwarz.
+
+Extend \(D\) by zero and take its uncentered maximal function \(\mathcal M D\). Fix a small absolute \(\delta>0\). Partition \([0,S]\) into unit intervals and a possible shorter last interval. Discard that last one and each interval containing a point with \(\mathcal M D>\delta\). At most \(O_\delta(1+\log n)\) intervals are discarded.
+
+Indeed if an averaging interval of length at least one witnesses the inequality, enlarge it by at most two to cover the whole unit interval. The average stays above \(\delta/3\). For a shorter witness, somewhere within distance two of the entire unit interval we have \(D>\delta\). The formula for \(D\) gives comparable values at points in \([0,S]\) at distance at most two. Apply the weak maximal inequality at \(c\delta\).
+
+\stage{An inverse arc}{From good intervals to one strip}
+
+Every retained point has \(D(s)\le\delta\) and \(q(s-u)/q(s)\le e^{2\delta u}\) for \(0\le u\le s\). Since \(\im p(1)=0\), integrating (S1) gives
+\[
+  \frac{|\im p(e^s)|}{e^s q(s)}
+  \le C\int_0^s e^{-(1-2\delta)u}\sqrt{D(s-u)}\,du
+  \le C'\sqrt\delta.
+\]
+Split into unit intervals in \(u\) and use \(\int_0^vD(s-u)\,du\le\delta v\) for \(v\le s\). Taking \(\delta\) sufficiently small we get, for \(|w-1|\le1/2\),
+\[
+ g_s(w)=p(e^s w)/(e^s q(s)),\qquad
+ |g_s(w)-w|+|g'_s(w)-1|\le10^{-3}.
+\]
+On each consecutive block put \(v(s)=\log P(z_0)+s+\log q(s)\). Then
+\(v'=1-2D\in[.99,1]\) and \(v\le0\) by normalization. For \(|u-v(s)|<\eta\) solve \(g_s(w)=e^{u-v(s)}\) within \(|w-1|<1/2\). Rouché gives a unique solution with \(|w-1|<.02\), analytic in \(u\).
+
+Set \(\gamma(u)=\phi(e^s w)\). On overlapping disks \(|s-s'|\le 2\eta/.99\), so \(e^{s-s'}w\) remains within \(1/2\) of 1 in the second chart. Uniqueness gives agreement. We have \(P(\gamma(u))=e^u\) and thus injectivity, since the width in the imaginary direction is less than \(2\pi\). Koebe distortion, \(|z'|\le4\) and \(|w-1|<.02\) give \(|\gamma|<2\) and
+\[
+                        |\gamma'(v(s))|\asymp |z'(s)|.
+\]
+For \(v<-4n\log(n+2)\) this costs only \(O(1)\) in length per block. Indeed a connected subset of \(|z|\le2\) with \(|P|\le M\) has diameter at most \(6e M^{1/d}\). Project onto a line through two points of distance \(r\), choose \(d+1\) points spaced by \(r/d\) in projection and interpolate. Lagrange's formula on the unit disk gives
+\(1\le M(3d/r)^d 2^d/d!\).
+Apply this bound on the image of the disk of radius \(\eta/2\) about \(v\) and use Cauchy's estimate to get \(|\gamma'(v)|\ll e^{v/d}\).
+
+There are \(O(1+\log n)\) blocks. The remaining lengths in each are \(O(n\log(n+2))\) by Cauchy. Summing proves finiteness and the asserted upper bound for \(H\). Take a trial of length at least \(H(n)/2\) and keep the longest remaining block to get (S).\proofend
+
+
+\stage{Geometric models}{Two monotone graphs}
+
+The strip in (S) comes with two sides. To repeat a portion of the arc, we describe the two sides in independent coordinates, joined by a common real parameter. We call such an identification a weld. The resulting curve in the physical plane is its seam.
+
+Let \(\eta_\pm\) be smooth nondecreasing functions on the real line with derivatives \(s_\pm\) of compact support. Put
+\[
+ E_\pm=\{v+iy:\ \pm y>-\eta_\pm(v)\},\qquad
+ \lambda_\pm(v)=v\mp i\eta_\pm(v).
+\]
+In the two independent complex planes identify \(\lambda_+(v)\) with \(\lambda_-(v)\) at each real \(v\). Independent imaginary translations of the charts have no effect. Set \(\eta_\pm(-\infty)=0\). A \emph{size bound} \(A\) means
+\[
+       \supp s_\pm\subset [-A,A],\qquad
+            a_++a_-\le A,\qquad a_\pm=\eta_\pm(+\infty).
+\]
+
+Parametrize the surface by the ordinary plane, taking \(v+iy\) to \(v+i(y\mp\eta_\pm(v))\) for \(\pm y>0\). These maps are quasiconformal on their half-planes and specify a measurable complex structure of bounded dilatation. By the measurable Riemann mapping theorem [6] there is a uniformizing plane coordinate \(z\), unique up to complex-affine change. Write \(z=G_\pm(w_\pm)\) for the conformal maps on \(E_\pm\). The seam is the proper simple curve \(\gamma(v)=G_\pm(\lambda_\pm(v))\).
+
+If the profiles are analytic on an interval and the maps \(\lambda_\pm\) extend univalently on a parameter disk there, sending its upper and lower halves into their corresponding domains, the seam extends univalently through that disk. The two functions \(G_\pm\circ\lambda_\pm\) agree on the diameter, so apply Morera's theorem. Their images on the two open halves are disjoint.
+
+No common upper bound on the slopes will be used. The coordinates
+\(X=v\mp y,\ Y=v\pm y\) make each domain the region above a \(1\)-Lipschitz graph \(Y=B_\pm(X)\), since on the boundary \(X=v+\eta_\pm(v)\) and \(Y=v-\eta_\pm(v)\).
+
+\stage{Geometric models}{An exterior normalization}
+
+For a fixed large absolute \(C_0\) the surface has a holomorphic exterior chart on \(|\zeta|>C_0 A\), given by
+\[
+  w_\pm=\zeta+\kappa\log(\zeta/A)\mp i a_\pm,
+                      \qquad \kappa=(a_++a_-)/(2\pi).            \tag{G1}
+\]
+Use the arguments near \(+\pi/2\) above and near \(-\pi/2\) below. Around the positive real axis the expressions differ by \(-i(a_++a_-)\), the right gluing offset. Around the negative real axis the difference is zero, the left offset. Near either ray the real part is outside \([-A,A]\) and translation across the straight seam is allowed.
+
+In plane parametrization this chart differs from \(\zeta\) by \(O(A(1+\log(|\zeta|/A)))\) and its complex chart derivative is \(1+\kappa/\zeta\). If two points have the same image, they are within a small fraction of their radii, hence in one sector after continuing across a constant weld if necessary. Integration of the derivative along their joining segment gives injectivity. The formulas are defined also a little inside the indicated circle, increasing \(C_0\) first. The chart tends properly to infinity and covers the exterior of the Jordan curve given by any sufficiently large circle.
+
+Normalize the physical coordinate so that \(z=\zeta+O(1/\zeta)\) at infinity, using injectivity there. The exterior area theorem [7] and Cauchy--Schwarz give
+\[
+       z=\zeta+O(A^2/|\zeta|),\qquad z'=1+O(A^2/|\zeta|^2)
+                      \qquad(|\zeta|>2C_0 A).
+\]
+Indeed after scaling by \(C_0 A\) the sum of \(j\) times the squared moduli of the negative Laurent coefficients of orders \(j\ge1\) is at most one.
+
+It follows that graph points of size at most \(M A\) are in the physical disk of radius \(C_M A\), and conversely with a change of constants. Surround the region by a sufficiently large circle in (G1). In particular \(\gamma([-A,A])\) lies in a fixed disk of radius \(C A\).
+
+\stage{Geometric models}{Estimates from far inside a bank}
+
+At chart points \(w\) of size \(O(A)\) and distance at least \(cA\) from the graph, \(|G'_\pm|\asymp_c1\). Indeed in the rotated coordinates a bounded chain of disks of radii \(\asymp_c A\) joins such a point to the region controlled by (G1). One can go vertically above the graph to a sufficiently large fixed multiple of \(A\). Descending from depth \(A\) to \(t\le A\) takes \(O(1+\log(A/t))\) disks of radii comparable to the current depth, because the graph is 1-Lipschitz. Koebe distortion on this chain gives, for boundary distance at least \(t\),
+\[
+                c(t/A)^C\le |G'_\pm(w)|\le C(A/t)^C.             \tag{G2}
+\]
+The constants here may depend on the fixed multiple in \(|w|=O(A)\).
+
+Let \(W_\pm:E_\pm\to\{\pm\im w>0\}\) be conformal maps taking infinity to infinity. We choose their scale so that \(D_\pm(w)=W_\pm(w)-w\) satisfies \(|\im D_\pm|\le A\). To see this, take the inverse of any such map, using boundary extension on the sphere [7]. Its signed imaginary part is harmonic in the half-plane, bounded below there, and bounded in modulus by \(A\) on the finite boundary. By the half-plane Herglotz representation it is the Poisson extension of the boundary data plus a nonnegative multiple of the signed imaginary coordinate. There is no singular part on any finite interval by continuity and local boundedness up to the boundary. The multiple must be positive since the domain contains points of arbitrarily large height. Scale so the multiple is one and return to the original coordinates.
+
+For large \(|w|/A\) the graph is straight in the far sectors near the real rays. The bound on \(\im D_\pm\) and reflection across those rays give \(|D'_\pm(w)|\ll A/|w|\) by the interior gradient estimate. Normalize \(\re D_\pm(\pm i C_0 A)=0\). Integrating around large arcs and along a vertical ray gives
+\[
+ |D_\pm(w)|\ll A(1+\log(|w|/A)),\qquad |D'_\pm(w)|\ll A/|w| .     \tag{G3}
+\]
+
+\stage{Geometric models}{Changing the normal fields}
+
+The estimates (G3) also hold in fixed relative neighborhoods of the remote straight boundary by reflection. On \(|w|\le M A\) one has \(|W_\pm|\le C_M A\) by the maximum principle on a sufficiently large half-disk cut by the graph. Use (G3) on the circular part and monotonicity on the intervening graph, which maps onto an interval of the real line.
+
+For any \(c_\pm\ge0\), keep the same physical sides and introduce
+\[
+             \widetilde w_\pm=w\mp i c_\pm W_\pm(w).
+\]
+On the seam these have common real parameter \(v\) and imaginary parts
+\[
+          \mp\widetilde\eta_\pm(v)
+             =\mp(\eta_\pm(v)+c_\pm W_\pm(\lambda_\pm(v))).       \tag{G4}
+\]
+The two new profiles are nondecreasing. These are conformal coordinates onto the corresponding graph domains, even for arbitrarily large \(c_\pm\).
+
+Here is a range check. Multiply \(c_\pm\) by \(\tau\in[0,1]\). For a point off the final graph, keep its real coordinate fixed and its signed vertical difference from the moving graph constant. The moving point never meets the moving boundary image. Uniformly in \(\tau\), the maps tend to infinity as \(|w|\to\infty\) by (G3), since \(|1\mp i\tau c_\pm|\ge1\). On a sufficiently large truncated domain the boundary winding about the moving point thus equals its value at \(\tau=0\). The argument principle gives exactly one preimage with multiplicity on the designated side and zero on the other. Boundary graph values cannot be attained inside by openness.
+
+Use \(w=G_\pm^{-1}(z)\) and now write \(\widetilde w_\pm(z)\) for these charts in physical coordinates. For \(l>0\), \(|z|\gg lA\), we have
+\[
+ \begin{split}
+ l\,\widetilde w_\pm(z/l)
+   &=(1\mp ic_\pm)z
+      +O((1+c_\pm)lA(1+\log(|z|/(lA)))),\\
+ \frac{d}{dz}\big(l\,\widetilde w_\pm(z/l)\big)
+   &=1\mp i c_\pm+O((1+c_\pm)lA/|z|).
+ \end{split}                                                     \tag{G5}
+\]
+These estimates follow from (G1), (G3) and reflection across the remote straight welds. Thus changing the normal fields can fit different slopes on the two sides while preserving the physical shape of a copy.
+
+\stage{Geometric models}{Small changes of the physical plane}
+
+Suppose the graph charts are changed by orientation-preserving maps that match the seam identification and have quasiconformal dilatation at most \(1+C\epsilon\) on their pieces. In the applications there are finitely many joins on each compact set. The map between the two physical planes has the same dilatation bound, provided the pieces glue to a homeomorphism.
+
+To justify this at a seam, pass to the plane parametrizations before uniformization. Quasiconformal maps on opposite sides of a straight interval that match continuously are quasiconformal across it, by absolute continuity on lines and the area bound on their Dirichlet integrals. The same holds for locally smooth joins by a local change of variables. Returning to the physical coordinates first proves quasiconformality. Then the original distortion bound holds almost everywhere, because seam images have area zero [6]. The same argument applies to a piece crossing between the two old banks along a smooth arc in a local conformal parameter.
+
+For a map \(\Phi\) between two models of size \(O(A)\) normalized at infinity, assume either that the exterior chart coordinates agree for large \(|w|\), or that the change moves points with \(|w|\asymp C_0 A\) by at most \(O(A)\) with an absolute constant independent of \(C_0\). Then for \(|z_i|\le M A\) one has
+\[
+  |\Phi(z_1)-\Phi(z_2)|/A
+      \ge c_M (|z_1-z_2|/A)^{1+C\epsilon}.                       \tag{G6}
+\]
+For the identical exterior charts the equality of coordinates is used outside a fixed multiple of \(A\). Indeed, two well-separated points on a sufficiently large fixed circle in (G1) remain at distance comparable to \(A\) in the two normalizations. Use power quasisymmetry for global planar quasiconformal homeomorphisms fixing infinity [6], comparing to these two reference points. All constants are uniform for small \(\epsilon\).
+
+In particular, replacing both profiles by \(\eta_\pm+\epsilon\tau\), where \(0\le\tau'\le1\) and \(|\tau|\ll A\), has this property when the new size is \(O(A)\). Use \(v+iy\mapsto v+i(y\mp\epsilon\tau(v))\) on the banks, taking the left constant of \(\tau\) to be zero.
+
+
+\stage{Seam regularity}{Control relative to the local slope}
+
+For smooth profiles use a number \(B\ge1\) such that each slope \(s\) satisfies
+\[
+  |s(v+t)-s(v)|\le (1+s(v))\sqrt{B|t|}
+                      \quad (|t|\le1/B).                        \tag{G7}
+\]
+Such a number exists for each fixed model with compactly supported slopes. A \emph{regularity bound} means any such \(B\). The factor \(1+s(v)\) allows large slopes.
+
+\thm{Regularity lemma} On either side \(p=(W\circ\lambda)'\) is positive. For \(|t|\le c/B\),
+\[
+ \begin{split}
+       |p(v+t)-p(v)|&\le C p(v)\sqrt{B|t|},\\
+       |\gamma'(v+t)-\gamma'(v)|&\le C|\gamma'(v)|\sqrt{B|t|}.
+ \end{split}                                                     \tag{G8}
+\]
+In particular the length on a parameter interval of length at most \(c_1/B\) is at most twice its chord, reducing \(c_1\) if needed.
+
+\subhead{Local extension} For a fixed smooth even probability density \(\psi\) supported in \([-1,1]\), use
+\[
+ \mathcal L(v+iy)=\int\psi(t)
+       [\lambda(v+yt)+iy\lambda'(v+yt)]\,dt .
+\]
+On the real line its differential is complex multiplication by \(\lambda'(v)\). Normalize at \(v_0\) by using \(r=c_0/B\) as unit in the parameter and \(r\lambda'(v_0)\) in the target. On a fixed interval the derivative of the normalized trace differs from 1 by \(O(\sqrt{c_0})\) in \(C^{0,1/2}\), applying (G7) with each point as base. The differential of the normalized extension differs from identity by \(O(\sqrt{c_0})\) in the same norm on the unit disk. Indeed differentiated convolutions with a factor \(y\) can be integrated by parts in \(t\), leaving fixed kernels against \(\lambda'(v+yt)\).
+
+\stage{Seam regularity}{A local conformal coordinate}
+
+For small \(c_0\) the extension is injective and sends the appropriate half of a smaller disk to its designated side. The increasing rotated coordinate \(X=v+\eta(v)\) excludes any other portion of the graph from that smaller disk image. Equivalently, on the whole half-collar of width \(r/2\) the differential after rotation by \(e^{\pm i\pi/4}\) has strictly positive symmetric part. Integrating on line segments gives injectivity up to the boundary.
+
+Compose \(\mathcal L\) with \(G\) on each side and glue on the diameter. For \(W\circ\mathcal L\) use reflection in the real line. These give local injective quasiconformal maps with Beltrami coefficient of \(C^{0,1/2}\) norm \(O(\sqrt{c_0})\) and zero trace on the diameter. The estimate holds across the diameter by the zero trace, even with different multipliers on the two sides.
+
+\subhead{Small coefficients} Multiply the coefficient by a smooth cutoff supported in the unit disk and equal to one on a smaller disk. Denote the result by \(\mu\). With \(\mathcal C\) the Cauchy transform and \(\mathcal B=\partial\mathcal C\) the Beurling transform, solve
+\[
+                        g=\mu+\mu\mathcal B g .
+\]
+This is a contraction for small \(c_0\) on \(C^{0,1/2}\) functions supported on the unit disk. We use the usual Hölder bound for \(\mathcal B\) on this class [6]. In the principal value formula subtract the function at the base point on a centered disk, using cancellation of \(1/z^2\) on annuli. For points separated by \(d<1/4\), the part within \(O(d)\) costs \(O(\sqrt d)\) by this subtraction. Farther away the kernel difference gives \(O(d\int_d^4 t^{-3/2}\,dt)\), with another \(O(d)\) in the tail. The same cancellation controls the change of the subtracted constant on the two overlapping disks.
+
+The coordinate \(z+\mathcal C g(z)\) solves the Beltrami equation and has differential within \(O(\sqrt{c_0})\) of identity in that norm. In this coordinate our local map is holomorphic and univalent. Koebe distortion on a fixed smaller disk bounds the derivative above and below relative to its central value and controls its relative Hölder norm. Undoing the normalization gives (G8). Monotonicity and the nonzero derivative give \(p>0\). For smooth traces \(W\circ\lambda\) is smooth by one-sided conformal boundary regularity [7]. For the physical seam the \(C^{1,1/2}\) regularity above suffices.\proofend
+
+
+\stage{From an arc to a model}{A finite cylinder}
+
+Start with (S), of arc length \(L\). For this construction take \(L\ge\exp(3\sqrt{\log(n+2)})\) and \(n\) large. Write \(K=\gamma([a,T])\), let \(g\) be the exterior Green function with pole at infinity and let \(H_0\) be the bounded harmonic extension of the data \(v\) on both sides of \(K\). Put
+\[
+           D=2n+2(T-a)+1,\qquad U=H_0+Dg .
+\]
+By comparison \(U-\log|P|\ge(D-n)g\). Indeed \(H_0+ng-\log|P|\) has zero boundary values and is superharmonic across the exterior zeros and at infinity, allowing a positive logarithmic singularity. The normal derivative of \(\log|P|\) on each open bank is zero by (S), so the inward derivative of \(U\) into the exterior is strictly positive by the boundary point lemma. We have \(\{U\le T\}\subset\{|z|\le2e\}\) since \(H_0\ge a\) and \(g(z)\ge\log(|z|/2)\) for \(|z|\ge2\).
+
+Let \(W\) be a local holomorphic function with \(\re W=U\). Its period is \(2\pi iD\). Put the imaginary coordinate at the initial tip equal to zero. By the Cauchy--Riemann equations and positive normal derivatives, the two bank traces are
+\[
+    \lambda_\pm(v)=v\mp i\eta_\pm(v),\qquad
+    \ell(v)=\eta_+(v)+\eta_-(v),
+\]
+with both profiles increasing from zero and \(\ell(T)=2\pi D\). At the tips a square-root chart for the analytic slit gives continuity of the conjugate up to the period at the terminal tip.
+
+The map \(\exp(W/D)\) is a conformal coordinate onto the exterior of a star-shaped Jordan curve. It has a simple pole at infinity and a continuous one-to-one trace on the prime-end circle, with strictly monotone argument and total angular change \(2\pi\). Apply the argument principle in an exterior disk chart. In the cylinder the sections for \(a<v<T\) are exactly
+\[
+                 \{v+iy:-\eta_+(v)<y<\eta_-(v)\}.
+\]
+Write \(G\) for the inverse coordinate. Both endpoints represent \(\gamma(v)\).
+
+\stage{From an arc to a model}{Selecting a band of levels}
+
+In the upper half of the strip \(U(\gamma(w))-\re w\) is positive harmonic with zero boundary trace on the real axis. Its positive normal derivative is \(s_+(v)=\eta_+'(v)\). Similarly use the lower side. For an absolute \(r_0>0\), on \([a+1,T-1]\) the slopes extend holomorphically with
+\[
+ |s_\pm(v+\zeta)-s_\pm(v)|\le C s_\pm(v)|\zeta|
+                            \qquad(|\zeta|\le r_0).              \tag{E1}
+\]
+Indeed reflect the harmonic function oddly in a fixed disk centered at \(v\). Its sine coefficient of order \(k\) is bounded in modulus by \(k\) times the first, since \(|\sin(k\theta)|\le k\sin\theta\) for \(0\le\theta\le\pi\). Differentiate the series on the diameter.
+
+Choose sites \(v_j\) on a progression of spacing 10, away from the ends, with
+\[
+ r_j=|\gamma'(v_j)|,\qquad \sum r_j\gtrsim L,\qquad
+                  n^{-3}\le r_j\le C .
+\]
+Average the progression over its shift. Cauchy gives the upper bound and bounded cost for end intervals. Dropping smaller weights has negligible cost by the parameter length.
+
+The section at \(v\), with endpoints joined, maps to a Jordan curve enclosing the earlier part of \(K\). Indeed the earlier sections and their seam close up to a disk at the starting tip. If \(B(v)\) is the enclosed area, Cauchy--Schwarz on the perimeter and isoperimetry give
+\[
+  B'(v)=\int_{-\eta_+(v)}^{\eta_-(v)} |G'(v+iy)|^2\,dy,\qquad
+               \ell(v)B'(v)\ge 4\pi B(v).                      \tag{E2}
+\]
+Also \(B\le C\). A short arc about the first retained site has diameter at least \(c n^{-3}\) by Koebe. Later perimeters are at least this large. Thus \(B'(v)\ge c n^{-6}/\ell(v)\) after that arc.
+
+\stage{From an arc to a model}{Finding room on both sides}
+
+Choose \(v_0\) a unit interval after that short arc, before the next site. We have \(B(v_0),\ell(v_0)\ge n^{-C}\) by integrating the preceding bound, using \(\ell\le2\pi D\) for the first estimate and \(\ell(v)\le\ell(v_0)\), \(B\le C\) for the second. Drop the first site. By (E2),
+\[
+            \int_{v_0}^T\frac{dv}{\ell(v)}
+                  +\log\frac{\ell(T)}{\ell(v_0)}\lesssim\log n .
+\]
+Partition by increments at most \(10^{-3}\) of this sum with variable upper limit. There are \(O(\log n)\) intervals. On each the changes of \(v,\eta_+,\eta_-\) combined are at most \(\ell_{\min}/100\), where \(\ell_{\min}\) is the initial width. Discard sites within 2 of any boundary and retain one interval \(I\) with sum of weights \(R\gtrsim L/\log n\).
+
+Put \(X_\pm(v)=v+\eta_\pm(v)\). Spread the weights \(r_j/R\) uniformly on intervals of length \(1/10\) centered at the remaining sites, obtaining a nonatomic probability \(\mu\) of density at most \(C/R\). Write \(m=\lceil\sqrt{\log n}\rceil\).
+
+\thm{Buffer lemma} There is a subinterval \(J\subset I\) of mass at least \(2^{-m}\) such that, with \(\mu_J\) the normalized restriction and \(A_\pm=\osc_J X_\pm\),
+\[
+  \sum_{\pm}\iint
+    \log\frac{A_\pm}{|X_\pm(v)-X_\pm(w)|}\,
+                            d\mu_J(v)d\mu_J(w)\le C m.           \tag{E3}
+\]
+
+\subhead{Proof} Subdivide dyadically in the mass coordinate, taking the convex hull of each support part for its interval. Write \(M_i^\pm\) for the expected logarithm of the \(X_\pm\)-length of a random level-\(i\) interval. These are nonincreasing and bounded in modulus by \(C\log n\) up to level \(2m+4\), since every such length is at least \(cR2^{-i}\) by the density bound and \(X_\pm'\ge1\). All lengths are \(O(D)\).
+
+\stage{From an arc to a model}{Two cutoffs in the mass coordinate}
+
+Fix a sign and a level-\(i\) interval \(J\), \(0\le i<m\). For two independent relative mass parameters separated by a number in \((2^{-l-1},2^{-l}]\), \(0\le l<m\), there is a full dyadic descendant at relative depth \(l+3\) between them. The logarithm in (E3) is bounded by the log length ratio to this descendant. The measure of pairs for which any one descendant can be used is at most \(4\cdot 2^{-2l}\), since both points are within \(2^{-l}\) of it. Averaging over \(J\) thus gives at most
+\[
+                       C 2^{-l}(M_i^\pm-M_{i+l+3}^\pm)
+\]
+for this contribution. The tail of smaller separations costs \(O(2^{-m}\log n)\), since the coordinate distance for relative mass separation \(u\) is at least \(cR2^{-i}u\). Average in \(0\le i<m\). Telescoping the \(M_i^\pm\) bounds the result by
+\[
+          C\frac{\log n}{m}\sum_{l\ge0}2^{-l}(l+3)+O(2^{-m}\log n).
+\]
+Do this for the sum of both signs. Some interval \(J\) satisfies (E3).\proofend
+
+\subhead{Separation} In the quantiles of \(\mu_J\) use the central portion \([3/8,5/8]\), left buffer \([1/8,1/4]\) and right buffer \([3/4,7/8]\). The two normalized buffer measures have logarithmic energies \(O(m)\) in both coordinates by (E3). Each buffer is separated from the center and from the nearer endpoint of \(J\) by at least \(A_\pm e^{-Cm}\) in each respective coordinate. Indeed between the indicated quantiles there is a fixed positive mass. Integrating the logarithm over pairs of that mass gives the claim.
+
+Retain sites whose entire spread intervals belong to the center, losing at most two site weights at the cuts. Their original sum is at least \(cR2^{-m}\). Here \(R2^{-m}\to\infty\) by the lower bound assumed on \(L\). The interval \(J\) lies in the portion of \(I\) where (E1) holds, with at least one unit of margin at each end.
+
+\stage{Opening the cylinder}{A common patch}
+
+Extend the profiles from \(J\) to the whole line with nonnegative smooth derivatives, constant outside the one-unit enlargement of \(J\). Continue through the end strips using the original derivatives multiplied by smooth cutoffs equal to 1 near the endpoints. By (E1) and \(|J|\ge cR2^{-m}\gg1\), the added total increase is \(O(A_\pm)\) on each side. Indeed the endpoint derivative is at most \(C A_\pm\) by integrating just inside \(J\), and its ratio to this value stays bounded on the next unit interval by iteration of (E1). Translate the common real origin and the independent imaginary origins. The resulting infinite model has size bound
+\[
+               A=C_0\max(A_+,A_-)\lesssim n\log(n+2)              \tag{E4}
+\]
+with a sufficiently large absolute \(C_0\). Write \(\widetilde\gamma\) for its physical seam.
+
+In each chart take \(X=v\mp y,\ Y=v\pm y,\ t=Y-B_\pm(X)\). Use the two rectangles
+\[
+             X\in X_\pm(J),\qquad 0\le t\le c_0 A_\pm,
+\]
+with \(0<c_0<1/4\) fixed, identifying their bases by \(v\). The coordinates here use the original origins, or the corresponding translated charts.
+
+These rectangles occur in both models. In the cylinder an advance in \(t\) increases the real coordinate by \(t/2\) and moves the imaginary coordinate toward the middle by \(t/2\). The real and imaginary changes on this entire patch are a small fraction of \(\ell_{\min}\) by the choice of \(I\). By monotonicity both rectangles are in the opening, disjoint off the seam. If the real part reaches \(T\), the period is at least \(\ell_{\min}\) and beyond \(T\) there is no boundary. The two imaginary ranges in a common lift are still separated at the opening. The total span is at most \(2\pi D\), with strict inequality since the base endpoints are interior.
+
+The old physical image has \(|z|\le C\), since \(U\le T+C D\) in these rectangles. On the common patch the transition from new to old physical coordinates is conformal, including at the seam by the analytic coordinates from (E1). The patch is a topological disk. The main point is to keep the retained sites well inside it, even when \(A_+/A_-\) is very large or very small.
+
+\stage{Opening the cylinder}{A Dirichlet integral}
+
+On the seam prescribe a common function \(\chi(v)\), increasing from zero to one by the normalized left-buffer distribution function, constant through the middle and decreasing by the right-buffer distribution function. In each rectangle extend this trace with zero values on the other three edges and Dirichlet integral \(O(m)\).
+
+In the \(X\)-coordinate make the trace odd at both ends by periodic reflections, convolve it with a fixed even smooth probability kernel scaled to support \([-t,t]\), and use a smooth vertical cutoff from 1 to 0 in the upper half of the rectangle. Oddness gives zero side values. The cutoff costs \(O(1)\). Each derivative of the convolution is bounded by \(C/t\) times the variation of the trace over the interval of radius \(t\), using the derivative measure of the trace. Write \(\nu\) for its total variation measure on the reflected intervals meeting the convolution supports. Then the contribution to the energy is bounded by
+\[
+ \begin{aligned}
+ C\int_0^{c_0 A_\pm}\!\int
+        \frac{\nu([X-t,X+t])^2}{t^2}\,dX\,dt
+ &\le C\iint \left(1+\log^+\frac{A_\pm}{|x-x'|}\right)
+                                       d\nu(x)d\nu(x').
+ \end{aligned}
+\]
+Indeed the \(X\)-overlap is at most \(2t\) and vanishes if \(|x-x'|>2t\). Pairs in adjacent reflected copies have distance at least the original distance. This gives \(O(m)\) by (E3), since only a fixed number of copies occur. The \((X,t)\)-coordinates have uniformly bounded metric distortion, and plane Dirichlet integrals are conformally invariant. Gluing along the matching trace gives a continuous finite-energy function extended by zero off the patch.
+
+This function is identically 1 on a connected set containing the entire central seam and a vertical graph segment of depth \(A_\pm e^{-Cm}\) above a central point in the larger rectangle. Adjust the constant in the exponential using the buffer separations. By (G2) and Koebe on a disk centered at the midpoint of the outer half of this segment, its image has diameter at least \(A e^{-C'm}\).
+
+\stage{Opening the cylinder}{Retaining the derivative sum}
+
+The complement of the open patch is connected and unbounded. If the preceding compact connected set has distance \(d_*\) from this complement, the Dirichlet integral is bounded below by
+\[
+                        c\log^+\frac{A e^{-C'm}}{C d_*}.
+\]
+Indeed circles centered at a closest point of the first set, of radii from \(2d_*\) to half its diameter, meet both sets. The function takes values 1 and 0, so Cauchy--Schwarz on almost every such circle gives the bound after radial integration. The upper bound \(O(m)\) yields \(d_*\ge A e^{-Cm}\).
+
+The conformal transition from the new to the old physical coordinate is bounded by \(C\) and analytic throughout the patch. Cauchy's estimate therefore gives at every retained site
+\[
+      |\widetilde\gamma'(v_j)|\ge cA e^{-Cm}|\gamma'(v_j)| .
+\]
+Here the parameters in the translated model are understood to be translated too.
+
+\subhead{Positive slopes} Add \(\epsilon\tau\) to each profile, with \(\tau'\) equal to 1 throughout \(J\), between 0 and 1 and vanishing smoothly outside the margins. Increase the fixed factor in (E4) to absorb this change. At the sites we now have \(s_\pm\ge\epsilon\) and (E1) continues to hold with absolute constants. Indeed the central sites have fixed space to either end of \(J\) in the \(v\)-coordinate by the density bound. The maps \(\lambda_\pm\) extend univalently on disks of a fixed small radius about each site, since their derivatives differ by a small relative amount from their central values. They take the appropriate halves into the corresponding domains, by the rotated graph argument of the regularity lemma. This holds before and after the change.
+
+By Koebe on these disks and (G6) applied to a chord of fixed parameter step, the resulting seam \(\gamma_p\) satisfies
+\[
+  A^{-1}\sum_j |\gamma_p'(v_j)|\ge L n^{-C\epsilon}e^{-C\sqrt{\log n}},
+  \qquad \min_j |\gamma_p'(v_j)|/A\ge n^{-C}.                    \tag{E5}
+\]
+Indeed the derivatives before the shear are at least \(cA e^{-Cm}n^{-3}\). Thus the extra power in (G6) costs at most \(n^{C\epsilon}\) up to an absolute factor. We have used \(\sum_j r_j\gtrsim 2^{-m}L/\log n\) on the retained sites.
+
+\stage{The insertion step}{One parent and an arbitrary child}
+
+Fix a small \(\epsilon>0\). The parent is a smooth graph model with size bound \(A\ge10\), with all sites and the supports of both slopes inside \([-A/2,A/2]\). Use points \(v_j\) with spacing at least 10. On fixed disks about the sites the two slopes extend analytically with the relative estimate (E1) and satisfy \(s_\pm(v_j)\ge\epsilon\). Put
+\[
+ r_j=|\gamma_p'(v_j)|,\qquad
+ T=A^{-1}\sum_j r_j,\qquad \rho=\min\{1,\min_j r_j/A\}.
+\]
+Subscripts \(p,c\) indicate parent and child. The child may be any smooth graph model with size bound \(A\). Let \(L_c\) denote its central length on \([-A,A]\). Use regularity bounds \(B_p,B_c\) as above.
+
+\thm{Insertion lemma} A new smooth model with size bound \(A\) can be made with
+\[
+ L_{\rm new}\ge c\epsilon^C \rho^{C\epsilon}T L_c,\qquad
+ B_{\rm new}\le C\epsilon^{-C}\max(B_p,A B_c).
+ \tag{I}
+\]
+Here and below the absolute constants may depend on the fixed analytic radii and relative bounds at parent sites. In particular there is no dependence on the maximum slope of the child or on the number of sites.
+
+\subhead{Local parameter} Work at \(v_0=v_j\). Write \(c_\pm=s_{p,\pm}(v_0)\), \(b_\pm=1\mp i c_\pm\), \(w_{0,\pm}=\lambda_{p,\pm}(v_0)\). In the parent disk the physical parameter is \(z=\gamma_p(v_0+\zeta)\). The graph coordinates obey
+\[
+ \lambda_{p,\pm}(v_0+\zeta)=w_{0,\pm}+b_\pm\zeta
+                         +O(|b_\pm|\,|\zeta|^2)
+\]
+with derivative error \(O(|b_\pm|\,|\zeta|)\). Take \(R=c_0\epsilon\) with a sufficiently small fixed \(c_0\). The parent disks \(|\zeta|\le R\) are disjoint. In each rotated chart their \(X\)-ranges lie strictly within the range of the adjacent real interval on which the derivative estimate holds, by taking \(c_0\) small. These real intervals are disjoint and \(X\) is strictly increasing on the graph.
+
+\stage{The insertion step}{Replacing the two profiles}
+
+Take \(\delta=c_1\epsilon^4\) with \(c_1\) sufficiently small, and put \(l=\delta/A\). On \(|v-v_0|\le R/2\) replace each parent profile by
+\[
+  \eta_{p,\pm}(v_0)+l\big[\eta_{c,\pm}(u)+c_\pm
+            W_{c,\pm}(\lambda_{c,\pm}(u))\big],
+                     \qquad  u=(v-v_0)/l.                       \tag{I1}
+\]
+The derivatives are nonnegative by the half-plane normalization. Blend this profile with the original on the transition \(R/2\le |v-v_0|\le R\) using a smooth function \(\chi(|v-v_0|)\) multiplying the new expression. It equals one through \(R/2\) and vanishes from \(4R/5\) onward, with first two derivative bounds \(C/R,C/R^2\).
+
+On this transition, (I1) differs from the affine profile \(\eta_{p,\pm}(v_0)+c_\pm(v-v_0)\) by at most
+\[
+ C(1+c_\pm)\delta(1+\log(R/\delta)).
+\]
+Its first derivative differs from \(c_\pm\) by \(O((1+c_\pm)\delta/R)\), and its second derivative is \(O((1+c_\pm)\delta/R^2)\), by the exterior half-plane estimates, Schwarz reflection and Cauchy. Define
+\[
+                   \sigma=R+\delta(1+\log(R/\delta))/R .
+\]
+Thus the blended slope differs from \(c_\pm\) by at most \(C(1+c_\pm)\sigma\). We can make \(\sigma/\epsilon\) as small as needed, first choosing \(c_0\) and then \(c_1\). Since \(c_\pm\ge\epsilon\), the slope lies between \(c_\pm/2\) and \(3c_\pm/2\). The smooth profiles have the old ends, support bound and total increases.
+
+We next show that these profiles produce physical copies of the child at all sites with a controlled change of scale. This is the reason for the half-plane term in (I1). The two parent slopes can have an arbitrarily large ratio.
+
+\stage{The insertion step}{Straightening the distant ends}
+
+In the child physical plane let
+\[
+  \widetilde w_\pm(z)=G_{c,\pm}^{-1}(z)\mp i c_\pm
+                          W_{c,\pm}(G_{c,\pm}^{-1}(z)).
+\]
+These are the tilted charts. On the core \(|\zeta|\le R/10\) send the parent point with parameter \(\zeta\) to the new surface by using \(z=\zeta/l\) in the child plane and chart coordinates
+\[
+                 w_{0,\pm}+l\,\widetilde w_\pm(z).               \tag{I2}
+\]
+The two sides are chosen by the physical child seam. They need not be the two signs of \(\im\zeta\) in this core. Across the seam the coordinates give exactly (I1). We verify the ranges below.
+
+To prepare for blending, straighten the child ends in the annulus. On sectors within angle \(\pi/6\) of each real ray, and \(R/10\le|\zeta|\le R\), use
+\[
+ \Theta_0(\zeta)=l\,G_{c,\pm}(\zeta/l\mp i a_\pm^\star),
+\]
+where the constant \(a_\pm^\star\) is the corresponding end height of \(\eta_{c,\pm}\). The formulas on the two half-sectors continue one another across the real axis by the straight weld. The exterior estimates give
+\[
+ |\Theta_0(\zeta)-\zeta|\le C\delta(1+\log(R/\delta)),
+ \qquad |\Theta'_0(\zeta)-1|\le C\delta/R .
+\]
+Multiply \(\Theta_0-\mathrm{id}\) by smooth cutoffs which are one within angle \(\pi/12\) for radii at least \(R/5\), zero outside the sectors or at radii at most \(R/10\), with differential bounded by \(C/R\). Add the identity, obtaining a map \(\Theta\) on the disk. Its differential is within \(C\sigma\) of identity, so it is one-to-one.
+
+On \(R/5\le|\zeta|\le R\), the two half-annuli are taken by \(\Theta/l\) into the corresponding child banks, with child seam parameter \(\zeta/l\) on the real rays. In the small sectors this follows from the exact formulas. Outside them use the exterior estimates, since the angular distance from the real rays is bounded below.
+
+\stage{The insertion step}{A check of the chart ranges}
+
+Use (I2) with \(z=\Theta(\zeta)/l\) through \(R/2\). On each half-annulus from \(R/2\) to \(R\) blend the same expression with \(\lambda_{p,\pm}(v_0+\zeta)\) using \(\chi(|\zeta|)\). The real diameter gives the new graph with common parameter \(v_0+\zeta\). For clarity, subtract \(w_{0,\pm}\) and divide by \(b_\pm\) in each target chart. In these coordinates the resulting map \(F_\pm\) on the \emph{closed} half-annulus \(R/5\le|\zeta|\le R\) satisfies
+\[
+           |F_\pm(\zeta)-\zeta|\le C\sigma R,\qquad
+           \|DF_\pm-I\|\le C\sigma.                             \tag{I3}
+\]
+Indeed use the tilted exterior bounds, those on \(\Theta\) and the parent Taylor estimate. The derivative of the radial cutoff costs at most \(C/R\) times the value error. The division by \(b_\pm\) absorbs \(1+c_\pm\) in all estimates.
+
+Each half-annulus map is injective. Any two points there can be joined in it by replacing the portion of a straight segment inside the smaller disk by a circular arc, with length at most \(\pi/2\) times the original distance. Integrate the derivative estimate on that path. The differential is orientation preserving.
+
+In the same normalized coordinates the new graph, written with parameter \(x=v-v_0\), is within \(C\sigma R\) of \(x\) on \([-R,R]\). For \(|x|\ge R/5\) this follows from (I3). For smaller \(x\) use the far boundary estimates on (I1) for \(|x|\ge C\delta\), and the bounds \(O(A)\) on the central child profile and its half-plane coordinate otherwise. For \(|x|\ge R/2\) the old, tilted and new graph distances to the chart center are nondecreasing along either outward ray. At \(x=\pm R/2\) the profile displacement is \(c_\pm x+O((1+c_\pm)\sigma R)\), of the sign of \(x\) since \(\sigma\ll\epsilon\) with sufficiently small constant. Both coordinates then increase in modulus.
+
+\stage{The insertion step}{Closing the two patches}
+
+In the open halves for \(R/4\le|\zeta|\le4R/5\), (I3) now excludes contact with the graph for \(|x|<R/5\) or \(|x|>R\) by distance from the center. For \(R/5\le|x|\le R\) use injectivity up to the diameter. From \(4R/5\) to \(R\) the map is the original chart. The same injectivity and inner distance argument exclude any contact with the modified graph. The rest of the graph is unchanged there. Thus the images lie on the required sides by continuity from the outer circle.
+
+In \(|\zeta|\le R/4\), the map \(\Theta/l\) cuts out a Jordan disk of the child plane. Its boundary meets the seam precisely at parameters \(\pm R/(4l)\), by the sector construction. The seam between them lies inside, since it passes through the central child region and is a proper simple line. Each closed half of this cut disk maps homeomorphically to its tilted chart, with the common graph arc given by (I1). In the normalized chart the half-disk image is contained in the disk of radius \(R/3\), by the bounds on its boundary and the Jordan curve theorem. On that disk the relevant tilted and new graphs coincide. Indeed both use (I1) for \(|x|\le R/2\), and monotonicity of both profiles excludes the rest of either graph. This proves the claimed range also in the core.
+
+Off all parent disks use the original chart coordinates. To check that this rule is valid, in each chart the outer semicircle is a crosscut common to both domains. It cuts off the modified portion of the boundary. More explicitly, above the interval of parameters \(|x|\le4R/5\) the two boundary arcs and the straight segments between corresponding graph points lie inside the normalized disk of radius \(9R/10\). The crosscut lies outside that disk. The arcs share their ends, and no other part of the boundary changes in this patch. Hence the regions on the exterior side of the crosscut agree, as follows also by deforming one graph to the other without meeting the crosscut.
+
+\stage{The insertion step}{Physical gain and regularity cost}
+
+The crosscuts and the changes at different sites are separated by their disjoint rotated \(X\)-ranges. The local maps across the cuts agree near the outer boundaries. Away from the inner seam they are orientation-preserving local homeomorphisms by construction. Along the seam the two side charts match in increasing parameter order, covering the two local sides once. This gives a proper local homeomorphism of degree one, hence a homeomorphism of planes. Its dilatation is at most \(1+C\epsilon\) by (I3), the estimate on \(\Theta\) and quasiconformal gluing. In the core the map from the parameter \(\zeta\) to the new plane is conformal, even across the seam. Indeed the tilted chart maps are conformal there on the two open sides and the glued map is continuous across the regular \(C^1\) child arc, so Morera's theorem applies.
+
+The exterior chart is unchanged at infinity, since the total increases are unchanged. Let \(D_j\) be the modulus of the new physical derivative at \(\zeta=0\). Compare \(0\) and \(R/20\) by Koebe in both disks and the power estimate in the physical planes. We obtain
+\[
+           D_j\ge c r_j (R r_j/A)^{C\epsilon}.
+\]
+The entire scaled child seam over \([-A,A]\) is inside \(|\zeta|\le C\delta<R/30\), where the derivative modulus is at least \(cD_j\). Hence its new length is at least \(cD_j l L_c\). These portions occur over the disjoint parameter intervals \(v_j+l[-A,A]\). Sum to get the length assertion of (I).
+
+On the core the new slope in (I1) is \(s_c(u)+c_\pm p(u)\), where \(p=(W_c\circ\lambda_c)'>0\). The regularity lemma and nonnegativity give the relative slope bound with \(C B_c/l\). On the transition the second derivative of the blended profile is \(O((1+c_\pm)/R)\) by the estimates following (I1), and the slope is comparable to \(c_\pm\). Elsewhere use \(B_p\). An interval of length at most \(c l/B_c\) crosses only a bounded number of joins. Split at them and increase the constant in the final bound to keep \(1+s\) comparable across all the pieces. This gives (I).\proofend
+
+\stage{A strip between the banks}{A corridor of prescribed width}
+
+Consider a smooth model with size bound \(A\ge10\), regularity bound \(B\ge1\) and central length \(L=\operatorname{length}(\gamma([-A,A]))\). We pass to a polynomial only once, after all insertions are complete.
+
+\thm{Realization lemma} Fix a sufficiently small \(\epsilon>0\). For all integers \(n\ge C_\epsilon AB\log(2AB)\),
+\[
+ \min\{S_{\TT}(n),H(n)\}\ge c_\epsilon(AB)^{-C\epsilon}L/A.
+ \tag{R}
+\]
+The constant in the exponent is absolute. We may assume \(L\ge A\), since a path from the center to the unit circle has length at least one.
+
+\subhead{Separation} Use the extensions \(\mathcal L_\pm\) of the boundary parametrizations from the regularity lemma. Put
+\[
+ u=c\epsilon^2/B,\qquad h=\epsilon u/10
+\]
+with \(c>0\) a sufficiently small absolute constant. On the half-collars \(0\le\pm y\le u\) their differentials are within \(C\sqrt{Bu}(1+s_\pm(v))\) of multiplication by \(1\mp i s_\pm(v)\). They are one-to-one on each entire half-collar. Indeed after rotating the output by \(e^{\pm i\pi/4}\), the real part of this multiplier is \((1+s_\pm(v))/\sqrt2\). The scalar product of an input vector with its rotated differential image is at least a fixed positive multiple of its squared norm. Integrate along a segment. Orientation and the boundary trace place the image in the designated chart.
+
+Insert the strip \(|\im w|\le 3h\) with its ordinary complex coordinate. Weld \(v\pm3ih\) to \(v\mp i\eta_\pm^*(v)\), where
+\[
+               \eta_\pm^*(v)=\eta_\pm(v)+\epsilon v .
+\]
+These graphs have bounded slope for the fixed model. The same quasiconformal plane parametrization by vertical translations works here, keeping the strip fixed. We will normalize the physical plane by comparison with the old model. We need no expansion at infinity for these unbounded profiles.
+
+\stage{A strip between the banks}{Comparison in the physical plane}
+
+The old collars use coordinates \((v,y)\) supplied by \(\mathcal L_\pm\). In the new collar use the ordinary strip coordinate \(v+iy'\) for \(|y'|\le3h\). Beyond those heights the chart coordinates are
+\[
+  \sigma_\pm\mathcal L_\pm(v+i(y'\mp3h)),
+  \qquad
+  \sigma_\pm(x+it)=x+i(t\mp\epsilon x).
+\]
+The shears \(\sigma_\pm\) send the old graphs and their domains onto the new ones. Identify the collars by \(y'=(1+3h/u)y\), preserving \(v\). Outside them use \(\sigma_\pm\) in the exterior charts. The traces agree, giving a global homeomorphism \(\Phi\) between the two physical planes. Its local factors on each open piece have distortion \(1+C\epsilon\). As in the gluing argument above, we can first glue in the quasiconformal plane parametrizations, where the boundaries are locally smooth arcs. Since quasiconformal maps preserve sets of area zero, the distortion bound holds almost everywhere in the physical plane.
+
+Normalize \(\Phi\) by an affine change to fix \(0,A,\infty\). On each disk of radius \(M A\) for fixed \(M\), power quasisymmetry of \(\Phi\) and its inverse bounds both images by \(C_M A\) and gives
+\[
+    |\Phi(z)-\Phi(z')|/A \ge c_M (|z-z'|/A)^{1+C\epsilon}.
+ \tag{R1}
+\]
+Write \(\Gamma\) for the univalent physical map of the new strip. In particular \(\Gamma(v)=\Phi(\gamma(v))\).
+
+The strip over \(|v|\le4A\) lies in a disk of radius \(C A\). Indeed the corresponding old collar points have coordinates of size \(O(A)\), since \((1+s_\pm)u=O(A)\) by the relative slope bound and total increase. Use the old exterior estimate and (R1). Conversely every point of the new disk \(|z|\le M A\) has a coordinate of real part \(O_M(A)\) in its own chart. Its preimage has physical size \(O_M(A)\), hence the same bound in the old graph chart. The shear preserves the real component. On the collar the real component differs from \(v\) by at most \(C(1+s_\pm)u=O(A)\).
+
+\stage{A strip between the banks}{Length and two lines of mass}
+
+Partition \([-A,A]\) into \(O(AB)\) intervals of length at most \(c_1/B\). On each old interval the chord length controls the arc length by the regularity lemma. Apply (R1) to the chords and then use convexity of \(t^{1+C\epsilon}\). The new length satisfies
+\[
+ L_*=\int_{-A}^A|\Gamma'(v)|\,dv
+       \ge c L\left(\frac{L}{C A^2B}\right)^{C\epsilon}
+       \ge c(AB)^{-C\epsilon}L.                                  \tag{R2}
+\]
+We also need a coarse lower bound at \emph{every} point. For \(|v|\le4A\), the preimage of \(\Gamma(v+ih)\) uses \(\mathcal L_+\) at height \(t=h/(1+3h/u)\). The chart distance to its graph boundary is at least \(c(1+s_+(v))t\). Indeed on the parameter disk of radius \(t/2\) about \(v+it\), the differential is within a small relative error of the constant multiplication at \(v\). The image contains a disk of the claimed radius. The chain of disks in the old graph domain bounds the physical derivative below by \(c(h/A)^C\). Koebe's quarter theorem thus gives a physical distance of at least \(ch(h/A)^C\) to the old seam. Apply (R1) and distortion on the disk of radius \(2h\) in the strip to obtain
+\[
+          |\Gamma'(v)|\ge c(h/A)^C\qquad (|v|\le4A).               \tag{R3}
+\]
+
+On this surface put
+\[
+ U=\begin{cases}
+       v+\frac{\epsilon}{2}(|y|-h)_+ & \text{in the strip }w=v+iy,\\
+       \re w_\pm+\epsilon h & \text{in the exterior charts}.
+    \end{cases}
+\]
+It is continuous and subharmonic. The normal derivative jumps give mass \((\epsilon/2)\,dv\) on each of the two lines \(|y|=h\). On each outer join the sum of the two inward normal fluxes is
+\((s_\pm+\epsilon-\epsilon/2)\,dv\ge0\). These identities follow by integration by parts on each side and conformal invariance of the flux. The flat part of the strip will let us control the polynomial uniformly on both walls of the corridor.
+
+\stage{Weighted approximation}{A polynomial in the corridor}
+
+Take \(R=C_0A\) so large that the strip portion over \(|v|\le4A\) is contained in \(|z|<R\). On \(|z|\le2R\) we have \(|U|\le C_1 A\) by the coordinate bounds. In \(R<|z|<2R\) replace \(U\) by its maximum with
+\[
+           V(z)=-2C_1 A+8 C_1 A\log(|z|/R).
+\]
+Outside take \(V\) alone. This preserves subharmonicity and gives logarithmic growth of coefficient \(M=8C_1 A\). Keep the notation \(U\).
+
+Choose a smooth product cutoff \(\chi\) supported in \(|v|<4A,\ |y|<5h/2\), equal to 1 for \(|v|\le3A,\ |y|\le 2h\), with derivative bounds \(C/A,C/h\). Set
+\[
+ F(w)=w-\beta w^2/A^2,\qquad
+ \beta=\epsilon h/100,\qquad d=C_\epsilon B\log(2AB).
+\]
+On the support of \(\bar\partial\chi\),
+\[
+         U(\Gamma(w))-\re F(w)\ge 6\beta.                        \tag{R4}
+\]
+On the horizontal bands use \(|y|\ge 2h\) and on the vertical bands use \(|v|\ge3A\). The quadratic term permits the cutoff at the ends. For \(|v|\le2A\) the damping costs at most \(4\beta\) in real part.
+
+Let \(f(\Gamma(w))=\chi(w)e^{dF(w)}\), zero elsewhere. With \(\varphi=2dU+2\log(1+|z|^2)\), the weighted \(L^2\) estimate for \(\bar\partial\) gives a solution \(\bar\partial W=\bar\partial f\) with
+\[
+ \int_{\CC}|W|^2 e^{-\varphi}\,dA_z
+               \le C(A/h)e^{-12 d\beta}.                         \tag{R5}
+\]
+Indeed \(\varphi_{z\bar z}\ge 2(1+|z|^2)^{-2}\). The factor from its reciprocal cancels the last factor in the weight. The remaining squared derivative integral is conformally invariant on the tube, and the squared cutoff gradient integrates to \(O(A/h)\). Apply (R4).
+
+\stage{Weighted approximation}{Uniform control on the two walls}
+
+\subhead{The estimate used in (R5)} For smooth weights take the formal weighted adjoint \(T^*g=-g_z+\varphi_z g\). Integration by parts for compactly supported smooth \(g\) gives
+\[
+ \|T^*g\|_\varphi^2
+  =\|g_{\bar z}\|_\varphi^2+\int\varphi_{z\bar z}|g|^2e^{-\varphi}\,dA_z .
+\]
+Thus \(T^*g\mapsto\langle g,\bar\partial f\rangle_\varphi\) has norm at most
+\(\big(\int|\bar\partial f|^2 e^{-\varphi}/\varphi_{z\bar z}\,dA_z\big)^{1/2}\).
+Extend by continuity on the closure of the range and use Hilbert space duality. This gives the solution in the sense of distributions with the required estimate. For continuous subharmonic \(U\), mollify \(U\) alone. Local uniform convergence on the compact source support and weak compactness on successively larger disks give the same estimate in the limit.
+
+The entire function \(Q=f-W\) is a polynomial of degree at most \(dM+2\), by the exterior logarithmic growth of \(U\) and square integrability with this weight. This follows directly by integrating squared Taylor coefficients in circles at infinity.
+
+For \(|v|\le2A,\ |y|\le5/d\), the parameter disk of radius \(1/d\) around \(w=v+iy\) lies entirely within \(|\im w|<h\) if \(C_\epsilon\) is large. There \(U\le v+1/d\) and \(W\) is holomorphic. By (R3) and Koebe, the image contains a disk of radius at least \(c(h/A)^C/d\) about \(\Gamma(w)\). The mean-value inequality applied to (R5) gives
+\[
+ \big|Q(\Gamma(w))-e^{dF(w)}\big|
+     \le (C AB d/h)^C e^{dv-6d\beta}
+     \le \tfrac1{10}e^{d\re F(w)}.                               \tag{R6}
+\]
+Indeed \(d\beta\) is an arbitrarily large constant multiple of \(\log(2AB)\) on increasing \(C_\epsilon\). The extra \(e^{-2d\beta}\) absorbs all polynomial factors, including powers of \(d\).
+
+\stage{Polynomial realization}{The exit and the monic polynomial}
+
+Use the curvilinear rectangle \(-2A\le v\le A\) between the two walls
+\[
+             y=\pm\pi/[d(1-2\beta v/A^2)] .
+\]
+They lie within \(|y|\le5/d\). On both, \(d\im F=\pm\pi\), so (R6) gives \(\re Q<0\). At \(z_0=\Gamma(-A)\) it gives \(\re Q(z_0)\ge .9e^{-d(A+\beta)}\). On the rear edge \(v=-2A\) the modulus of \(Q\) is less than half this lower bound. Thus for \(P=Q-Q(z_0)\) we have
+\[
+       \re P\le -e^{-C d A}\quad\text{on the rear edge and walls}.
+\]
+Translate by \(z_0\) and divide spatial coordinates by \(C_2 A\) so the rectangle lies in \(|z|\le 1/4\). Write \(P_0(z)=P(z_0+C_2Az)\). Any path in \(\{\re P_0\ge0\}\) reaching the unit circle must reach the front edge first. In the strip the length element on this rectangle is at least \(c|\Gamma'(v)|\,|dv|\) by distortion. Integrate along a rectifiable path, using the primitive of \(|\Gamma'|\), to obtain length at least \(c L_*/A\) after rescaling. This proves the harmonic assertion.
+
+Moreover \(\|P_0\|_{\overline{\DD}}\le e^{C d A}\). Indeed \(U\le C A\) on the disk of radius \((2C_2+10)A\) about \(z_0\). Use (R5), the direct bound for \(f\), and the area mean-value inequality for \(Q\) on unit disks.
+
+Apply the unit-root construction of Plasma AI [3]. Put \(D=\lceil dM+2\rceil\), \(J=1-\xi P_0\), \(\xi=e^{-C_3 d A}\). For \(C_3\) large, \(|J-1|<1/2\) in the disk. Since \(J(0)=1\), for \(n>D\)
+\[
+      J(z)+z^{n-D}\big(z^D\overline{J(1/\bar z)}\big)
+\]
+is monic and self-inversive. The second summand divided by \(J\) is unimodular on the circle and vanishes at zero. Thus all roots lie on the circle. On the rectangle the second term is at most \((3/2)4^{-(n-D)}\), smaller than \(\xi e^{-C d A}\) for \(n\ge C_4 d A\). This forces the identical detour. Now use (R2).\proofend
+
+
+\stage{Iteration}{From a single example to every large degree}
+
+Let
+\[
+  \alpha=\limsup_{n\to\infty}\frac{\log H(n)}{\log n},\qquad
+  \sigma=\liminf_{N\to\infty}\frac{\log S_{\TT}(N)}{\log N}.
+\]
+They are finite and nonnegative by (S), (H) and the trivial lower bound. We have \(\sigma\le\alpha\). For a large integer \(n\), fix \(\epsilon=1/\log n\). We will show
+\[
+                     \log H(n)\le\sigma\log n+C\sqrt{\log n}.
+                                                                    \tag{L}
+\]
+If \(H(n)\le\exp(5\sqrt{\log(n+2)})\) this is immediate. Otherwise (S) produces an arc long enough for the construction in Sections 13--19. Use (E4) and (E5) to obtain the fixed parent in the insertion lemma, with
+\[
+  A\le Cn\log(n+2),\qquad
+  T\ge H(n)e^{-C\sqrt{\log n}},\qquad \rho\ge n^{-C}.
+\]
+The two uses of \(T\) are local. Here it denotes the relative derivative sum of the parent.
+
+Start with a straight child and insert into the same parent at every step. By (I), with \(B_*=\max(B_p,1)\), after \(k\) steps we have
+\[
+ B_k\le B_*D^k,\qquad
+ L_k/A\ge 2 G^k,\qquad
+ D=C\epsilon^{-C} A,\qquad
+ G=c\epsilon^C \rho^{C\epsilon}T.
+\]
+We can take \(D\ge2\). The initial cost \(B_*\) can depend arbitrarily on the parent. The significant estimates are
+\[
+ \log G\ge\log H(n)-C\sqrt{\log n},\qquad
+ \log D\le\log n+C\log\log n.                                    \tag{L1}
+\]
+In particular no bound on a product of the quasiconformal dilatations over all generations is used. Each insertion is estimated on its own, with the physical normalization reset.
+
+\stage{Iteration}{The common exponent}
+
+For this \emph{fixed} parent take degree thresholds
+\[
+  N_k=\left\lceil C_\epsilon A B_* D^k
+                            \log(2A B_*D^k)\right\rceil .
+\]
+Then \(\log N_k=k\log D+O_{n,\epsilon}(\log(k+2))\). For all \(N_k\le N<N_{k+1}\) and either \(F=H\) or \(F=S_{\TT}\), (R) gives
+\[
+           \log F(N)\ge k(\log G-C\epsilon\log D)-O_{n,\epsilon}(1).
+\]
+Constants subscripted by \(n,\epsilon\) here can also depend on all choices in that parent. Divide by \(\log N\) and let \(k\) tend to infinity. Thus
+\[
+ \min\left\{\sigma,\liminf_{N\to\infty}
+                \frac{\log H(N)}{\log N}\right\}
+              \ge \frac{\log G}{\log D}-C\epsilon .
+\]
+Multiply by \(\log D\) and use (L1), finiteness of both lower exponents and the choice of \(\epsilon\). This proves (L) with either lower exponent. Now let \(n\) tend to infinity. Both lower exponents are at least \(\alpha\). By (H) and \(S_{\TT}\le S\), all three exponents exist and coincide. Finally (L) applied to \(2n\) in (H) gives the upper estimate of Theorem 1, enlarging the constant over bounded degrees.\proofend
+
+\subhead{All large degrees} This argument does not require monotonicity of either \(S\) or \(S_{\TT}\). A given parent may have an extremely large first degree threshold. The reflection in the realization lemma works at every degree beyond its threshold, which is why the gaps between consecutive \(N_k\) do not lead to an exceptional set of degrees.
+
+\stage{Geometric interpretation}{A characterization independent of polynomial degree}
+
+For \(b\ge1\) let \(\mathcal E(b)\) be the supremum of the physical seam lengths over \([-1,1]\) in smooth monotone models of size at most 1 satisfying (G7) with \(B=b\). The normalization is (G1). In particular \(\mathcal E(b)\ge2\) by using two straight lines.
+
+\thm{Theorem 2} With the exponent of Theorem 1,
+\[
+                 \lim_{b\to\infty}
+                    \frac{\log\mathcal E(b)}{\log b}=\alpha.
+\]
+
+\subhead{Upper bound} Simultaneous scaling of physical and chart coordinates by \(t\) changes the size bound from \(A\) to \(tA\), the regularity parameter from \(B\) to \(B/t\) when the latter is at least one, and lengths by a factor \(t\). This follows by scaling the profiles to \(t\eta_\pm(v/t)\), including the exterior chart normalization. Apply (R) with \(t=10\) to obtain, for each fixed small \(\epsilon>0\) and \(b\ge10\),
+\[
+ \mathcal E(b)\le C_\epsilon b^{C\epsilon}
+                 H\big(\lceil C_\epsilon b\log(2b)\rceil\big).
+\]
+Thus the upper exponent is at most \(\alpha+C\epsilon\). Let \(\epsilon\) decrease to zero.
+
+\subhead{Lower bound} If \(\alpha=0\) it follows already. Otherwise take a sequence of large parents as in (L1) along which \(\log H(n)/\log n\to\alpha\). For each fixed parent scale the \(k\)-th model by \(1/A\). It has regularity parameter at most \(A B_*D^k\) and length at least \(2G^k\). Condition (G7) weakens as \(B\) increases. Thus for every \(b\in[A B_*D^k,A B_*D^{k+1})\) the same lower bound holds for \(\mathcal E(b)\). The lower exponent is at least \(\log G/\log D\). Now use (L1) and let \(n\) tend to infinity.\proofend
+
+
+\stage{Scope of the proof}{What the formal check establishes}
+
+The file \href{\src/lean/Exponent.lean}{\texttt{Exponent.lean}} verifies the abstract limit argument. Its inputs are real-valued sequences \(h,s,t\). In the application these are the logarithms of \(H,S,S_{\TT}\), respectively, divided by \(\log n\) for \(n\ge2\). The values at smaller indices play no role.
+
+\subhead{Inputs} The comparison is \(t(n)\le s(n)\le h(j(n))+u(n)\) with \(j(n)\to\infty\), \(u(n)\to0\). Here \(j(n)=2n\) and (H) gives the bound because \(H\ge1\) and \(h\) is bounded. From (S), eventually \(0\le h\le2\). Let \(\delta(n)=C/\sqrt{\log n}\). For each large \(n\) with \(h(n)>4\delta(n)\), write \(d=\log D,\ g=\log G\) from Section~32. Increasing \(C\) in \(\delta\), (L1) gives
+\[
+  0<d\le (1+\delta(n))\log n,\qquad
+                  g\ge(h(n)-\delta(n))\log n.
+\]
+Use \(k=k(N)\) of Section~33. For this parent, \(k(N)\to\infty\), \((\log N)/k(N)\to d\) and eventually
+\[
+ \min\{h(N),t(N)\}\log N\ge k(N)(g-\delta(n)d)-c
+\]
+for a constant \(c\) depending on that parent. These are the hypotheses in the formal definition \texttt{Parent}.
+
+\subhead{Conclusion} Under those assumptions \texttt{Escape.Exponent.exponent} proves a common limit \(\alpha\) and the eventual inequalities \(h(n)\le\alpha+4\delta(n)\), \(s(n)\le\alpha+4\delta(j(n))+u(n)\). Its proof uses the supremum of all simultaneous eventual lower bounds for \(h\) and \(t\). No uniform threshold over the parents is assumed. The \href{\src/review/README.md}{verification guide} gives the commands and negative controls. The construction of the parents, the analytic estimates and their application to these particular functions are written proofs.
+
+\subhead{Contributions} Juan Soriano initiated and directs the project. OpenAI Codex (GPT-6) developed the mathematical arguments, software and article. Separate Codex work contributed to the construction and internal review. The result is a preprint awaiting independent assessment.
+
+\stage{Background and sources}{Context and references}
+
+Pendyala [2] and Plasma AI [3] gave earlier bounds for this problem. We use reflected products, inverse paths and the completion by circle roots from this line of work. Our objective here is to pass from a good example at one degree to lower bounds at all high degrees. Iteration of a conformal example has precedents in the study of integral means, including the snowflakes of Beliaev and Smirnov [9]. Here the joint parametrization of the two graph boundaries and the length cost of the resulting escape path enter the iteration.
+
+{\small
+[1] W. K. Hayman and E. F. Lingham, \href{https://arxiv.org/pdf/1809.07200#page=79}{\emph{Research Problems in Function Theory}}, Problem 4.22 and update, pp.~78--79. See also the \href{https://github.com/google-deepmind/formal-conjectures/blob/7f9b65c76dcfa68df420cf2418345bcdad40c19d/FormalConjectures/ErdosProblems/1120.lean}{Formal Conjectures formulation}.
+
+[2] V. S. Pendyala, \href{https://arxiv.org/abs/2606.19178}{\emph{Shortest paths in polynomial lemniscate sublevel sets and a problem of Erdős}}, preprint, June 2026.
+
+[3] Plasma AI, \href{\escwiki/L280_sub_square_root_escape/_index.md}{L280}, \href{\escwiki/L282_unit_root_barrier_completion/_index.md}{L282}, \href{\escwiki/L283_koch_channel_escape_power_bound/_index.md}{L283} and the \href{https://github.com/plasma-ai/erdos/blob/5c555a89c6305fa110d3280c5e3561bfaff946da/wiki/research/erdos_1120/inverse_fan_upper.md}{inverse fan argument}, 2026.
+
+[4] J. Soriano with OpenAI Codex, \href{\repo/blob/d0dd709148fd39cbe45ea447de545dc2839229c4/paper/banks.pdf}{\emph{Two-sided estimates for escape from polynomial lemniscates}}, Note II, version 1.1.0, December 2026.
+
+[5] J. Soriano with OpenAI Codex, \href{\repo/blob/6d0a02d45f30904713ddb1bb8a03cc97d8e367df/paper/detour.pdf}{\emph{The first detour and a value formula for polynomial lemniscates}}, Note III, version 1.2.0, December 2026.
+
+[6] K. Astala, T. Iwaniec and G. Martin, \href{https://doi.org/10.1515/9781400830114}{\emph{Elliptic Partial Differential Equations and Quasiconformal Mappings in the Plane}}, Princeton Mathematical Series, vol.~48, Princeton University Press, 2009.
+
+[7] C. Pommerenke, \href{https://doi.org/10.1007/978-3-662-02770-7}{\emph{Boundary Behaviour of Conformal Maps}}, Springer, 1992. We use classical conformal distortion and smooth boundary regularity.
+
+[8] L. Hörmander, \href{https://doi.org/10.1007/BF02391775}{\emph{L² estimates and existence theorems for the \(\bar\partial\) operator}}, Acta Math. 113 (1965), 89--152. Section~30 gives the weighted argument needed here in one variable.
+
+[9] D. Beliaev and S. Smirnov, \href{https://annals.math.princeton.edu/2010/172-1/p12}{\emph{Random conformal snowflakes}}, Ann. of Math. 172 (2010), 597--615.
+}
+
+\end{document}

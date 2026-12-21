@@ -1,12 +1,27 @@
-# The first detour and a value formula for polynomial lemniscates
+# A growth exponent for escape from polynomial lemniscates
 
 **Juan Soriano ([@juankysoriano](https://github.com/juankysoriano)), project lead** · 21 December 2026
 
 Mathematical arguments, code, tests and writing by OpenAI Codex (GPT-6).
 
-[Note III](paper/detour.pdf) · [TeX](paper/detour.tex) · [Note II](paper/banks.pdf) · [Note I](paper/escape.pdf) · [Verification guide](review/README.md) · [Check output](evidence/replay.txt) · [Release](https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.2.0)
+[Note IV](paper/exponent.pdf) · [TeX](paper/exponent.tex) · [Note III](paper/detour.pdf) · [Note II](paper/banks.pdf) · [Note I](paper/escape.pdf) · [Verification guide](review/README.md) · [Check output](evidence/replay.txt) · [Release](https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.3.0)
 
 Starting at zero, how far must we travel to reach the unit circle while keeping $|f(z)|\le 1$? Here $f$ is monic of degree $n$ and all its zeros are in the closed unit disk. Write $S(n)$ for the supremum of the shortest lengths and $S_{\mathbb T}(n)$ for the case with all zeros on the circle. This is [Erdős Problem 1120](https://www.erdosproblems.com/1120), originally [Problem 4.22 in Hayman's collection](https://arxiv.org/pdf/1809.07200#page=79).
+
+## Note IV · A common exponent
+
+The [fourth article](paper/exponent.pdf) gives a proof that there is a constant $\alpha$ with
+
+$$
+ S_{\mathbb T}(n)=n^{\alpha+o(1)},\qquad S(n)=n^{\alpha+o(1)},\qquad
+ S(n)\le n^\alpha\exp(C\sqrt{\log n})\quad(n\ge2).
+$$
+
+The same exponent occurs for shortest escape in the region $\operatorname{Re}P\ge0$ of a polynomial $P$ of degree at most $n$ with $P(0)=0$. It is also the logarithmic growth exponent of an extremum defined using two monotone graphs. Combining the limit with Note II gives $58/577\le\alpha<1-1/\sqrt2$.
+
+The point is to use a large example at one degree to force long paths at **all sufficiently large degrees**. We find an arc along which a polynomial takes the values $e^v$, describe its two sides by conformal maps and insert a smaller curve at many sites along the arc. After many repetitions, a weighted polynomial approximation forces a path to follow the central curve of a narrow strip. The proof does not assume that $S$ is monotone.
+
+The [Lean supplement](lean/Exponent.lean) checks the conditional limiting argument. Sections 1–31 of the [article](paper/exponent.pdf) supply the analytic inputs by written proofs. The value of $\alpha$ and matching upper and lower bounds up to multiplicative constants remain open. We submit this as a partial result.
 
 ## Note III · The first detour
 
@@ -91,10 +106,10 @@ lake build
 python3 verify.py --fresh
 ~~~
 
-The first eight commands use only the Python standard library. The suite checks 650 rational intervals in Note I and 20 sets of angular samples in Note II, and verifies the rational and integer certificates of Note III. It audits 41 Lean declarations and tests six strengthened statements that the corresponding proofs must fail to establish. The [Lean files](lean/Audit.lean) cover selected inequalities, including the summation over scales and the quartic comparison. All three articles rely on written arguments for the analysis and the final theorems.
+The first eight commands use only the Python standard library. The suite checks 650 rational intervals in Note I and 20 sets of angular samples in Note II, and verifies the rational and integer certificates of Note III. It audits 45 Lean declarations and tests eight strengthened statements that the corresponding proofs must fail to establish. The [Lean files](lean/Audit.lean) cover selected inequalities, including the summation over scales and the quartic comparison, and the conditional limit in Note IV. All four articles rely on written arguments for the analysis and the final theorems.
 
 ## Contributions and citation
 
 Juan Soriano initiated and directs the project. OpenAI Codex (GPT-6) developed and wrote the mathematical arguments, the formal proofs, the checks and the articles. Separate Codex work contributed to the proofs and internal review. There is no claim of human verification, external endorsement or priority. Dated references and corrections are welcome.
 
-Please cite the [versioned release](https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.2.0) with this contribution statement. The articles, TeX and explanatory text are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The software is under [Apache-2.0](LICENSE). See [CITATION.cff](CITATION.cff) and [NOTICE](NOTICE).
+Please cite the [versioned release](https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.3.0) with this contribution statement. The articles, TeX and explanatory text are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The software is under [Apache-2.0](LICENSE). See [CITATION.cff](CITATION.cff) and [NOTICE](NOTICE).

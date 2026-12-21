@@ -7,6 +7,7 @@ import Windows
 import Rates
 import Banks
 import Sextic
+import Exponent
 
 #print axioms Escape.hellinger
 #print axioms Escape.scalar
@@ -49,3 +50,7 @@ import Sextic
 #print axioms Escape.Radial.segment4
 #print axioms Escape.Radial.obstruction
 #print axioms Escape.Radial.no_safe_radius
+#print axioms Escape.Exponent.lower_rate
+#print axioms Escape.Exponent.common_limit
+#print axioms Escape.Exponent.parent_loss
+#print axioms Escape.Exponent.exponent

@@ -78,12 +78,18 @@ radii 5 24 [1279, 728]
 'Escape.Radial.segment4' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Escape.Radial.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Escape.Radial.no_safe_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS  all 41 declarations from Audit use standard axioms only
+'Escape.Exponent.lower_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Exponent.common_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Exponent.parent_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Exponent.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  all 45 declarations from Audit use standard axioms only
 PASS  Lean rejected reducing the coefficient on terminal entropy
 PASS  Lean rejected doubling the maximal inequality
 PASS  Lean rejected claiming an exponent of 1/97
 PASS  Lean rejected dividing the loop estimate by four
 PASS  Lean rejected increasing the gain threshold from 1.79 to 1.80
 PASS  Lean rejected raising the squared modulus margin from one ten-millionth to a tenth
+PASS  Lean rejected halving the permitted loss for one parent
+PASS  Lean rejected reversing the sign of the parent error
 replaying Audit with --fresh
 PASS  fresh kernel replay of Audit and its imports
