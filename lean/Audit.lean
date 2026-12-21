@@ -9,6 +9,8 @@ import Banks
 import Sextic
 import Exponent
 import Critical
+import Pressure
+import Trial
 
 #print axioms Escape.hellinger
 #print axioms Escape.scalar
@@ -66,3 +68,34 @@ import Critical
 #print axioms Escape.Critical.critical_arc
 #print axioms Escape.Critical.upper_transfer
 #print axioms Escape.Critical.value_error
+#print axioms Escape.Pressure.System.step
+#print axioms Escape.Pressure.System.upper
+#print axioms Escape.Pressure.System.value_mono
+#print axioms Escape.Pressure.System.nonneg
+#print axioms Escape.Pressure.System.score_mono
+#print axioms Escape.Pressure.System.score_smul
+#print axioms Escape.Pressure.System.graft
+#print axioms Escape.Pressure.System.certificate_bound
+#print axioms Escape.Pressure.System.root_bound
+#print axioms Escape.Pressure.System.lift_steps
+#print axioms Escape.Pressure.System.discounted_nonneg
+#print axioms Escape.Pressure.System.discounted_lift
+#print axioms Escape.Pressure.System.sum_all
+#print axioms Escape.Pressure.System.potential_lift
+#print axioms Escape.Pressure.System.potential_gap
+#print axioms Escape.Pressure.System.construct
+#print axioms Escape.Pressure.System.characterize
+#print axioms Escape.Pressure.System.bump_iter
+#print axioms Escape.Pressure.System.reach_both
+#print axioms Escape.Pressure.System.two_counters
+#print axioms Escape.Pressure.System.log_band
+#print axioms Escape.Trial.cofactor
+#print axioms Escape.Trial.jacobian
+#print axioms Escape.Trial.secant
+#print axioms Escape.Trial.moments
+#print axioms Escape.Trial.mixed
+#print axioms Escape.Trial.angular_bound
+#print axioms Escape.Trial.margins
+#print axioms Escape.Trial.log_cost
+#print axioms Escape.Trial.degree
+#print axioms Escape.Trial.signed_rate

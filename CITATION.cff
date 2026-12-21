@@ -3,25 +3,24 @@ message: >-
   Cite this release as a project led by Juan Soriano (@juankysoriano).
   OpenAI Codex (GPT-6) developed and wrote the mathematics, proof files,
   checks and articles. Please keep this contribution statement with the citation.
-title: "Critical values and fast evaluation of lemniscate escape lengths"
+title: "Computing the growth exponent for lemniscate escape"
 type: software
 authors:
   - family-names: Soriano
     given-names: Juan
     website: "https://github.com/juankysoriano"
-version: "1.4.0"
+version: "1.5.0"
 date-released: "2026-12-21"
 repository-code: "https://github.com/juankysoriano/erdos-1120-escape"
-url: "https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.4.0"
+url: "https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.5.0"
 license: Apache-2.0
 abstract: >-
-  We give finite implicit formulas for the shortest escape length
-  for a specified polynomial and for the supremum at each degree.
-  A separate uniform bit algorithm has polynomial cost in the
-  precision for each fixed degree. Two implementations certify a
-  sextic example. Earlier notes give the first necessary detour
-  and a common growth exponent. Sharp growth up to constants
-  remains open. Articles and TeX are licensed under CC BY 4.0.
+  We prove computability of the growth exponent for escape lengths in
+  monic polynomial lemniscates. The proof uses two integer counters to
+  describe the space available on either side of an arc. A separate
+  construction with four harmonics gives a lower bound of order
+  n^(287/2000) even with all roots on the unit circle. Sharp growth
+  up to constants remains open. Articles and TeX are under CC BY 4.0.
 keywords:
   - Erdős problems
   - polynomial lemniscates

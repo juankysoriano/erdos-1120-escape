@@ -1,6 +1,45 @@
 # Reproducing the checks
 
-Use the repository root for the following commands. See [Note I](../paper/escape.pdf), [Note II](../paper/banks.pdf), [Note III](../paper/detour.pdf), [Note IV](../paper/exponent.pdf) and [Note V](../paper/value.pdf) for the full written arguments. The checks are deliberately limited to parts that can be replayed independently.
+Use the repository root for the following commands. See [Note I](../paper/escape.pdf), [Note II](../paper/banks.pdf), [Note III](../paper/detour.pdf), [Note IV](../paper/exponent.pdf), [Note V](../paper/value.pdf), [Note VI](../paper/effective.pdf) and the [supplement](../paper/modes.pdf) for the full written arguments. The checks are deliberately limited to parts that can be replayed independently.
+
+## Note VI · Bounding the growth of trees
+
+~~~sh
+python3 -I -S review/pressure.py
+~~~
+
+[Pressure.lean](../lean/Pressure.lean) treats the abstract weighted tree recursion of Section 4. In the formalization a choice includes any permitted prior decrease in the counters. Each child has its own index, even when two children have the same weight and destination.
+
+- `graft` extends trees and gives supermultiplicativity at the origin.
+- `root_bound` bounds the root value at every height using a positive nondecreasing function satisfying the inequalities.
+- `sum_all` and `construct` build this function by summing a discounted series, using the ability to reach every state.
+- `two_counters` gives the equivalence in the presence of a positive simultaneous unit step. A root bound $r^k$ at all heights corresponds to such a function for **every** $R>r$. The theorem `log_band` bounds the increment of its logarithm.
+
+[pressure.py](pressure.py) checks the worked example of Section 77. The upper comparison covers all states by testing the active linear pieces. A two-step tree supplies the lower bound. The additional recursion through height 24 is a diagnostic.
+
+**Written steps to review.** Start with the guide on page 2. Sections 5–9 use finite data to handle unbounded counters. Sections 10–28 extract a tree from a curve. Check both the exhaustion of impossible records (Sections 29–35) and the reconstruction from limiting records (Sections 36–56), particularly the simultaneous cutoff of Section 47. Sections 57–65 assemble the recovered pieces. Sections 66–76 give the lower search and the convergence statement. The algorithm for the number itself has explicit tests. The modulus of convergence uses an absolute comparison constant with no numerical evaluation here.
+
+## Supplement · Two estimates for the same map
+
+~~~sh
+python3 -I -S review/modes.py
+python3 -I -S review/modes_check.py
+~~~
+
+The two files implement the same input tables and angular comparison in Sections 2 and 12–14. They use distinct arithmetic, gain bounds and horizontal integration methods.
+
+1. [modes.py](modes.py) uses intervals at scale $10^{-24}$, half angles, a polynomial for the logarithm and exact integration of rational functions against secant bounds. The energy is below $5.722225069861$.
+2. [modes_check.py](modes_check.py) uses balls at scale $2^{-108}$, Taylor enclosures for the angular nodes, four disjoint exterior root disks and a positive quadrature rule on 127 nodes with a Taylor remainder. The energy is below $5.722038111487$.
+
+Both give gain above $0.8212459$. When checking the angular comparison, apply the Chebyshev factor to the entire nonnegative energy before expanding into mixed terms. A signed term need not satisfy the same comparison on its own.
+
+[Trial.lean](../lean/Trial.lean) proves local algebraic identities for the quadratic form, determinant, secants and signed moments, and checks scalar margins. Its theorem `signed_rate` deduces the eventual lower bound from the implication
+
+$$
+C(k+1)e^{5.7223k}\le n\quad\Longrightarrow\quad F(n)\ge c\,e^{0.82124k}
+$$
+
+for all large $k$ and every degree $n$, with $c,C>0$. No monotonicity of $F$ is required. Sections 1–11 supply the analytic argument, including the two sides of the arc, averaging, the barrier and the Fourier reduction. These steps and the quadrature justifications require written review. The computations alone do not prove the lower bound.
 
 ## Note V · Two certificates of the same length
 
@@ -82,7 +121,7 @@ lake build
 python3 verify.py --fresh
 ~~~
 
-The last command reruns all ten scripts, audits [56 declarations](../lean/Audit.lean), checks eleven negative controls and replays the audit module with its dependencies in a fresh kernel. See the [saved output](../evidence/replay.txt).
+The last command reruns all thirteen scripts, audits [87 declarations](../lean/Audit.lean), checks fifteen negative controls and replays the audit module with its dependencies in a fresh kernel. See the [saved output](../evidence/replay.txt).
 
 - [Entropy.lean](../lean/Entropy.lean) treats two probability laws on a finite tree with four children at each split. The support hypothesis is one-sided and zero probabilities are allowed. The file proves the scalar Hellinger lower bound for relative entropy, the absolute log estimate, the chain identity from the leaf masses, and the expected variation estimate in Section 5. The theorem covers trees with leaves at different depths.
 - [Windows.lean](../lean/Windows.lean) defines maximum excess over the initial segments of a finite list. It proves attainment, the equivalence with a violating prefix, and the count bound for all bad starting positions in Section 6. Apply it also to the reversed list.
@@ -90,9 +129,9 @@ The last command reruns all ten scripts, audits [56 declarations](../lean/Audit.
 - [Banks.lean](../lean/Banks.lean) checks the parameter choice in Note II and the existence of exponents that allow summation and absorption of a logarithm. Its diameter estimate uses square roots of areas as inputs and proves a finite telescoping version of the sum in Section 8, conditional on the loop inequalities. It checks the quartic implication, sampling margins, geometric error bound, transfer via an exact mean, convexity of the squared affine ratio, and the final rational exponent comparison.
 - [Sextic.lean](../lean/Sextic.lean) checks that the example in Section 2 of Note III is monic of degree six and that its roots are on the unit circle. It proves the failure of every radius via a squared modulus margin of at least one ten-millionth at one of three points. It does not formalize the deduction about the length.
 
-The first three mutations reduce the coefficient of terminal entropy in the variation bound, double the left side in the maximal inequality, and ask for the larger exponent $1/97$. Two further controls divide the diameter bound by four and increase the quartic gain threshold to $1.80$. The sixth increases the squared modulus margin in Note III to one tenth. Controls seven and eight halve the parent loss in Note IV and reverse the sign of the allowed upper error. The last three reduce the dimension bound by one, omit the forward difference factor and halve the allowed uniform error. All eleven are run on temporary copies, after compiling the unchanged sources. The verifier expects Lean to reject the modified proof in each case.
+The first three mutations reduce the coefficient of terminal entropy in the variation bound, double the left side in the maximal inequality, and ask for the larger exponent $1/97$. Two further controls divide the diameter bound by four and increase the quartic gain threshold to $1.80$. The sixth increases the squared modulus margin in Note III to one tenth. Controls seven and eight halve the parent loss in Note IV and reverse the sign of the allowed upper error. Controls nine through eleven reduce the dimension bound by one, omit the forward difference factor and halve the allowed uniform error. The last four double the graft bound, increase the discounted slack by one, reverse the second moment correction and round the claimed exponent up to $0.144$. All fifteen are run on temporary copies, after compiling the unchanged sources. The verifier expects Lean to reject the modified proof in each case.
 
-**Scope.** The main results of all five notes depend on the written proofs. In particular, the local mass argument, the passage to a limiting Cauchy transform, the quasiconformal extension, the contour approximation and the geometry of the crossing are written proofs. In Note II, particular care is needed with the uniform constant in Section 1, the matched crosscuts in Sections 6–8, the buffer and logarithmic discretization in Sections 10–12, and the two boundary charts in Sections 19–21.
+**Scope.** The main results of all six notes and the supplement depend on the written proofs. In particular, the local mass argument, the passage to a limiting Cauchy transform, the quasiconformal extension, the contour approximation and the geometry of the crossing are written proofs. In Note II, particular care is needed with the uniform constant in Section 1, the matched crosscuts in Sections 6–8, the buffer and logarithmic discretization in Sections 10–12, and the two boundary charts in Sections 19–21.
 
 ## Articles
 
@@ -104,13 +143,17 @@ SOURCE_DATE_EPOCH=1797724800 tectonic --untrusted paper/banks.tex
 SOURCE_DATE_EPOCH=1797811200 tectonic --untrusted paper/detour.tex
 SOURCE_DATE_EPOCH=1797811200 tectonic --untrusted paper/exponent.tex
 SOURCE_DATE_EPOCH=1797811200 tectonic --untrusted paper/value.tex
+SOURCE_DATE_EPOCH=1797811200 tectonic --untrusted paper/effective.tex
+SOURCE_DATE_EPOCH=1797811200 tectonic --untrusted paper/modes.tex
 ~~~
 
-The title, theorem statements, attribution and verification scope are in [escape.tex](../paper/escape.tex), [banks.tex](../paper/banks.tex), [detour.tex](../paper/detour.tex), [exponent.tex](../paper/exponent.tex) and [value.tex](../paper/value.tex). The [layout](../paper/layout.tex) is separate. A local rebuild with the same TeX resources reproduced all five PDFs byte for byte. Different TeX distributions may produce different binary output.
+The title, theorem statements, attribution and verification scope are in [escape.tex](../paper/escape.tex), [banks.tex](../paper/banks.tex), [detour.tex](../paper/detour.tex), [exponent.tex](../paper/exponent.tex), [value.tex](../paper/value.tex), [effective.tex](../paper/effective.tex) and [modes.tex](../paper/modes.tex). The [layout](../paper/layout.tex) is separate. A local rebuild with the same TeX resources reproduced all seven PDFs byte for byte. Different TeX distributions may produce different binary output.
 
-The fifth article uses the supplied [vector figure](../paper/detour-figure.pdf). To redraw it locally with Python and librsvg, use the commands below. The drawing is illustrative. Rendering depends on installed fonts.
+The fifth article uses the supplied [detour figure](../paper/detour-figure.pdf) and the supplement uses the [bent arcs](../paper/modes-figure.pdf). To redraw both locally with Python and librsvg, use the commands below. The drawings are illustrative. Rendering depends on installed fonts.
 
 ~~~sh
 python3 -I -S review/figure.py
 SOURCE_DATE_EPOCH=1797811200 rsvg-convert -f pdf1.5 -o paper/detour-figure.pdf review/detour.svg
+python3 -I -S review/draw_modes.py
+SOURCE_DATE_EPOCH=1797811200 rsvg-convert -f pdf1.5 -o paper/modes-figure.pdf review/modes.svg
 ~~~

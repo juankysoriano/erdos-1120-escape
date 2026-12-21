@@ -1,0 +1,498 @@
+\input{layout.tex}
+\hypersetup{pdftitle={Four harmonics and a lower bound for lemniscate escape},pdfsubject={Erdős Problem 1120. Mathematical work and writing by OpenAI Codex.}}
+\fancyfoot[L]{\footnotesize\color{muted}21 December 2026\quad v1.5.0\quad
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\newcommand{\shortname}{Four harmonics}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\diam}{\operatorname{diam}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\area}{\,dA}
+\newcommand{\escwiki}{https://github.com/plasma-ai/erdos/blob/5c555a89c6305fa110d3280c5e3561bfaff946da/wiki/theory/analysis/lemniscate_escape}
+\newcommand{\src}{\repo/blob/v1.5.0}
+\newcounter{stage}
+\newcommand{\stage}[2]{\newpage\stepcounter{stage}\renewcommand{\shortname}{#1}\hypertarget{p\thestage}{}\pdfbookmark[1]{\thestage. #2}{stage\thestage}\section{\thestage\quad #2}}
+\newcommand{\jump}[2]{\hyperlink{p#1}{#2}}
+\newcommand{\EE}{\mathcal E}
+\newcommand{\VV}{\mathcal V}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\Hp}{\mathbb H}
+\newcommand{\pv}{\operatorname{pv}}
+\newcommand{\id}{\operatorname{id}}
+\newcommand{\IV}{\href{\src/paper/exponent.pdf}{Note IV}}
+\begin{document}
+\pdfbookmark[0]{Four harmonics}{top}
+\newcommand{\II}{\href{\src/paper/banks.pdf}{Note II}}
+\newcommand{\FF}{\mathcal F}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pdfwaves}{\href{\src/review/modes.py}{\texttt{modes.py}}}
+\newcommand{\pdfquad}{\href{\src/review/modes_check.py}{\texttt{modes\_check.py}}}
+\startpaper{COMPLEX ANALYSIS\quad ·\quad NOTE VI, SUPPLEMENT}{Four harmonics and a lower bound\\for lemniscate escape}
+
+For a monic polynomial \(f\) of degree \(n\), consider the length of a shortest path from zero to the unit circle in \(\{|f|\le1\}\). Write \(S_{\TT}(n)\) for the supremum of this length when all roots of \(f\) lie on the circle. This is a restricted version of Erdős's question in Hayman's collection [1].
+
+\thm{Theorem} For an absolute \(c>0\) and every sufficiently large integer \(n\),
+\[
+         S_{\TT}(n)\ \ge\ c\, n^{287/2000}.
+\]
+The same bound therefore holds when the roots may lie anywhere in the closed disk. In particular the growth exponent of \IV\ satisfies \(\alpha\ge 0.1435\).
+
+\subhead{Construction} We bend an arc on a sequence of nested scales. At each step a map with four harmonics acts conformally near the arc. Independent random shifts give a typical logarithmic length gain greater than \(0.82124\) per step.
+
+The difficulty is to force an escaping path to follow the bends. The two sides of the arc can have very different access to its exterior. We estimate the cost on each side by a winding angle with a correction depending on the local deformation. Signed Fourier modes in this correction give a logarithmic cost below \(5.7223\) per step.
+
+\subhead{Scope} The ratio \(0.82124/5.7223\) exceeds \(287/2000>1/7\). The two numerical inequalities are certified by separate calculations with outward rounding. This article uses the barrier theorem of \II\ and improves the lower exponent \(58/577\) of that note. It is independent of the computability argument in the main article.
+
+All logarithms in this supplement are natural. We write \(\gtrsim\) for a lower bound up to a positive absolute factor.
+
+\stage{Plan of proof}{From an arc to a polynomial}
+
+Let \(K\) be a simple arc with endpoints \(a,b\), diameter one, and normalized conformal exterior map \(\Psi\) from the exterior disk to the complement of \(K\) on the sphere, fixing infinity. Write \(g_K(\Psi(w))=\log|w|\) and set \(g_K=0\) on \(K\). Put \(U_t=\{g_K<t\}\). Denote by \(d_{U_t}\) the infimum of Euclidean lengths of joining paths contained in \(U_t\).
+
+We use Theorem~2 of \II\ [2]. For absolute \(c,C>0\) and \(0<t<1/10\),
+\[
+      S_{\TT}(n)\ge c\,d_{U_t}(a,b)-C
+                  \qquad(n\ge Ct^{-1}\log(1/t)).                 \tag{1}
+\]
+The conclusion is uniform over the arcs and applies at every sufficiently large degree individually. That construction approximates a barrier in a thin strip and completes the polynomial by reflection, putting all zeros on the circle. Its proof also covers the Hausdorff measure convention for path length.
+
+For every sufficiently large integer \(N\) we will construct an arc with
+\[
+           d_{U_t}(a,b)\gtrsim e^{0.82124 N},
+                  \qquad t=c_0 e^{-5.7223 N}                     \tag{2}
+\]
+for a fixed \(c_0>0\). The arc before normalization is the image of part of the unit circle under a uniformly quasiconformal map. Estimate its derivative on that circle and the Green function just off it, at the same set of angles. A path in the thin neighborhood has to cross those angles close to the given arc. The two estimates then give a lower bound for its length.
+
+\subhead{Guide} \jump{2}{Sections~2--4} construct the maps and analyze their derivatives. \jump{5}{Sections~5--8} introduce the energy test and apply it to a Green level. The geometric proof ends in \jump{9}{Section~9}. The remaining sections derive the signed Fourier calculation and give two ways to certify the only numerical estimates used.
+
+\stage{The maps}{One scale of the construction}
+
+Take \(w=x+\ii y\), \(q=27\), \(h=0.16\) and \(T=qh=4.32\). In the central strip \(|x|\le h\) put
+\[
+  W(w)=w+\alpha_1\cosh w+\alpha_2\sinh(2w)
+                  +\alpha_3\cosh(3w)+\alpha_4\sinh(4w),
+\]
+where \(10^4(\alpha_1,\ldots,\alpha_4)=(27153,4374,1424,600)\). For \(h\le x\le T\) use the formula
+\[
+            W(w)=w+\sum_{k=1}^4\big(a_k(x)\cos(ky)+\ii b_k(x)\sin(ky)\big).
+\]
+Interpolate \(a_k,b_k\) linearly on the following grid,
+\[
+     (0.16,0.24,0.36,0.54,0.81,1.22,1.84,2.80,4.32).
+\]
+The end rows agree with the central map and identity, respectively. The seven interior rows, giving \(10^4(a_1,b_1,\ldots,a_4,b_4)\), are
+{\small\[
+\begin{pmatrix}
+27438&6331&1985&4381&1440&858&472&636\\
+26731&7025&1944&4012&1361&915&412&522\\
+25485&7821&1986&3577&1247&951&329&387\\
+23458&8604&2159&3148&1045&912&251&252\\
+20477&9312&2267&2657&703&729&205&128\\
+16291&9363&1812&2040&460&402&170&44\\
+8916&8115&1777&1326&457&184&95&19
+\end{pmatrix}.
+\]}
+Extend by \(W(-w+\ii\pi)=-W(w)+\ii\pi\) and set \(W(w)=w\) for \(|x|\ge T\). The symmetry already holds in the central strip. Also \(W(w+2\pi\ii)=W(w)+2\pi\ii\).
+
+\subhead{Jacobian test} In each open interpolation strip on the right, let \(D,E\) be the two columns of the differential and \(J=\det(D,E)\). The numerical checks give, including both one-sided limits,
+\[
+                 0.22<J<6,\qquad E_2>0.                          \tag{3}
+\]
+The same holds by reflection on the left. In particular \(\re W'>0\) on both edges from inside the analytic strip, hence throughout that strip by periodicity and the minimum principle.
+
+\stage{The maps}{Distortion at only one scale}
+
+For fixed \(x\) the imaginary coordinate of \(W\) increases strictly with \(y\). At fixed output imaginary coordinate the real coordinate increases strictly with \(x\), by the derivative \(J/E_2\) on each piece and continuity at the joins. Thus \(W\) is a global homeomorphism. The one-sided bounds and compactness modulo the period give a fixed quasiconformal constant.
+
+For phases \(\theta_j\), \(m_j=q^j\), \(0\le j\le N\), set
+\[
+  W_j(w)=\frac{W(m_jw+\ii\theta_j)-\ii\theta_j}{m_j},
+        \qquad \FF=W_0\circ\cdots\circ W_N.
+\]
+Each \(W_j\) fixes the complement of \(\{|\re w|<T/m_j\}\) and maps that strip onto itself. On \(h/m_j<|\re w|<T/m_j\) all finer factors are identity and all coarser factors act by conformal postcomposition, since \(T/m_j=h/m_{j-1}\) for \(j>0\). Thus the composite has the same uniform dilatation bound. It is analytic and univalent on \(|\re w|<h q^{-N}\).
+
+\noindent\XeTeXpdffile "modes-figure.pdf" width \linewidth
+
+{\small\color{muted}The curves \(\FF(\ii y)\) for \(-\pi\le y\le\pi\), using successive prefixes of phases \(0,1.1,2.4\) radians. The scale is the same in all three panels. Lengths are illustrative polygonal samples.}
+
+Since the frequencies are integers, \(f(e^w)=\exp(\FF(w))\) defines a quasiconformal plane homeomorphism upon filling in zero. It is identity on \(|z|\le e^{-T}\) and \(|z|\ge e^T\). The quasisymmetry bounds for \(f\) and its inverse are uniform in \(N\) and in all phases [3].
+
+\stage{The maps}{Typical gain on the circle}
+
+Let the phases be independent and uniform modulo \(2\pi\). Fix \(y_0\) and reveal them from finest to coarsest. The logarithm of \(|\FF'(\ii y_0)|\) is the sum of
+\[
+        \log|W'(m_j w_j+\ii\theta_j)|,\qquad
+             w_j=(W_{j+1}\circ\cdots\circ W_N)(\ii y_0).
+\]
+Here \(w_N=\ii y_0\) and \(|m_j\re w_j|\le h\) at every step by strip preservation. The summands are uniformly bounded by Section~2 and compactness modulo the period. Their conditional means given the finer phases all equal
+\[
+                  G=\frac1{2\pi}\int_0^{2\pi}\log|W'(\ii y)|\,dy.
+\]
+Indeed the circular mean of the harmonic function \(\log|W'|\) is affine in the horizontal coordinate by periodicity, and even by the symmetry of \(W\).
+
+The two certificates below both give
+\[
+                           G>0.8212459.                           \tag{4}
+\]
+Subtracting \(G\) gives martingale differences, so the variance of the sum is \(O(N+1)\). Chebyshev's inequality gives
+\[
+              \log|\FF'(\ii y_0)|\ge0.82124(N+1)                \tag{5}
+\]
+with probability tending to one uniformly in the chosen angle. On the unit circle this implies
+\[
+             |f'(e^{\ii y_0})|
+                 =|f(e^{\ii y_0})|\,|\FF'(\ii y_0)|
+                 \ge e^{-T}e^{0.82124(N+1)} .
+\]
+
+This estimates the length of the arc itself. A nearby joining path could be much shorter by cutting across the bends. The next step bounds how close the path must be to the arc at the same angles where (5) holds.
+
+\stage{Trial angle}{Correcting the winding angle}
+
+Work in a logarithmic coordinate \(\zeta=x+\ii y\) centered at \(\ii y_0\). On the right half-plane put \(\phi_j=m_j y_0+\theta_j\), \(\rho=0.5279\), and take the angle modulo \(2\pi\),
+\[
+ \omega(x,y)=\arg(\rho x+\ii y)
+                  +\sum_{j=0}^N C(m_j x,m_j y,\phi_j),
+\]
+\[
+ C(u,v,\phi)=\im\sum_{p\in P}\sum_{\ell=1}^4
+            e^{-\ii p(\phi+v)}\frac{c_{p\ell}(u)}{s_\ell-\ii v},
+ \qquad
+ \begin{aligned}
+ P&=(0,1,2,-1),\\
+ s&=(0.2,0.5,1.2,3).
+ \end{aligned}
+\]
+The real coefficients are piecewise linear on the grid in Section~2, with values in \jump{12}{Section~12}. Extend linearly to zero at \(h/q\) and \(0.24q\) and put zero beyond. The coefficients with \(p=0\) vanish off \([h,T]\).
+
+Use \(\omega(-x,y)=\pi-\omega(x,y)\) for reflection to the left half-plane. This defines a continuous circle-valued function away from zero. The corrections vanish near the axis for every fixed \(N\) and give a single-valued real perturbation of the basic stretched angle. Thus its winding number is one.
+
+\subhead{Why the correction can help} The angle will be transported by a map that is highly anisotropic on some strips. An upper bound for the transported energy improves if the gradient uses directions that have lower cost there. The functions above supply a finite-dimensional choice with this flexibility. The proof uses only the displayed coefficients and the estimates on their energy. No optimality assumption enters.
+
+\stage{Trial angle}{The energy on one strip}
+
+For a map with differential columns \(D,E\), \(J=\det(D,E)>0\), use the matrix
+\[
+           \Q=\frac1J\begin{pmatrix}
+                    |E|^2&-D\cdot E\\ -D\cdot E&|D|^2
+                 \end{pmatrix}
+                =\begin{pmatrix}a&b\\b&g\end{pmatrix}.
+\]
+It is unchanged by a conformal postcomposition. The Dirichlet energy of an angle transported by the inverse map is the integral of the quadratic form of \(\Q\) on the original gradient, by the inverse transpose rule and change of area.
+
+Write \(\Q(u,\theta)\) for this matrix of the basic \(W\). On the right strip \(h/m_j<x<T/m_j\) of \(\FF(\ii y_0+\cdot)\) use \(u=m_j x,\ v=m_j y\). Only \(W_j\) contributes to distortion. The normalized energy on the entire strip is
+\[
+       X_j=\frac1\pi\int_h^T\!\int_{\mathbb R}
+             \nabla\omega_j^{\,t}\Q(u,\phi_j+v)\nabla\omega_j\,dv\,du ,
+                   \qquad
+       \omega_j(u,v)=\omega(u/m_j,v/m_j).
+\]
+Here the Jacobian of dilation cancels the scaling of the gradient. By support, only indices \(j-1,j,j+1\) can occur. The angle gradient on this fixed strip is bounded by \(C/(1+|v|)\), and \(\Q\) is bounded by (3), so \(X_j\) is uniformly bounded.
+
+\subhead{Removing cross terms} Conditional on \(\phi_j\), the two neighboring corrections have independent gradients with mean zero, since there is no zero mode at these arguments. Thus they contribute only their own expected squares. At either extreme scale, adding an independent missing neighbor can only increase the expectation. Denote the resulting common expected bound by \(\mathcal A\). Sections~10--16 will prove
+\[
+                        \E X_j\le\mathcal A<5.72225 .             \tag{6}
+\]
+
+\stage{Trial angle}{Both sides at the same angles}
+
+Use superscript \(+\) for the energies just computed. For the other side work in \(\FF(\ii y_0-\zeta)\) with \(x>0\). The argument on scale \(j\) is now \(-m_j\zeta+\ii\phi_j\). By the symmetry \(W(-w+\ii\pi)=-W(w)+\ii\pi\), the local matrix is the right-side matrix with phases \(\pi-\phi_j\). Use these phases also in the trial angle to obtain \(X_j^-\). This is a separate angle test with its own reflection. Its expectation satisfies exactly the same bound.
+
+For either sign the \(X_j^\pm\) are independent at index separation greater than two. Their uniform bounds therefore give variance \(O(N+1)\) for their sum. For each fixed \(y_0\), with probability tending uniformly to one,
+\[
+                 \sum_{j=0}^N X_j^\pm\le5.7223(N+1)              \tag{7}
+\]
+for both signs and (5) holds too. This follows by Chebyshev and a union bound, without any independence between the two sides or between gain and energy.
+
+Call such an angle good. Take \(I=[-1/4,1/4]\), \(I'=[-1/2,1/2]\) in radians. Fubini gives, for every sufficiently large \(N\), a choice of phases for which at least half the measure of \(I\) consists of good angles. Fix that choice. Our arc is
+\[
+                            K=f(e^{\ii I'}).
+\]
+Its diameter has fixed positive upper and lower bounds by quasisymmetry and normalization. Write \(\Delta=q^{-N}\), \(r=h\Delta\).
+
+\subhead{Smallest scale} On \(0<x<r,\ |\zeta|>r\) the normalized energy is bounded by an absolute constant for each test. The distortion is one. The base term has gradient \(O(1/|\zeta|)\), whose square has bounded integral there by scaling. Only the finest correction can be present. After scaling by \(m_N\) it has bounded horizontal support and gradient \(O(1/(1+|v|))\), giving the same conclusion.
+
+\stage{Trial angle}{Green levels from winding}
+
+Let \(J_0\) be the normalized conformal exterior map for \(e^{\ii I'}\). Then \(H=\Psi^{-1}\circ f\circ J_0\) fixes infinity and extends by reflection to a uniformly quasiconformal plane homeomorphism fixing zero and preserving the unit circle. Use \(\Psi\) for the actual arc \(K\) before scaling. For \(y_0\in I\) and a sign consider
+\[
+           L(\zeta)=\Psi^{-1}\!\left(f(e^{\ii y_0\pm\zeta})\right)
+                    \quad(\re\zeta>0)
+\]
+locally in a disk of fixed radius \(r_0<T\). Reflect by \(L(-\bar\zeta)=1/\overline{L(\zeta)}\). This is the composition of the reflected \(H\) and the analytic continuation of the corresponding branch of \(J_0^{-1}(e^{\ii y_0\pm\zeta})\).
+ The latter is uniformly bi-Lipschitz by reflection on the fixed smooth open arc and compactness. Thus \(L\) is uniformly quasisymmetric, and the outer circle has image distance bounded below from \(L(0)\), comparing with zero under \(H\).
+
+Set \(d=|L(r)-L(0)|\). The image of \(r<|\zeta|<r_0\) contains the round annulus about \(L(0)\) between \(C d\) and a fixed radius \(c>0\). Transport the reflected trial angle by \(L^{-1}\). By Sobolev slicing it is absolutely continuous in angular charts on almost every concentric circle of this annulus. It winds once. Cauchy--Schwarz on the circles gives energy at least \(2\pi\log(c/(Cd))\), also valid trivially when the radii reverse.
+
+Reflection doubles the right half energy. By conformal postcomposition, Section~7 and nonnegativity on the rest of the full strips,
+\[
+               2\pi\log(c/(Cd))\le 2\pi\Big(O(1)+\sum_j X_j^\pm\Big).
+\]
+For \(r\le x\le c_1<r_0\), quasisymmetry gives \(|L(x)-L(0)|\gtrsim d\) and
+\(|L(x)|-1\asymp |L(x)-L(-x)|\asymp |L(x)-L(0)|\).
+Since \(g_K=\log|\Psi^{-1}|\), at every good angle
+\[
+           g_K(f(e^{\ii y_0\pm x}))\gtrsim e^{-5.7223N}.           \tag{8}
+\]
+
+\stage{Forced length}{Counting separated crossings}
+
+Use \(t\) from (2) with \(c_0\) smaller than the implied constant in (8). Then \(f^{-1}(U_t)\) stays in a fixed small neighborhood of \(e^{\ii I'}\) for large \(N\). Indeed, off that arc its points are \(J_0(v)\) with \(1<|H(v)|<e^t\). By quasisymmetry of the reflected inverse and comparison with radial projection and zero, \(\dist(v,\TT)=o(1)\) uniformly. Use continuity of the fixed \(J_0\) up to the boundary. The neighborhood admits a single argument extending \(I'\) and satisfies \(|\log|z||<c_1\).
+
+Any joining path for (2) pulls back to one crossing the angles of \(I\) in order, by first hitting times. At good angles the crossing has \(|\log|z||<r\) by (8). Partition \(I\) into equal intervals of length comparable to \(c_2\Delta\), with \(c_2>0\) sufficiently small. At least \(c_3/\Delta\) intervals meet the good set. Retain the more numerous parity class and take one good angle \(y_j\) from each in order.
+
+Let \(z_j\) be the successive crossings in the preimage. Use the far endpoint for the last comparison. The distances \(|z_j-z_{j+1}|\) are bounded below by \(c_4\Delta\), while \(e^{\ii y_j}\) and \(e^{\ii(y_j+c_2\Delta)}\) are within \(C\Delta\) of \(z_j\). Hence
+\[
+ |f(z_j)-f(z_{j+1})|\gtrsim
+ |f(e^{\ii y_j})-f(e^{\ii(y_j+c_2\Delta)})|
+       \gtrsim \Delta |f'(e^{\ii y_j})|
+\]
+by quasisymmetry, the triangle inequality and Koebe in the analytic collar \(|\log|z||<h\Delta\). Summing and using (5) gives (2) after scaling to diameter one.
+
+By (1), \(S_{\TT}(n)\gtrsim e^{0.82124 N}\) for \(n\ge C(N+1)e^{5.7223N}\). For the largest admissible \(N\) this gives
+\[
+             S_{\TT}(n)\gtrsim(n/\log n)^{0.82124/5.7223}
+                                  \gtrsim n^{287/2000}.
+\]
+It remains to justify the numerical estimates (3), (4) and (6).
+
+\stage{Energy calculation}{A signed Fourier formula}
+
+At fixed \(v\), in the expectation over the central phase substitute \(\theta=\phi_j+v\) modulo \(2\pi\). In the new variables \(\Q(u,\theta)\) is constant in \(v\). Differentiate the original gradient at fixed phase, so the second differentiation after substitution is \(\partial_v+\partial_\theta\).
+
+Use \(\widehat F(\lambda)=\pi^{-1}\int F(v)e^{-\ii\lambda v}\,dv\), in the \(L^2\) sense. For \(\lambda>0\) the transformed gradient of base angle plus central correction is
+\[
+  e^{-\rho u\lambda}\binom{\ii\rho}{1}
+      +\sum_{p,\ell}e^{-\ii p\theta-s_\ell\lambda}
+        \binom{-\ii c'_{p\ell}(u)}{(\lambda-p)c_{p\ell}(u)}.        \tag{9}
+\]
+Indeed the base gradient is \((-\rho v,\rho u)/((\rho u)^2+v^2)\). For the correction use
+\[
+                 \frac1{s-\ii v}=\int_0^\infty e^{-s t}e^{\ii v t}\,dt.
+\]
+Only the nonconjugated part of the imaginary-part formula enters at positive frequencies. Differentiating the phase accounts for the term \(-p\), also for negative \(p\). Negative frequencies give conjugate vectors. Thus Plancherel with the normalization \(1/\pi\) in \(X_j\) leaves precisely the integral of the Hermitian quadratic form over \(\lambda>0\).
+
+\subhead{Neighbors} For each neighboring correction use its own variables, obtained by dilation by \(f=1/q\) or \(q\). The dilation cancels out of the energy integral in two variables. Its phase after substitution is independent of the matrix phase. Thus retain only pairs of equal modes in its square, and omit the base angle. Its horizontal integral is over \(fh<u<fT\), evaluating the matrix at \(x=u/f\). The central case uses \(f=1\). These steps are justified by the uniform square-integrable gradient bounds of Section~6.
+
+\stage{Energy calculation}{Integrating the frequencies}
+
+Write \(a_d,g_d,b_d\) for the circular averages of \(a\cos(d\theta)\), \(g\cos(d\theta)\), \(b\sin(d\theta)\), respectively, at the relevant \(x\). In particular \(b_{-d}=-b_d\). For two ordered correction terms set
+\[
+  A=c_{p\ell}(u),\quad B=c_{rk}(u),\quad
+                    d=p-r,\quad t=1/(s_\ell+s_k).
+\]
+Their contribution after phase averaging and frequency integration is
+\[
+ t\big[
+   a_d A' B'
+   +g_d AB(2t^2-(p+r)t+pr)
+   +b_d\{AB'(t-p)-A'B(t-r)\}\big].                               \tag{10}
+\]
+To see the last sign, conjugate the first term in the quadratic form. The mixed part has coefficient
+\[
+            \ii e^{\ii d\theta} b
+                      \big(A'B(\lambda-r)-AB'(\lambda-p)\big).
+\]
+Its real part uses \(-\sin(d\theta)\). The moments of \(1,\lambda,\lambda^2\) against the exponential are \(t,t^2,2t^3\).
+
+For the central case add the base square and cross terms with \(z_\ell=1/(s_\ell+\rho u)\),
+\[
+ \frac{\rho^2a_0+g_0}{2\rho u}
+ +2\sum_{p,\ell}\big[-(\rho a_p+b_p)A'z_\ell
+           +(g_p-\rho b_p)A(z_\ell^2-pz_\ell)\big].                \tag{11}
+\]
+The three horizontal integrals of these expressions with the restrictions in Section~10 sum to \(\mathcal A\).
+
+\subhead{A second implementation} Write all vectors as
+\((- \ii U,V+Z\lambda)e^{-s\lambda-\ii p\theta}\).
+Use \((p,s,U,V,Z)=(0,\rho u,-\rho,1,0)\) for the base and \((p,s_\ell,A',-pA,A)\) for a correction. For a second vector use tildes. Put \(t=1/(s+\widetilde s)\), \(Y=V+Zt\) and \(\widetilde Y=\widetilde V+\widetilde Zt\). Summing over ordered pairs the equivalent summand is
+\[
+  t\big[a_d U\widetilde U
+        +g_d(Y\widetilde Y+Z\widetilde Zt^2)-2b_d U\widetilde Y\big],
+               \qquad d=p-\widetilde p .
+\]
+This follows by exchanging the two mixed terms in the ordered sum.
+
+\stage{Numerical certificates}{Coefficients of the trial angle}
+
+Each four-column block lists \(10^4 c_{p\ell}\) in order of increasing \(s_\ell\) for the stated mode \(p\). The left column in each table gives \(100u\). Use linear interpolation and the two outside zero rows of Section~5.
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{center}
+\begin{tabular}{r rrrr rrrr}
+\toprule
+\(100u\)&\multicolumn{4}{c}{\(p=0\)}&\multicolumn{4}{c}{\(p=1\)}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+16 & 0 & 0 & 0 & 0 & \(-51\) & 129 & \(-820\) & \(-562\)\\
+24 & \(-674\) & 561 & \(-2001\) & 2054 & 186 & 238 & \(-2308\) & \(-1482\)\\
+36 & \(-214\) & \(-205\) & \(-1873\) & 2732 & 493 & 824 & \(-3417\) & \(-1924\)\\
+54 & 77 & \(-392\) & \(-2460\) & 4023 & 468 & 2327 & \(-4982\) & \(-2677\)\\
+81 & 123 & 216 & \(-3924\) & 6005 & 205 & 3959 & \(-5448\) & \(-4668\)\\
+122 & \(-14\) & 1254 & \(-5808\) & 8486 & \(-87\) & 4549 & \(-2838\) & \(-8997\)\\
+184 & \(-134\) & 1757 & \(-6263\) & 9913 & \(-202\) & 3467 & 3338 & \(-14950\)\\
+280 & \(-117\) & 1342 & \(-5038\) & 9591 & \(-89\) & 979 & 11456 & \(-19882\)\\
+432 & 0 & 0 & 0 & 0 & 73 & \(-1128\) & 13275 & \(-12044\)\\
+\bottomrule
+\end{tabular}
+\end{center}}
+
+{\small\setlength{\tabcolsep}{4pt}
+\begin{center}
+\begin{tabular}{r rrrr rrrr}
+\toprule
+\(100u\)&\multicolumn{4}{c}{\(p=2\)}&\multicolumn{4}{c}{\(p=-1\)}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-9}
+16 & \(-33\) & \(-56\) & 897 & \(-1549\) & \(-12\) & 13 & \(-256\) & 549\\
+24 & \(-13\) & \(-317\) & 3106 & \(-4360\) & 169 & \(-80\) & \(-284\) & 1271\\
+36 & \(-12\) & \(-785\) & 4421 & \(-5256\) & 100 & 97 & \(-310\) & 1327\\
+54 & 175 & \(-1692\) & 6019 & \(-6127\) & 61 & 239 & \(-222\) & 1267\\
+81 & 379 & \(-2272\) & 6610 & \(-6215\) & 31 & 309 & 28 & 1053\\
+122 & 355 & \(-1458\) & 4685 & \(-4667\) & 9 & 254 & 497 & 674\\
+184 & 84 & 661 & 291 & \(-1522\) & \(-11\) & 156 & 627 & 496\\
+280 & \(-149\) & 2425 & \(-4058\) & 1487 & \(-21\) & 180 & 342 & 606\\
+432 & \(-165\) & 2264 & \(-3173\) & 1116 & 1 & \(-20\) & \(-92\) & 639\\
+\bottomrule
+\end{tabular}
+\end{center}}
+
+For the correction at the coarser scale, \(f=1/q\), all the arguments \(u\) lie on the first extension segment. For \(f=q\), the correction vanishes beyond the first grid interval in \(x\), using its last extension segment on that interval. Both cases have zero mean over their own phases since their \(p=0\) rows vanish.
+
+The tables are also present as integers in both \pdfwaves\ and \pdfquad. Their evaluations use different arithmetic, gain bounds and quadrature rules.
+
+\stage{Numerical certificates}{Checking the map and its gain}
+
+Use 512 equally spaced angular samples. Each of \(J,E_2,|W'(\ii y)|^2\) is trigonometric of degree at most eight. By Bernstein's second derivative bound, the difference between an extremum and the nearest sample is at most \(\tau\) times the supremum of the absolute value, with
+\[
+                   \tau=32(22/(7\cdot512))^2<0.005 .
+\]
+Thus any sample bound in absolute value can be extended with factor \(1/(1-\tau)\). At the two ends of each interpolation piece, using derivatives from that piece, the samples obey \(0.25<J<5.6\), \(0.27<E_2<5\). These imply (3) by the preceding estimate and affine dependence on \(x\). The second program checks \(J<5.5\) at the samples, giving \(0.24<J<5.55\) with the actual \(\tau\).
+
+\subhead{First gain check} For \(V=|W'(\ii y)|^2\) all samples lie between 4 and 6. Thus \(|1-V/5|<1/4\) everywhere. Approximate
+\[
+         \log V=\log 5-\sum_{j=1}^{20}(1-V/5)^j/j+\mathcal R,
+       \qquad |\mathcal R|\le \frac{4^{-21}}{21(1-1/4)} .
+\]
+The polynomial has degree at most \(160<512\) in the angular frequencies. Its mean equals its sample mean. Dividing by two gives \(G>0.8212459\).
+
+\subhead{Second gain check} For \(z=e^{\ii y}\) the polynomial \(20000z^4W'(\ii y)\) has coefficients in increasing order
+\[
+           (2400,-4272,8748,-27153,20000,27153,8748,4272,2400).
+\]
+Take disks of radius \(10^{-8}\) at the following points and their conjugates,
+\[
+   0.487408418464+2.232799779948\ii,\qquad
+             -1.772865787425+0.695764589382\ii .
+\] The linear Taylor term dominates all others on each circle by rational arithmetic. Rouché gives four distinct exterior roots. Multiplying their lower modulus bounds by \(2400/20000\) gives a product above \(e^{0.8212459}\). All remaining roots contribute factors at least one by Jensen's formula.
+
+\stage{Numerical certificates}{Controlling the angular quadrature}
+
+Use either enclosure \(l<J<L\) of Section~13, and the degree-60 Chebyshev polynomial of the first kind. Set
+\[
+        B=T_{60}((L+l)/(L-l))>1,\qquad
+        R(J)=1-\frac{T_{60}((L+l-2J)/(L-l))}{B}.
+\]
+Thus \(R(0)=0\), and \(1-1/B\le R(J)\le1+1/B\). For any complex vector \(v=(v_1,v_2)\),
+\[
+             v^*\Q v=\frac{|v_1 E-v_2 D|^2}{J}.
+\]
+On the central strip in Section~10 the vector at fixed horizontal coordinate and frequency is (9). Its pair products have angular degrees at most three. For a neighboring correction the vector is independent of the matrix phase.
+
+After multiplying the nonnegative form by \(R(J)\) the result is a trigonometric polynomial of degree at most
+\[
+                        8\cdot59+8+3<512,
+\]
+since \(R(J)/J\) is a polynomial of degree at most 59 in \(J\). Its exact circular mean therefore equals the mean at the 512 samples. Consequently
+\[
+     \text{true mean of }v^*\Q v
+             \ \le\ \frac{B+1}{B-1}\,
+                            \text{sample mean of }v^*\Q v .       \tag{12}
+\]
+Apply this to the full nonnegative form before integrating, keeping the cross terms together. A bound on a signed individual cross term would not follow. Equivalently, the sample means may be used for \(a_d,g_d,b_d\) in Section~11, with the factor in (12) applied to their final integrated combination.
+
+For the first calculation we will also use this argument on a convex combination of matrices sampled at the ends of a horizontal interval. Apply (12) separately to the two nonnegative forms with the same vector at the desired horizontal coordinate. For the second calculation use the actual matrix throughout.
+
+\stage{Numerical certificates}{First energy calculation}
+
+The program \pdfwaves\ uses intervals with endpoints in \(10^{-24}\ZZ\), rounded outwards. The trigonometric samples use repeated half angles. Positive exponentials below \(e\) are bounded by a Taylor sum with a geometric tail. For logarithms use twice the inverse hyperbolic tangent series at \((x-1)/(x+1)\), again with geometric tail.
+
+Subdivide each of the eight original horizontal pieces into 32 equal intervals. On each use the linear interpolation of \(\Q\) at its two endpoints. This bounds the quadratic form from above for every fixed vector. In fact the numerator in Section~14 is a sum of squares of affine functions, divided by a positive affine \(J\). For each real component use
+\[
+     \frac{((1-t)x+ty)^2}{(1-t)u+tv}
+             \le (1-t)\frac{x^2}{u}+t\frac{y^2}{v}
+            \qquad(0\le t\le1,\quad u,v>0).
+\]
+Here the vector can vary with the horizontal coordinate, since we apply the inequality at each point before integration.
+
+Use (10)--(11) with the interpolated sample averages. This leaves polynomials and integrals of \(u^k/(s+\rho u)^e\), \(e=1,2\), including \(s=0\) for the base. Reduce the powers by \(u=((s+\rho u)-s)/\rho\) and integrate the remaining reciprocal powers directly. In the neighboring terms use only (10) with \(p=r\) and the horizontal variable \(u=fx\).
+
+Before multiplication by the factor in (12), the eight contributions in order are bounded above by
+\[
+ \begin{array}{rrrr}
+  1.194451&0.402520&0.454927&0.510739\\
+  0.612345&0.691178&0.828731&1.027339.
+ \end{array}
+\]
+Using the original enclosures and the factor in (12) with \((l,L)=(0.22,6)\), the program gives
+\[
+                    \mathcal A<5.722225069861<5.72225 .
+\]
+This proves (6).
+
+\stage{Numerical certificates}{Second energy calculation}
+
+The program \pdfquad\ uses balls with midpoints and radii in \(2^{-108}\ZZ\), obtaining nodes by Taylor series and Machin's formula. For each of the eight pieces write \(x=c+dz\), \(-1\le z\le1\). Use the second formula of Section~11 on the actual matrix samples. Include \(f\) in the integration length for each neighboring term. There are no interior breakpoints of the correction coefficients in any piece.
+
+At each angular node the program checks
+\[
+           J(c)>1/4,\quad d|J'(c)|<0.47J(c),\quad
+                      \rho(c-2d)>0.03 .
+\]
+Thus on \(|z|\le2\) the sampled \(J\) has modulus above \(0.015\), and \(|t|<17\) in Section~11. Use rational continuation in \(z\), with squares in the matrix entries continued as algebraic squares. Column entries there have modulus below 100 from the endpoint bounds and affine dependence, so the matrix entries are bounded by \(2\cdot10^6\). The checks give \(|U|\le1000, |Z|\le100, |V|\le200\), hence \(|Y|\le1900\). The sum of at most \(17^2\) ordered terms, averaged over angles for each dilation, has modulus below \(10^{26}\). The degree-126 Taylor remainder on the interval is at most \(10^{26}/2^{126}\).
+
+Use Fejér's second rule with \(H=128\), nodes \(z_j=\cos(j\pi/H)\), \(0<j<H\), and weights
+\[
+       \frac4H\sin(j\pi/H)
+          \sum_{\substack{1\le k<H\\k\ {\rm odd}}}
+                                \frac{\sin(kj\pi/H)}{k}.
+\]
+All weights are checked positive. Discrete sine orthogonality integrates \(U_{k-1}(\cos\theta)=\sin(k\theta)/\sin\theta\) exactly for \(1\le k<H\), with integral \(2/k\) for odd \(k\) and zero otherwise. Thus the weights sum to two and exactness holds through degree 126. With total half-width including dilations below 110, the error is at most \(4\cdot110\cdot10^{26}/2^{126}<10^{-8}\). Including (12) with \((l,L)=(0.24,5.55)\) gives \(\mathcal A<5.722038111487\), confirming (6).\proofend
+
+\stage{Reproduction}{Checks and sources}
+
+\subhead{Numerical checks} From the repository root run
+\begin{verbatim}
+python3 -I -S review/modes.py
+python3 -I -S review/modes_check.py
+\end{verbatim}
+Both scripts require only the standard library, check that assertions are enabled, and use the same rational input tables. Either energy calculation suffices for (6). The \href{\src/review/draw_modes.py}{illustration} in Section~3 uses floating point and has no role in the numerical checks.
+
+\subhead{Lean scope} The file \href{\src/lean/Trial.lean}{\texttt{Trial.lean}} verifies the cofactor and affine Jacobian identities, the secant inequality, the exponential moment identity, the symmetry of the mixed terms, the scalar quadrature comparison and numerical margins. The theorem \texttt{Escape.Trial.signed\_rate} takes as hypothesis the all-degree transfer estimate of Section~9
+\[
+      C(k+1)e^{5.7223k}\le n
+                  \ \Longrightarrow\ c e^{0.82124k}\le F(n)
+\]
+for all large \(k\) and every \(n\), with \(c,C>0\). It proves an eventual lower bound by a positive constant times \(n^{287/2000}\), without assuming monotonicity of \(F\).
+ The construction, the Fourier calculation, the quadrature justifications and the barrier argument are written mathematics.
+
+\subhead{Contributions} Juan Soriano initiated and directs this project. OpenAI Codex (GPT-6) developed the mathematical arguments, article, illustration, programs and formal checks. Both calculations are internal. This preprint awaits external review.
+
+{\small
+[1] W. K. Hayman and E. F. Lingham, \href{https://arxiv.org/pdf/1809.07200#page=79}{\emph{Research Problems in Function Theory}}, Problem 4.22 and update, pp.~78--79.
+
+[2] J. Soriano with OpenAI Codex, \href{\repo/blob/d0dd709148fd39cbe45ea447de545dc2839229c4/paper/banks.pdf}{\emph{Two-sided estimates for escape from polynomial lemniscates}}, Note II, version 1.1.0, December 2026, Sections~9--12 and 19--21. For earlier constructions see \href{\escwiki/L283_koch_channel_escape_power_bound/_index.md}{Plasma AI, L283}. For an early unbounded lower estimate see \href{https://arxiv.org/abs/2606.19178}{V. S. Pendyala, 2026}.
+
+[3] K. Astala, T. Iwaniec and G. Martin, \href{https://doi.org/10.1515/9781400830114}{\emph{Elliptic Partial Differential Equations and Quasiconformal Mappings in the Plane}}, Princeton University Press, 2009.
+}
+
+
+\end{document}

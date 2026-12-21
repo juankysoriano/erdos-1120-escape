@@ -3,7 +3,9 @@ Two-sided estimates for escape from polynomial lemniscates
 The first detour and a value formula for polynomial lemniscates
 A growth exponent for escape from polynomial lemniscates
 Critical values and fast evaluation of lemniscate escape lengths
-Version 1.4.0 · 21 December 2026
+Computing the growth exponent for lemniscate escape
+Four harmonics and a lower bound for lemniscate escape
+Version 1.5.0 · 21 December 2026
 
 Juan Soriano (@juankysoriano) initiated and leads this project.
 OpenAI Codex (GPT-6) developed and wrote the mathematical arguments,
@@ -25,6 +27,9 @@ and builds on the reflection and inverse branch approaches.
 Note V builds on work by Cluckers and Miller on parametric integration,
 van den Dries, Macintyre and Marker on o-minimality, and the algebraic
 parametrization method of Novikov and Zak. See Note V for references.
+Note VI uses a two-sided estimate of Bishop, Carleson, Garnett and
+Jones and classical boundary and approximation results. The supplement
+builds on the barrier argument of Note II.
 The Python and Lean files are our own implementations.
 
 Lean, Mathlib and Python are external dependencies with their original

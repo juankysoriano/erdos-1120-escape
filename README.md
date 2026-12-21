@@ -1,12 +1,36 @@
-# Critical values and fast evaluation of lemniscate escape lengths
+# Computing the growth exponent for lemniscate escape
 
 **Juan Soriano ([@juankysoriano](https://github.com/juankysoriano)), project lead** · 21 December 2026
 
 Mathematical arguments, code, tests and writing by OpenAI Codex (GPT-6).
 
-[Note V](paper/value.pdf) · [TeX](paper/value.tex) · [Note IV](paper/exponent.pdf) · [Note III](paper/detour.pdf) · [Note II](paper/banks.pdf) · [Note I](paper/escape.pdf) · [Verification guide](review/README.md) · [Check output](evidence/replay.txt) · [Release](https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.4.0)
+[Note VI](paper/effective.pdf) · [TeX](paper/effective.tex) · [Supplement](paper/modes.pdf) · [TeX](paper/modes.tex) · [Note V](paper/value.pdf) · [Note IV](paper/exponent.pdf) · [Note III](paper/detour.pdf) · [Note II](paper/banks.pdf) · [Note I](paper/escape.pdf) · [Verification guide](review/README.md) · [Check output](evidence/replay.txt) · [Release](https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.5.0)
 
 Starting at zero, how far must we travel to reach the unit circle while keeping $|f(z)|\le 1$? Here $f$ is monic of degree $n$ and all its zeros are in the closed unit disk. Write $S(n)$ for the supremum of the shortest lengths and $S_{\mathbb T}(n)$ for the case with all zeros on the circle. This is [Erdős Problem 1120](https://www.erdosproblems.com/1120), originally [Problem 4.22 in Hayman's collection](https://arxiv.org/pdf/1809.07200#page=79).
+
+## Note VI · Computing the exponent
+
+The [sixth article](paper/effective.pdf) gives a proof that the common growth exponent $\alpha$ in Note IV is **a computable real number**. For any positive rational tolerance we give searches that produce a rational lower and upper bound closer together than that tolerance. The searches can be extremely large. We also prove that a computable threshold exists beyond which the logarithmic growth rates are within a prescribed tolerance of $\alpha$. The latter proof uses a fixed absolute constant whose numerical value we have not determined.
+
+Knowing every individual $S(n)$ to arbitrary precision would still leave open how far out to look for the limit. To bound it from above, we cut long curves into pieces and record the space available on either side. Each record gives a choice in a weighted tree with two integer counters. The central step is to recover actual curves from patterns of records that persist as the resolution increases. The lower search uses a separate enumeration of examples.
+
+[Pressure.lean](lean/Pressure.lean) checks the equivalence between a growth bound on the trees and the existence of positive functions satisfying a family of inequalities with arbitrarily small slack. [An exact example](review/pressure.py) shows why a single affine function of the counters, in logarithmic coordinates, can fail. The approximation by finite certificates, recovery of curves, and termination of the searches are written proofs. There is no software implementation of the general search here.
+
+## Supplement · A larger lower bound
+
+The [supplement](paper/modes.pdf) gives a proof that for an absolute $c>0$ and all sufficiently large $n$,
+
+$$
+S(n)\ge S_{\mathbb T}(n) \ge c\,n^{287/2000}.
+$$
+
+Thus $\alpha\ge 0.1435>1/7$. Four harmonics bend the curve at successive scales. A correction to the angular coordinate reduces the estimated cost of forcing a path to follow those bends. This argument uses Note II and is independent of the computability proof.
+
+![A bent arc and two successive refinements, drawn at the same scale.](review/modes.svg)
+
+Two programs certify a logarithmic gain above $0.82124$ and cost below $5.7223$ per step. [The first](review/modes.py) uses a polynomial for the gain and secant bounds for the energy. [The second](review/modes_check.py) encloses four roots and integrates by a different quadrature rule. [Trial.lean](lean/Trial.lean) checks algebraic identities and the implication from the resulting length and degree estimates to the power bound. The two programs share the input coefficients and rely on the same written analytic reduction.
+
+**Status.** These are preprint claims for review. We have no proof that $S(n)$ is bounded above and below by constant multiples of $n^\alpha$.
 
 ## Note V · Two formulas for the length
 
@@ -37,7 +61,7 @@ An earlier argument of Plasma AI already compares $S$ and $S_{\mathbb T}$ with e
 
 The point is to use a large example at one degree to force long paths at **all sufficiently large degrees**. We find an arc along which a polynomial takes the values $e^v$, describe its two sides by conformal maps and insert a smaller curve at many sites along the arc. After many repetitions, a weighted polynomial approximation forces a path to follow the central curve of a narrow strip. The proof does not assume that $S$ is monotone.
 
-The [Lean supplement](lean/Exponent.lean) checks the conditional limiting argument. Sections 1–31 of the [article](paper/exponent.pdf) supply the analytic inputs by written proofs. The value of $\alpha$ and matching upper and lower bounds up to multiplicative constants remain open. We submit this as a partial result.
+The [Lean supplement](lean/Exponent.lean) checks the conditional limiting argument. Sections 1–31 of the [article](paper/exponent.pdf) supply the analytic inputs by written proofs. We submit this as a partial result. Note VI and its supplement address the computation of the exponent and improve the lower bound.
 
 ## Note III · The first detour
 
@@ -119,15 +143,18 @@ python3 -I -S review/check_radii.py
 python3 -I -S review/check_angles.py
 python3 -I -S review/tangent.py
 python3 -I -S review/tangent_check.py
+python3 -I -S review/pressure.py
+python3 -I -S review/modes.py
+python3 -I -S review/modes_check.py
 lake exe cache get
 lake build
 python3 verify.py --fresh
 ~~~
 
-The first ten commands use only the Python standard library. The suite checks 650 rational intervals in Note I, 20 sets of angular samples in Note II, the rational and integer certificates in Note III, and the two independent calculations for the sextic of Note V. It audits 56 Lean declarations and tests eleven strengthened statements that the corresponding proofs must fail to establish. The [Lean files](lean/Audit.lean) cover selected inequalities, including the summation over scales and the quartic comparison, and the conditional limit in Note IV. Note V adds the checks listed above. All five articles rely on written arguments for the analysis and the final theorems.
+The first thirteen commands use only the Python standard library. The suite checks the numerical estimates of Notes I and II, the finite coverage in Note III, the two length calculations in Note V, the two-counter example in Note VI and both calculations in the supplement. It audits [87 Lean declarations](lean/Audit.lean) and tests fifteen changes that should cause the corresponding proofs to fail. All six notes and the supplement rely on written arguments for the analysis and the final theorems.
 
 ## Contributions and citation
 
 Juan Soriano initiated and directs the project. OpenAI Codex (GPT-6) developed and wrote the mathematical arguments, the formal proofs, the checks and the articles. Separate Codex work contributed to the proofs and internal review. There is no claim of human verification, external endorsement or priority. Dated references and corrections are welcome.
 
-Please cite the [versioned release](https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.4.0) with this contribution statement. The articles, TeX, figures and explanatory text are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The software is under [Apache-2.0](LICENSE). See [CITATION.cff](CITATION.cff) and [NOTICE](NOTICE).
+Please cite the [versioned release](https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.5.0) with this contribution statement. The articles, TeX, figures and explanatory text are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The software is under [Apache-2.0](LICENSE). See [CITATION.cff](CITATION.cff) and [NOTICE](NOTICE).

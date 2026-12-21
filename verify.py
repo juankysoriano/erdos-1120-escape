@@ -1,4 +1,4 @@
-"""Reproduce the exact arithmetic and Lean checks in Notes I through V."""
+"""Reproduce the exact arithmetic and Lean checks in Notes I through VI."""
 # Copyright 2026 Juan Soriano. SPDX-License-Identifier: Apache-2.0
 # Project led by Juan Soriano. Mathematics and code by OpenAI Codex (GPT-6).
 
@@ -68,6 +68,37 @@ AUDITS = {
         "Escape.Critical.critical_arc",
         "Escape.Critical.upper_transfer",
         "Escape.Critical.value_error",
+        "Escape.Pressure.System.step",
+        "Escape.Pressure.System.upper",
+        "Escape.Pressure.System.value_mono",
+        "Escape.Pressure.System.nonneg",
+        "Escape.Pressure.System.score_mono",
+        "Escape.Pressure.System.score_smul",
+        "Escape.Pressure.System.graft",
+        "Escape.Pressure.System.certificate_bound",
+        "Escape.Pressure.System.root_bound",
+        "Escape.Pressure.System.lift_steps",
+        "Escape.Pressure.System.discounted_nonneg",
+        "Escape.Pressure.System.discounted_lift",
+        "Escape.Pressure.System.sum_all",
+        "Escape.Pressure.System.potential_lift",
+        "Escape.Pressure.System.potential_gap",
+        "Escape.Pressure.System.construct",
+        "Escape.Pressure.System.characterize",
+        "Escape.Pressure.System.bump_iter",
+        "Escape.Pressure.System.reach_both",
+        "Escape.Pressure.System.two_counters",
+        "Escape.Pressure.System.log_band",
+        "Escape.Trial.cofactor",
+        "Escape.Trial.jacobian",
+        "Escape.Trial.secant",
+        "Escape.Trial.moments",
+        "Escape.Trial.mixed",
+        "Escape.Trial.angular_bound",
+        "Escape.Trial.margins",
+        "Escape.Trial.log_cost",
+        "Escape.Trial.degree",
+        "Escape.Trial.signed_rate",
     }
 }
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -173,6 +204,30 @@ def controls():
             "|value D - value G| ≤ ε/2",
             "halving the uniform error after both optimizations",
         ),
+        (
+            "Pressure",
+            "M.value l ⊥ * M.value k q ≤ M.value (k+l) q",
+            "2 * M.value l ⊥ * M.value k q ≤ M.value (k+l) q",
+            "doubling the tree graft lower bound",
+        ),
+        (
+            "Pressure",
+            "M.score a (M.potential R) ≤ R * (M.potential R q - 1)",
+            "M.score a (M.potential R) ≤ R * (M.potential R q - 2)",
+            "claiming an extra unit of discounted slack",
+        ),
+        (
+            "Trial",
+            "h*((v+t*h)*(V+T*h) + t*T*h^2)",
+            "h*((v+t*h)*(V+T*h) - t*T*h^2)",
+            "reversing the second exponential moment correction",
+        ),
+        (
+            "Trial",
+            "((287:ℝ)/2000) ≤ F n",
+            "((288:ℝ)/2000) ≤ F n",
+            "rounding the lower exponent up to 0.144",
+        ),
     ]
     checked = set()
     with tempfile.TemporaryDirectory() as d:
@@ -220,6 +275,9 @@ def main():
     print(run([sys.executable, "-I", "-S", "review/check_angles.py"]).stdout.strip())
     print(run([sys.executable, "-I", "-S", "review/tangent.py"]).stdout.strip())
     print(run([sys.executable, "-I", "-S", "review/tangent_check.py"]).stdout.strip())
+    print(run([sys.executable, "-I", "-S", "review/pressure.py"]).stdout.strip())
+    print(run([sys.executable, "-I", "-S", "review/modes.py"]).stdout.strip())
+    print(run([sys.executable, "-I", "-S", "review/modes_check.py"]).stdout.strip())
     check_lean()
     controls()
     if args.fresh:

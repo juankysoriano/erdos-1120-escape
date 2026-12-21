@@ -39,6 +39,28 @@ radii 5 24 [1279, 728]
 190 depth 33 leaves 1129 {'relative': 182, 'absolute': 600, 'angular hull': 275, 'empty': 7, 'regular': 65}
 PASS  sextic tangent, barrier and arc length to 40 decimal places
 PASS  independent Horner and Gauss-Legendre check to 120 decimal places
+PASS  two-counter pressure is zero, one affine log potential fails
+PASS  exact recurrence through height 24 and two negative controls
+gain lower 0.821245966555
+piece 0 upper 1.194450105363
+piece 1 upper 0.402519668020
+piece 2 upper 0.454926541858
+piece 3 upper 0.510738355016
+piece 4 upper 0.612344077124
+piece 5 upper 0.691177045309
+piece 6 upper 0.828730608688
+piece 7 upper 1.027338666686
+warped energy upper 5.722225069861
+gain > 0.8212459
+sampled piece 1 < 1.194449320255
+sampled piece 2 < 0.402519432989
+sampled piece 3 < 0.454925979225
+sampled piece 4 < 0.510737215521
+sampled piece 5 < 0.612341547427
+sampled piece 6 < 0.691172189129
+sampled piece 7 < 0.828713659342
+sampled piece 8 < 1.027178757373
+full energy < 5.722038111487
 'Escape.hellinger' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Escape.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Escape.one_split' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -95,7 +117,38 @@ PASS  independent Horner and Gauss-Legendre check to 120 decimal places
 'Escape.Critical.critical_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Escape.Critical.upper_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Escape.Critical.value_error' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS  all 56 declarations from Audit use standard axioms only
+'Escape.Pressure.System.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Pressure.System.upper' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Pressure.System.value_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Pressure.System.nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Pressure.System.score_mono' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Pressure.System.score_smul' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Pressure.System.graft' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Pressure.System.certificate_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Pressure.System.root_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Pressure.System.lift_steps' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Pressure.System.discounted_nonneg' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Pressure.System.discounted_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Pressure.System.sum_all' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Pressure.System.potential_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Pressure.System.potential_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Pressure.System.construct' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Pressure.System.characterize' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Pressure.System.bump_iter' depends on axioms: [propext, Quot.sound]
+'Escape.Pressure.System.reach_both' depends on axioms: [propext, Quot.sound]
+'Escape.Pressure.System.two_counters' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Pressure.System.log_band' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Trial.cofactor' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Trial.jacobian' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Trial.secant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Trial.moments' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Trial.mixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Trial.angular_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Trial.margins' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Trial.log_cost' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Trial.degree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Trial.signed_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  all 87 declarations from Audit use standard axioms only
 PASS  Lean rejected reducing the coefficient on terminal entropy
 PASS  Lean rejected doubling the maximal inequality
 PASS  Lean rejected claiming an exponent of 1/97
@@ -107,5 +160,9 @@ PASS  Lean rejected reversing the sign of the parent error
 PASS  Lean rejected removing one active index from the dimension bound
 PASS  Lean rejected dropping the forward difference factor
 PASS  Lean rejected halving the uniform error after both optimizations
+PASS  Lean rejected doubling the tree graft lower bound
+PASS  Lean rejected claiming an extra unit of discounted slack
+PASS  Lean rejected reversing the second exponential moment correction
+PASS  Lean rejected rounding the lower exponent up to 0.144
 replaying Audit with --fresh
 PASS  fresh kernel replay of Audit and its imports
