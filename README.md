@@ -1,12 +1,26 @@
-# A growth exponent for escape from polynomial lemniscates
+# Critical values and fast evaluation of lemniscate escape lengths
 
 **Juan Soriano ([@juankysoriano](https://github.com/juankysoriano)), project lead** · 21 December 2026
 
 Mathematical arguments, code, tests and writing by OpenAI Codex (GPT-6).
 
-[Note IV](paper/exponent.pdf) · [TeX](paper/exponent.tex) · [Note III](paper/detour.pdf) · [Note II](paper/banks.pdf) · [Note I](paper/escape.pdf) · [Verification guide](review/README.md) · [Check output](evidence/replay.txt) · [Release](https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.3.0)
+[Note V](paper/value.pdf) · [TeX](paper/value.tex) · [Note IV](paper/exponent.pdf) · [Note III](paper/detour.pdf) · [Note II](paper/banks.pdf) · [Note I](paper/escape.pdf) · [Verification guide](review/README.md) · [Check output](evidence/replay.txt) · [Release](https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.4.0)
 
 Starting at zero, how far must we travel to reach the unit circle while keeping $|f(z)|\le 1$? Here $f$ is monic of degree $n$ and all its zeros are in the closed unit disk. Write $S(n)$ for the supremum of the shortest lengths and $S_{\mathbb T}(n)$ for the case with all zeros on the circle. This is [Erdős Problem 1120](https://www.erdosproblems.com/1120), originally [Problem 4.22 in Hayman's collection](https://arxiv.org/pdf/1809.07200#page=79).
+
+## Note V · Two formulas for the length
+
+The [fifth article](paper/value.pdf) proposes an exact answer to the **value question** in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/7f9b65c76dcfa68df420cf2418345bcdad40c19d/FormalConjectures/ErdosProblems/1120.lean). It gives a finite implicit formula for every degree and an independent algorithm to evaluate it. We welcome scrutiny of the proofs and of what the question requires. **The sharp growth rate up to constants remains open.** No acceptance of a solution is claimed.
+
+* **One polynomial.** A final straight segment approaching a free exit on the circle must be radial. Tracing that segment backwards leads to a tangency or a singular point. This leaves at most $4n^2+2n$ exits to test. The answer for each exit is an integral of an algebraically specified function of one variable.
+* **One degree.** Write $S(n)=\max(\{1\}\cup\mathcal V_n)$. Equations (3) and (4) specify the finite set of real output values $\mathcal V_n$ using only $n$. Simultaneous limits keep track of changes of topology. At most $2n+1$ active exits are needed in each critical equation. We prove finiteness of the output values without assuming that we can isolate all the solutions.
+* **Precision.** Theorem 2 gives a rational interval of width at most $2^{-b}$ in $(n+b+2)^{2^{O(n)}}$ bit operations. The cost is polynomial in the requested precision at each fixed degree. The general algorithm is given as a mathematical construction.
+
+![The shortest path follows a small boundary arc from zero to q and then a straight tangent to p. The right panel enlarges the initial arc.](review/detour.svg)
+
+For this particular sextic the shortest length begins **1.00000002559340053841…**. [One program](review/tangent.py) certifies 40 decimal places with exact Taylor coefficients. A [separate implementation](review/tangent_check.py) certifies 120 by Gauss–Legendre quadrature. This is the length for one example. Note III gives a strictly larger lower bound for $S(6)$ using a different polynomial.
+
+The [Lean file](lean/Critical.lean) covers the active weights, constancy along a critical arc, a finite-difference estimate and error transfer. The geometric, definability and complexity arguments are written proofs. See Sections 18–19 and the [verification guide](review/README.md).
 
 ## Note IV · A common exponent
 
@@ -18,6 +32,8 @@ $$
 $$
 
 The same exponent occurs for shortest escape in the region $\operatorname{Re}P\ge0$ of a polynomial $P$ of degree at most $n$ with $P(0)=0$. It is also the logarithmic growth exponent of an extremum defined using two monotone graphs. Combining the limit with Note II gives $58/577\le\alpha<1-1/\sqrt2$.
+
+An earlier argument of Plasma AI already compares $S$ and $S_{\mathbb T}$ with exponentially small absolute error in a power of the degree. See [L286](https://github.com/plasma-ai/erdos/blob/5c555a89c6305fa110d3280c5e3561bfaff946da/wiki/theory/analysis/lemniscate_escape/L286_unit_root_extremal_reduction/_index.md). The question addressed here is the existence of the exponent itself.
 
 The point is to use a large example at one degree to force long paths at **all sufficiently large degrees**. We find an arc along which a polynomial takes the values $e^v$, describe its two sides by conformal maps and insert a smaller curve at many sites along the arc. After many repetitions, a weighted polynomial approximation forces a path to follow the central curve of a narrow strip. The proof does not assume that $S$ is monotone.
 
@@ -101,15 +117,17 @@ python3 -I -S review/radial.py
 python3 -I -S review/blocks.py
 python3 -I -S review/check_radii.py
 python3 -I -S review/check_angles.py
+python3 -I -S review/tangent.py
+python3 -I -S review/tangent_check.py
 lake exe cache get
 lake build
 python3 verify.py --fresh
 ~~~
 
-The first eight commands use only the Python standard library. The suite checks 650 rational intervals in Note I and 20 sets of angular samples in Note II, and verifies the rational and integer certificates of Note III. It audits 45 Lean declarations and tests eight strengthened statements that the corresponding proofs must fail to establish. The [Lean files](lean/Audit.lean) cover selected inequalities, including the summation over scales and the quartic comparison, and the conditional limit in Note IV. All four articles rely on written arguments for the analysis and the final theorems.
+The first ten commands use only the Python standard library. The suite checks 650 rational intervals in Note I, 20 sets of angular samples in Note II, the rational and integer certificates in Note III, and the two independent calculations for the sextic of Note V. It audits 56 Lean declarations and tests eleven strengthened statements that the corresponding proofs must fail to establish. The [Lean files](lean/Audit.lean) cover selected inequalities, including the summation over scales and the quartic comparison, and the conditional limit in Note IV. Note V adds the checks listed above. All five articles rely on written arguments for the analysis and the final theorems.
 
 ## Contributions and citation
 
 Juan Soriano initiated and directs the project. OpenAI Codex (GPT-6) developed and wrote the mathematical arguments, the formal proofs, the checks and the articles. Separate Codex work contributed to the proofs and internal review. There is no claim of human verification, external endorsement or priority. Dated references and corrections are welcome.
 
-Please cite the [versioned release](https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.3.0) with this contribution statement. The articles, TeX and explanatory text are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The software is under [Apache-2.0](LICENSE). See [CITATION.cff](CITATION.cff) and [NOTICE](NOTICE).
+Please cite the [versioned release](https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.4.0) with this contribution statement. The articles, TeX, figures and explanatory text are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The software is under [Apache-2.0](LICENSE). See [CITATION.cff](CITATION.cff) and [NOTICE](NOTICE).

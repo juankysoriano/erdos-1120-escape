@@ -1,6 +1,27 @@
 # Reproducing the checks
 
-Use the repository root for the following commands. See [Note I](../paper/escape.pdf), [Note II](../paper/banks.pdf), [Note III](../paper/detour.pdf) and [Note IV](../paper/exponent.pdf) for the full written arguments. The checks are deliberately limited to parts that can be replayed independently.
+Use the repository root for the following commands. See [Note I](../paper/escape.pdf), [Note II](../paper/banks.pdf), [Note III](../paper/detour.pdf), [Note IV](../paper/exponent.pdf) and [Note V](../paper/value.pdf) for the full written arguments. The checks are deliberately limited to parts that can be replayed independently.
+
+## Note V · Two certificates of the same length
+
+~~~sh
+python3 -I -S review/tangent.py
+python3 -I -S review/tangent_check.py
+~~~
+
+Both programs use the Python standard library. The geometric proof in Sections 17–18 identifies the minimizing tangent and the lower bound for every competing path. The two programs check the inequalities used in that argument and enclose the length of the proposed minimizer.
+
+1. [tangent.py](tangent.py) expands the bivariate polynomial and uses exact Bernstein coefficients along the barrier and the final segment. The zero coefficients on the segment follow from the endpoint and tangency identities. The program brackets the contact height and solves the implicit equation by formal power series. It integrates the arc to degree 44 with a Cauchy bound for the tail and certifies the 40-decimal truncation.
+2. [tangent_check.py](tangent_check.py) starts from the coefficients of the complex sextic. Horner evaluation gives the function, gradient and Hessian. Interval subdivision checks the segment, using derivatives at both ends. Newton iterations only suggest brackets. Integer intervals with outward rounding verify the signs, enclose all 72 Gauss–Legendre nodes and their weights, and certify the 120-decimal truncation. Exactness through degree 143 and positivity bound the quadrature error by twice the length of the integration interval times a uniform Taylor remainder bound.
+
+[Critical.lean](../lean/Critical.lean) verifies four parts of the general argument.
+
+- `critical_certificate` gives positive active weights with distinct indices and the dimension bound.
+- `critical_arc` proves constancy along a differentiable arc satisfying the active equalities and derivative conditions.
+- `forward_mean` and `derivative_size` verify the mean value formula and bound used at each finite spacing.
+- `value_error` transfers uniform error through the supremum of infima.
+
+The geometric reduction and compactification, the use of integration and o-minimality, the construction of the cells and the bit analysis require written review. In Sections 13–14 the long base condition must stay at the parent when a short root description is passed to the next level. There is no implementation of the general precision algorithm in this release.
 
 ## Note IV · A conditional limit theorem
 
@@ -61,7 +82,7 @@ lake build
 python3 verify.py --fresh
 ~~~
 
-The last command reruns all eight scripts, audits [45 declarations](../lean/Audit.lean), checks eight negative controls and replays the audit module with its dependencies in a fresh kernel. See the [saved output](../evidence/replay.txt).
+The last command reruns all ten scripts, audits [56 declarations](../lean/Audit.lean), checks eleven negative controls and replays the audit module with its dependencies in a fresh kernel. See the [saved output](../evidence/replay.txt).
 
 - [Entropy.lean](../lean/Entropy.lean) treats two probability laws on a finite tree with four children at each split. The support hypothesis is one-sided and zero probabilities are allowed. The file proves the scalar Hellinger lower bound for relative entropy, the absolute log estimate, the chain identity from the leaf masses, and the expected variation estimate in Section 5. The theorem covers trees with leaves at different depths.
 - [Windows.lean](../lean/Windows.lean) defines maximum excess over the initial segments of a finite list. It proves attainment, the equivalence with a violating prefix, and the count bound for all bad starting positions in Section 6. Apply it also to the reversed list.
@@ -69,9 +90,9 @@ The last command reruns all eight scripts, audits [45 declarations](../lean/Audi
 - [Banks.lean](../lean/Banks.lean) checks the parameter choice in Note II and the existence of exponents that allow summation and absorption of a logarithm. Its diameter estimate uses square roots of areas as inputs and proves a finite telescoping version of the sum in Section 8, conditional on the loop inequalities. It checks the quartic implication, sampling margins, geometric error bound, transfer via an exact mean, convexity of the squared affine ratio, and the final rational exponent comparison.
 - [Sextic.lean](../lean/Sextic.lean) checks that the example in Section 2 of Note III is monic of degree six and that its roots are on the unit circle. It proves the failure of every radius via a squared modulus margin of at least one ten-millionth at one of three points. It does not formalize the deduction about the length.
 
-The first three mutations reduce the coefficient of terminal entropy in the variation bound, double the left side in the maximal inequality, and ask for the larger exponent $1/97$. Two further controls divide the diameter bound by four and increase the quartic gain threshold to $1.80$. The sixth increases the squared modulus margin in Note III to one tenth. The last two halve the parent loss in Note IV and reverse the sign of the allowed upper error. All eight are run on temporary copies, after compiling the unchanged sources. The verifier expects Lean to reject the modified proof in each case.
+The first three mutations reduce the coefficient of terminal entropy in the variation bound, double the left side in the maximal inequality, and ask for the larger exponent $1/97$. Two further controls divide the diameter bound by four and increase the quartic gain threshold to $1.80$. The sixth increases the squared modulus margin in Note III to one tenth. Controls seven and eight halve the parent loss in Note IV and reverse the sign of the allowed upper error. The last three reduce the dimension bound by one, omit the forward difference factor and halve the allowed uniform error. All eleven are run on temporary copies, after compiling the unchanged sources. The verifier expects Lean to reject the modified proof in each case.
 
-**Scope.** The main results of all four notes depend on the written proofs. In particular, the local mass argument, the passage to a limiting Cauchy transform, the quasiconformal extension, the contour approximation and the geometry of the crossing are written proofs. In Note II, particular care is needed with the uniform constant in Section 1, the matched crosscuts in Sections 6–8, the buffer and logarithmic discretization in Sections 10–12, and the two boundary charts in Sections 19–21.
+**Scope.** The main results of all five notes depend on the written proofs. In particular, the local mass argument, the passage to a limiting Cauchy transform, the quasiconformal extension, the contour approximation and the geometry of the crossing are written proofs. In Note II, particular care is needed with the uniform constant in Section 1, the matched crosscuts in Sections 6–8, the buffer and logarithmic discretization in Sections 10–12, and the two boundary charts in Sections 19–21.
 
 ## Articles
 
@@ -82,6 +103,14 @@ SOURCE_DATE_EPOCH=1797724800 tectonic --untrusted paper/escape.tex
 SOURCE_DATE_EPOCH=1797724800 tectonic --untrusted paper/banks.tex
 SOURCE_DATE_EPOCH=1797811200 tectonic --untrusted paper/detour.tex
 SOURCE_DATE_EPOCH=1797811200 tectonic --untrusted paper/exponent.tex
+SOURCE_DATE_EPOCH=1797811200 tectonic --untrusted paper/value.tex
 ~~~
 
-The title, theorem statements, attribution and verification scope are in [escape.tex](../paper/escape.tex), [banks.tex](../paper/banks.tex), [detour.tex](../paper/detour.tex) and [exponent.tex](../paper/exponent.tex). The [layout](../paper/layout.tex) is separate. A local rebuild with the same TeX resources reproduced all four PDFs byte for byte. Different TeX distributions may produce different binary output.
+The title, theorem statements, attribution and verification scope are in [escape.tex](../paper/escape.tex), [banks.tex](../paper/banks.tex), [detour.tex](../paper/detour.tex), [exponent.tex](../paper/exponent.tex) and [value.tex](../paper/value.tex). The [layout](../paper/layout.tex) is separate. A local rebuild with the same TeX resources reproduced all five PDFs byte for byte. Different TeX distributions may produce different binary output.
+
+The fifth article uses the supplied [vector figure](../paper/detour-figure.pdf). To redraw it locally with Python and librsvg, use the commands below. The drawing is illustrative. Rendering depends on installed fonts.
+
+~~~sh
+python3 -I -S review/figure.py
+SOURCE_DATE_EPOCH=1797811200 rsvg-convert -f pdf1.5 -o paper/detour-figure.pdf review/detour.svg
+~~~

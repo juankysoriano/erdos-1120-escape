@@ -2,14 +2,15 @@ Power bounds for escape from polynomial lemniscates
 Two-sided estimates for escape from polynomial lemniscates
 The first detour and a value formula for polynomial lemniscates
 A growth exponent for escape from polynomial lemniscates
-Version 1.3.0 · 21 December 2026
+Critical values and fast evaluation of lemniscate escape lengths
+Version 1.4.0 · 21 December 2026
 
 Juan Soriano (@juankysoriano) initiated and leads this project.
 OpenAI Codex (GPT-6) developed and wrote the mathematical arguments,
 proof files, tests and articles.
 
 The software is distributed under the Apache License, Version 2.0.
-The articles, TeX sources and explanatory text are licensed under
+The articles, TeX sources, figures and explanatory text are licensed under
 Creative Commons Attribution 4.0 International.
 https://creativecommons.org/licenses/by/4.0/
 
@@ -21,6 +22,9 @@ and uses an endpoint argument from T. Přibil. See the articles for
 references to the geometric and algebraic algorithms.
 Note IV uses a weighted approximation argument in one complex variable
 and builds on the reflection and inverse branch approaches.
+Note V builds on work by Cluckers and Miller on parametric integration,
+van den Dries, Macintyre and Marker on o-minimality, and the algebraic
+parametrization method of Novikov and Zak. See Note V for references.
 The Python and Lean files are our own implementations.
 
 Lean, Mathlib and Python are external dependencies with their original

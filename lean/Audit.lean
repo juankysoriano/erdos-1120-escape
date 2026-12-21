@@ -8,6 +8,7 @@ import Rates
 import Banks
 import Sextic
 import Exponent
+import Critical
 
 #print axioms Escape.hellinger
 #print axioms Escape.scalar
@@ -54,3 +55,14 @@ import Exponent
 #print axioms Escape.Exponent.common_limit
 #print axioms Escape.Exponent.parent_loss
 #print axioms Escape.Exponent.exponent
+#print axioms Escape.Critical.forward_bound
+#print axioms Escape.Critical.forward_deriv
+#print axioms Escape.Critical.forward_mean
+#print axioms Escape.Critical.derivative_size
+#print axioms Escape.Critical.strict_direction
+#print axioms Escape.Critical.increases
+#print axioms Escape.Critical.active_hull
+#print axioms Escape.Critical.critical_certificate
+#print axioms Escape.Critical.critical_arc
+#print axioms Escape.Critical.upper_transfer
+#print axioms Escape.Critical.value_error

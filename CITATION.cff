@@ -3,26 +3,25 @@ message: >-
   Cite this release as a project led by Juan Soriano (@juankysoriano).
   OpenAI Codex (GPT-6) developed and wrote the mathematics, proof files,
   checks and articles. Please keep this contribution statement with the citation.
-title: "A growth exponent for escape from polynomial lemniscates"
+title: "Critical values and fast evaluation of lemniscate escape lengths"
 type: software
 authors:
   - family-names: Soriano
     given-names: Juan
     website: "https://github.com/juankysoriano"
-version: "1.3.0"
+version: "1.4.0"
 date-released: "2026-12-21"
 repository-code: "https://github.com/juankysoriano/erdos-1120-escape"
-url: "https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.3.0"
+url: "https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.4.0"
 license: Apache-2.0
 abstract: >-
-  We prove existence of a common logarithmic growth exponent for
-  escape from polynomial lemniscates with roots in the disk and on
-  the circle, and for escape in a positive region of a harmonic
-  polynomial. Its exact value and sharp growth up to constants
-  remain open. Three earlier notes give bounds, determine the first
-  degree where a detour can be necessary, and give a convergent
-  value formula. Articles and TeX are separately licensed under
-  CC BY 4.0.
+  We give finite implicit formulas for the shortest escape length
+  for a specified polynomial and for the supremum at each degree.
+  A separate uniform bit algorithm has polynomial cost in the
+  precision for each fixed degree. Two implementations certify a
+  sextic example. Earlier notes give the first necessary detour
+  and a common growth exponent. Sharp growth up to constants
+  remains open. Articles and TeX are licensed under CC BY 4.0.
 keywords:
   - Erdős problems
   - polynomial lemniscates

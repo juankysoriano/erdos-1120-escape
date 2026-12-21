@@ -1,4 +1,4 @@
-"""Reproduce the exact arithmetic and Lean checks in Notes I through IV."""
+"""Reproduce the exact arithmetic and Lean checks in Notes I through V."""
 # Copyright 2026 Juan Soriano. SPDX-License-Identifier: Apache-2.0
 # Project led by Juan Soriano. Mathematics and code by OpenAI Codex (GPT-6).
 
@@ -57,6 +57,17 @@ AUDITS = {
         "Escape.Exponent.common_limit",
         "Escape.Exponent.parent_loss",
         "Escape.Exponent.exponent",
+        "Escape.Critical.forward_bound",
+        "Escape.Critical.forward_deriv",
+        "Escape.Critical.forward_mean",
+        "Escape.Critical.derivative_size",
+        "Escape.Critical.strict_direction",
+        "Escape.Critical.increases",
+        "Escape.Critical.active_hull",
+        "Escape.Critical.critical_certificate",
+        "Escape.Critical.critical_arc",
+        "Escape.Critical.upper_transfer",
+        "Escape.Critical.value_error",
     }
 }
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -144,6 +155,24 @@ def controls():
             "      Tendsto t atTop (𝓝 a) ∧ ∀ᶠ n in atTop, h n ≤ a - e n",
             "reversing the sign of the parent error",
         ),
+        (
+            "Critical",
+            "m ≤ Module.finrank ℝ E + 1 ∧ Function.Injective j",
+            "m ≤ Module.finrank ℝ E ∧ Function.Injective j",
+            "removing one active index from the dimension bound",
+        ),
+        (
+            "Critical",
+            "|f k z| ≤ 2^k / h^k",
+            "|f k z| ≤ 1^k / h^k",
+            "dropping the forward difference factor",
+        ),
+        (
+            "Critical",
+            "|value D - value G| ≤ ε",
+            "|value D - value G| ≤ ε/2",
+            "halving the uniform error after both optimizations",
+        ),
     ]
     checked = set()
     with tempfile.TemporaryDirectory() as d:
@@ -189,6 +218,8 @@ def main():
     print(run([sys.executable, "-I", "-S", "review/blocks.py"]).stdout.strip())
     print(run([sys.executable, "-I", "-S", "review/check_radii.py"]).stdout.strip())
     print(run([sys.executable, "-I", "-S", "review/check_angles.py"]).stdout.strip())
+    print(run([sys.executable, "-I", "-S", "review/tangent.py"]).stdout.strip())
+    print(run([sys.executable, "-I", "-S", "review/tangent_check.py"]).stdout.strip())
     check_lean()
     controls()
     if args.fresh:

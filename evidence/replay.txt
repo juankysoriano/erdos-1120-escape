@@ -37,6 +37,8 @@ radii 4 20 [80, 17]
 radii 5 24 [1279, 728]
 161 depth 22 leaves 446 {'relative': 442, 'empty': 4}
 190 depth 33 leaves 1129 {'relative': 182, 'absolute': 600, 'angular hull': 275, 'empty': 7, 'regular': 65}
+PASS  sextic tangent, barrier and arc length to 40 decimal places
+PASS  independent Horner and Gauss-Legendre check to 120 decimal places
 'Escape.hellinger' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Escape.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Escape.one_split' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -82,7 +84,18 @@ radii 5 24 [1279, 728]
 'Escape.Exponent.common_limit' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Escape.Exponent.parent_loss' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Escape.Exponent.exponent' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS  all 45 declarations from Audit use standard axioms only
+'Escape.Critical.forward_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Critical.forward_deriv' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Critical.forward_mean' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Critical.derivative_size' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Critical.strict_direction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Critical.increases' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Critical.active_hull' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Critical.critical_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Critical.critical_arc' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Critical.upper_transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Critical.value_error' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  all 56 declarations from Audit use standard axioms only
 PASS  Lean rejected reducing the coefficient on terminal entropy
 PASS  Lean rejected doubling the maximal inequality
 PASS  Lean rejected claiming an exponent of 1/97
@@ -91,5 +104,8 @@ PASS  Lean rejected increasing the gain threshold from 1.79 to 1.80
 PASS  Lean rejected raising the squared modulus margin from one ten-millionth to a tenth
 PASS  Lean rejected halving the permitted loss for one parent
 PASS  Lean rejected reversing the sign of the parent error
+PASS  Lean rejected removing one active index from the dimension bound
+PASS  Lean rejected dropping the forward difference factor
+PASS  Lean rejected halving the uniform error after both optimizations
 replaying Audit with --fresh
 PASS  fresh kernel replay of Audit and its imports

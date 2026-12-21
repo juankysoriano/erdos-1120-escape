@@ -1,0 +1,406 @@
+\input{layout.tex}
+\hypersetup{pdftitle={Critical values and fast evaluation of lemniscate escape lengths},pdfsubject={Erdős Problem 1120. Mathematical work and writing by OpenAI Codex.}}
+\fancyfoot[L]{\footnotesize\color{muted}21 December 2026\quad v1.4.0\quad
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\newcommand{\shortname}{Critical values}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\src}{\repo/blob/v1.4.0}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\QQ}{\mathbb Q}
+\newcounter{stage}
+\newcommand{\stage}[2]{\newpage\stepcounter{stage}\renewcommand{\shortname}{#1}\hypertarget{p\thestage}{}\pdfbookmark[1]{\thestage. #2}{stage\thestage}\section{\thestage\quad #2}}
+\newcommand{\jump}[2]{\hyperlink{p#1}{#2}}
+\begin{document}
+\pdfbookmark[0]{Lemniscate escape lengths}{top}
+\startpaper{COMPLEX ANALYSIS\quad ·\quad NOTE V}{Critical values and fast evaluation\\of lemniscate escape lengths}
+
+For a monic polynomial \(f\) of degree \(n\) with all roots in \(|z|\le1\), let \(L(f)\) be the shortest length from \(0\) to \(|z|=1\) in \(\{|f|\le1\}\). Write \(S(n)=\sup_f L(f)\). This is the worst-case interpretation of Erdős's question in Problem~4.22 of~[1].
+
+\thm{Theorem 1} For \(n\ge1\) the following formulas hold.
+\[
+ \boxed{\displaystyle
+ L(f)=\min_{p\in E_f}\int_{-1}^1\frac{d(f,p,u)}{1+u^2}\,du,
+ \qquad S(n)=\max\big(\{1\}\cup\mathcal V_n\big).}
+\]
+When there is a safe radius, \(E_f\) contains just the lexicographically least safe endpoint. Otherwise it has at most \(4n^2+2n\) points. Both \(E_f\) and \(d\) are specified by real algebraic tests. The set \(\mathcal V_n\) is finite. It consists of the real output values of an explicit system of critical equations with polynomial tests and ordinary integrals of bounded algebraic functions of one variable. Sections~1--6 give the construction, including limits at changes of topology. The equations need no input from a path optimization or from an unknown extremal polynomial.
+
+\thm{Theorem 2} There is a uniform algorithm returning an interval of length \(2^{-b}\) or less with rational endpoints containing \(S(n)\), in
+\[
+                        (n+b+2)^{\,2^{O(n)}}
+\]
+bit operations. In particular the cost is polynomial in the requested number of bits for each fixed degree. An analogous result holds for \(L(f)\) at rational input, including the input bit length in the base.
+
+\subhead{Scope} The equations give an implicit exact answer and the bit algorithm gives a separate way to evaluate it. The degree dependence is large. The results address the value question. A simple sharp asymptotic order in \(n\) remains open.
+
+\stage{Two formulas}{The two calculations}
+
+\subhead{For a given polynomial} Write \(\DD=\{|z|<1\}\), \(\TT=\{|z|=1\}\) and
+\[
+       F(z)=|f(z)|^2-1,\qquad X_f=\overline{\DD}\cap\{F\le0\}.
+\]
+We can stop at first contact with \(\TT\). Test for a safe radius by asking whether there is \(p\in\TT\) with \(F(tp)\le0\) for \(0\le t\le1\). This is a real closed field test. It succeeds precisely when \(L(f)=1\) by attainment and equality in the triangle inequality. If so, take the lexicographically least safe direction as the sole exit. Otherwise proceed as follows.
+
+\begin{enumerate}
+\item Keep accessible circle intersections with \(F=0\). Also take each point \(q\) in the punctured open disk where \(F(q)=0\) and \(q\cdot\nabla F(q)=0\). Keep \(q/|q|\) if accessible. Accessible means in the component of \(0\) in \(X_f\). The list without repetitions is \(E_f\).
+\item For \(p\in E_f\) and \(-1\le u\le1\), project in direction
+\[
+            e(u)=\left(\frac{1-u^2}{1+u^2},\frac{2u}{1+u^2}\right).
+\]
+In each line normal to this direction shrink each interval of \(X_f\) to a point. The resulting graph is a forest. Take \(d(f,p,u)\) to be the sum of the changes in projection coordinate, in absolute value, along the unique graph arc between \(0\) and \(p\).
+\end{enumerate}
+
+\subhead{For the worst case} Take the subgraphs of \(d/(1+u^2)\) for these exits. Preserve all simultaneous limiting areas by normalizing the coefficients in the sign tests for the subgraphs. On smooth pieces solve the critical equations in Section~6. They account for ties between exits. Finally take the largest output, including 1.
+
+\subhead{For numerical evaluation} Instead integrate the count of separating line intervals. The algorithm in Sections~8--16 approximates the whole family at once by real algebraic tests. This avoids numerical root finding in the critical equations.
+
+\stage{Exit directions}{Why the list of exits suffices}
+
+Existence of a rectifiable escape is due to Clunie and Netanyahu in~[1]. One construction uses \(g(z)=\prod_j(1-\bar a_j z)\), with \(a_j\) the roots of \(f\). If \(g=1\) every radius works. Otherwise lift the segment from 1 to 0 under \(g\) from \(z=0\) until the circle is reached. Properness and the local power form at each of the finitely many critical points give continuation and rectifiability, with any forward choice at a branch. There are no zeros of \(g\) in \(\DD\), and \(|f|\le|g|\) on the closed disk. Compactness of constant-speed parametrizations and lower semicontinuity of length give a shortest escape. See also~[2, Sections~1 and~11].
+
+Let it end at \(p\) with \(F(p)<0\). Near \(p\) there is only the disk constraint. The last part is straight and normal to the circle, since from any sufficiently close earlier point the nearest point of the circle is an admissible target. Extend the final radial segment backwards as far as possible. It ends backwards at \(q=rp\), \(0<r<1\), if no radius works. Necessarily \(F(q)=0\), since a locally shortest path in the interior is straight.
+
+We claim \(\nabla F(q)\cdot p=0\). This derivative is nonpositive by feasibility. If negative, fix \(y=q+\delta p\) with \(\delta>0\) small. From every feasible \(x\) sufficiently close to \(q\), the segment to \(y\) is admissible. Indeed its direction is close to \(p\), so \(F\) decreases along it. Taking \(x\) slightly earlier on the path forces that part to be straight by minimality, a contradiction.
+
+\subhead{Counting} Use independent complex coordinates \(z,w\). The polynomial \(F=f(z)\bar f(w)-1\), with coefficient conjugation, is square-free since it is coprime to \(F_z\). If an irreducible factor \(H\) also divides \((z\partial_z+w\partial_w)F\), it divides its own Euler derivative. Thus \(H\) is homogeneous and is a line through zero. Neither axis nor any line \(w=cz\), \(c\ne0\), is a factor, by substitution. Bézout gives at most \(4n^2\) points. On the circle \(F\) has at most \(2n\) zeros unless it vanishes identically there. In the latter case the maximum principle gives a safe radius.
+
+\stage{Projection formula}{One arc in each direction}
+
+Here are the details from~[2, Sections~11--13] needed for singular domains as well. Use coordinates \((t,y)\) along \(e(u)\) and its normal. List \(-1,1\), the projections of the marks \(0,p\), and the real discriminant zeros in \([-1,1]\) of the square-free part of
+\[
+                        (t^2+y^2-1)F(t,y)
+\]
+in \(y\). This part can be taken monic, and its discriminant is nonzero as a polynomial. At a listed \(t\), make a vertex for each section interval, including singletons. Between listed offsets the real roots stay in order and the allowed intervals form strips. Each strip gives one edge, of weight the width in \(t\). Its end intervals land in vertices by closedness and one-sided limits of bounded semialgebraic functions.
+
+The collapse map is continuous, including at the listed offsets by the landing property. Finite graph walks lift by interval midpoints and straight segments in the vertices. The lifts are rectifiable by piecewise monotonicity. There is no simple cycle. Otherwise its lift would cross an interior line section of a cycle edge just once, transversely. Two points of the complement just beyond the ends of that interval would have different winding indices. This is impossible since the complement is connected. Every component of \(F>0\) is unbounded by the maximum principle and meets the exterior of the disk.
+
+For an accessible \(p\), a shortest path to it exists by compactness. Between two visits to the same section interval it follows a straight segment in that interval. Hence its image in the tree follows the simple arc, possibly pausing. The variation of its projection is precisely \(d(f,p,u)\). This also gives
+\[
+ d(f,p,u)=\int_{-1}^1 c(f,p,u,t)\,dt,\qquad
+ D(f,p)=\int_{-1}^1\frac{d(f,p,u)}{1+u^2}\,du,                   \tag{1}
+\]
+where \(c\) counts section intervals whose deletion disconnects the marks, set to zero at their offsets. Off the listed offsets these are exactly the edges of the arc spanning \(t\). There are at most \(n\) intervals by degree. The second equality, with \(D\) the shortest length to \(p\), follows by integrating absolute projected velocity over half a turn and dividing by two, using \(\theta=2\arctan u\).
+
+\stage{All limiting values}{Keeping simultaneous limits of areas}
+
+Input \(x\) is the list of real and imaginary parts of the ordered \(n\) roots. All tests may be taken over \(\QQ\). The list \(E_f\), in lexicographic order, is semialgebraic on the set where no radius works. The function \(d\) is semialgebraic as well. Indeed sections and connectivity are semialgebraic by cylindrical algebraic decomposition, or see Section~9. For fixed \(x,p,u\) the function \(c\) in (1) is piecewise constant on a uniformly finite list of intervals with semialgebraic endpoints. Summing value times width proves the assertion.
+
+Split the inputs without a safe radius by the number \(m\ge1\) of exits on the list. Write them as \(p_1,\ldots,p_m\). Use quantifier elimination to write the following subsets of \(\mathcal R=[-1,1]\times[0,2n]\) by Boolean formulas in polynomial signs:
+\[
+      A_j(x)=\{(u,v)\in\mathcal R:v\le d(f,p_j,u)/(1+u^2)\}.
+\]
+Their areas are the lengths in (1). In each test polynomial, regard \((u,v)\) as the variables and \(x\) as parameters. Split the input set further by which coefficient vectors vanish. Freeze the corresponding tests at sign zero.
+
+On each resulting piece \(B\), divide every remaining coefficient vector by its Euclidean norm. Let \(K_B\) be the closure of the image of \(B\) under this joint normalization, in the product of the unit spheres. For no remaining tests use a singleton. This is a compact semialgebraic set of dimension at most \(2n\). Write \(A_j(z)\) for the same formulas with coefficients given by \(z\in K_B\), and \(V_j(z)\) for their areas.
+
+Each \(V_j\) is continuous on \(K_B\). At any limit parameter all the unfrozen polynomials are nonzero polynomials in \((u,v)\). Away from their zero sets the tests eventually agree with the limiting tests. Apply bounded convergence. Thus
+\[
+           \sup_{x\in B}L(f_x)=\max_{z\in K_B}\min_{j\le m} V_j(z).     \tag{2}
+\]
+Taking the closure after forming the joint vector is important. Taking closures separately for different exits could introduce impossible combinations.
+
+\stage{Differentiation}{One-variable integrals on each piece}
+
+Partition each \(K_B\) into finitely many smooth semialgebraic charts, each parametrized over an open set in \(\RR^r\) for \(r\le2n\), allowing points. On taking a suitable partition, in its coordinates \(y\) the areas have the form
+\[
+ V_j=\sum_\ell\int_0^1 H_{j\ell}(y,s)\,ds,\qquad
+ \partial_i V_j=\sum_\ell\int_0^1 \partial_i H_{j\ell}(y,s)\,ds.   \tag{3}
+\]
+The integrands are smooth semialgebraic for \(0<s<1\) and bounded in \(s\) locally uniformly in \(y\). All the decompositions can be constructed by real algebraic operations and tests.
+
+Indeed use smooth cylindrical cells for the parameters, then \(u\), then \(v\). Discard pieces of zero area in each fiber. On each remaining strip write \(u=a(y)+(b(y)-a(y))s\) and take \(H\) to be the vertical length times \(b-a\). It is bounded by \(4n\). The free coordinates of a parameter cell give the indicated open chart. Smooth cells here may be obtained by ordered real roots of fixed multiplicities, after subdivision, using a derivative of the defining polynomial at multiple roots.
+
+\subhead{The endpoint issue} For any such \(H\), the extended supremum \(M(y)=\sup_s|\partial_iH(y,s)|\) is semialgebraic. It is finite off a lower-dimensional set. Otherwise it is infinite on an open box, and on a smaller box the divergence is at the same end, say \(s=0\). This uses the one-sided limits of semialgebraic functions. Fix the other coordinates and a closed nontrivial interval for \(y_i\) inside the box. At every fixed \(s\) the variation in \(y_i\) is uniformly bounded by boundedness and the uniformly finite number of monotonicity intervals. Fatou's lemma as \(s\to0\) contradicts this bound.
+
+Restrict to open cells of continuity of all the finite \(M\)'s. Differentiating under the integrals there proves (3) and continuity of the derivatives. Reapply the construction in lower dimension on the omitted set. This terminates by dimension descent and covers boundary optima too.
+
+\stage{Critical equations}{A finite set of possible values}
+
+For each chart from Section~5 and each nonempty \(J\subseteq\{1,\ldots,m\}\) of size at most \(r+1\), use the following equations and inequalities in \(y\) on the chart, the coefficients \(\lambda_j\) for \(j\in J\), and one real output \(v\):
+\[
+\begin{aligned}
+ V_j(y)&=v &&(j\in J),&
+ V_j(y)&\ge v &&(j\notin J),\\
+ \lambda_j&\ge0 &&(j\in J),&
+ \sum_{j\in J}\lambda_j&=1,\\[-2pt]
+ \sum_{j\in J}\lambda_j\,\partial_i V_j(y)&=0 &&(1\le i\le r).
+\end{aligned}                                                       \tag{4}
+\]
+Use the integrals (3) in (4). Take the union of the output values over all these choices and all nonempty pieces \(B\). This defines \(\mathcal V_n\). In dimension zero the derivative conditions are empty.
+
+\subhead{Sufficiency of the list} Every output is a minimum at an actual point of the compactification, hence is at most \(S(n)\). At a maximum in (2), consider the gradients of the functions attaining the minimum on its chart. Their convex hull contains zero. Otherwise strict separation gives a direction increasing all of them. The others have strict slack, contradicting maximality. Carathéodory's theorem gives the stated size bound on \(J\). This proves the formula, since the omitted safe cases give 1.
+
+\subhead{Finiteness} The functions in (3) are definable in \(\RR_{\rm an,exp}\) by stability under integration of constructible functions~[3]. This structure is o-minimal~[4]. The solution set of each (4) therefore splits into finitely many cells connected by piecewise \(C^1\) paths within each cell. Along any differentiable piece,
+\[
+           v'=\sum_{j\in J}\lambda_j\,\nabla V_j(y)\cdot y'=0
+\]
+by differentiation of each active equality separately. Thus \(v\) is constant on each cell. The auxiliary variables can range over continua while the set of outputs is finite. The bit algorithm will need no effective decomposition in this expanded structure.
+
+\stage{An example}{Reading the formula for a sextic}
+
+Consider the example from Note~III,
+\[
+                 f(z)=(z^2-5z/3+1)(z^2+4z/5+1)^2 .
+\]
+There is no safe radius~[2, Section~2]. Section~2 above allows up to 156 candidate points. To shorten the calculation, put \(x=\re p\) and \(G(x,r)=F(rp)/r\). This is a polynomial by conjugation symmetry and \(F(0)=0\). Keep \(x\in[-1,1]\) when
+\[
+       G(x,1)=0\quad\text{or}\quad
+       G(x,r)=\partial_rG(x,r)=0\quad\text{for some }0<r<1 .
+\]
+Filter by accessibility of \(x+i\sqrt{1-x^2}\). The conjugate has the same distance. The least integral in Theorem~1 for this reduced list gives the length.
+
+\medskip
+\noindent\XeTeXpdffile "detour-figure.pdf" width \linewidth
+\medskip
+
+The drawing shows one minimizing escape. The initial arc is too short to distinguish at disk scale. The enlargement on the right shows where the arc joins a straight tangent at \(q\). Sections~17--18 prove optimality and certify the length.
+
+\subhead{Values for each degree} The critical equations use only \(n\) as input. For \(1\le n\le5\) all nonradial pieces are empty, and for \(n\ge6\) they are nonempty~[2]. Also \(S(0)=1\) directly. We do not assume algebraicity of the values or decidability of equality of periods. The following precision algorithm avoids both issues.
+
+\stage{Bit complexity}{Real algebraic operations}
+
+We count bit operations with dense integer polynomials, clearing rational denominators. Let \(M\ge2\) dominate the number of variables, numbers of sign tests and Boolean operations, degrees, coefficient bit lengths and number of polynomials. By one pass in \(a\) variables we allow work and output size
+\[
+                        M^{2^{O(a+1)}}.                           \tag{5}
+\]
+A bounded number of successive passes with \(O(a+1)\) variables still costs one such pass. This includes cylindrical algebraic decomposition (CAD) with sign descriptions of the cells and real quantifier elimination~[5,6]. Here are details of the coarse bound to fix the conventions used below.
+
+At each level retain the earlier projection tests and include derivatives in the last variable for sign descriptions. Project coefficients and principal subresultant coefficients of pairs, allowing all degree drops, then recurse with the projected polynomials. At one projection the count, degrees and coefficient bit lengths grow by at most fixed powers. This follows from the determinant formulas, using the bound on the number of monomials \((1+D)^a\) at degree \(D\) when estimating coefficient sizes. Dense arithmetic at all levels fits (5).
+
+On a connected base cell, polynomials vanishing identically on the fiber are known. The remaining degrees and pairwise gcd degrees, including with derivatives, are fixed. Hence distinct roots vary continuously locally with fixed multiplicities, and coincidences persist. Indeed separated clusters cannot merge locally and the numbers of distinct roots are constant. The same cluster argument applies to common roots by constancy of gcd degree. Ordered real roots and intervening intervals therefore give stacks. The sign of a polynomial and all its successive derivatives distinguishes these pieces by univariate monotonicity, successively from the highest derivative.
+
+There are at most (5) cells by multiplying the stack sizes. If needed, enumerate realized sign vectors incrementally, testing feasibility after appending each sign. Every prefix list has size at most the full list. The one-block existential bit bound of~[5,6] on the enlarged list still fits (5). Fiber order can also be tested by feasibility with a shared base and two ordered last coordinates. This gives explicit cell formulas. Projection of unions of cells handles quantifiers in the chosen variable order.
+
+\stage{Geometric input}{Computing the separating counts}
+
+Use \(x,p,u,t\) from Sections~1--4. We need quantifier-free formulas for accessibility and the graph of \(c\) in (1). Extend \(c\) by zero for nonadmissible data or inaccessible exits. Starting from the polynomial data these formulas cost a bounded number of passes in \(O(n+1)\) variables. This will avoid representing a sum of many section widths by many auxiliary real variables.
+
+\subhead{Connectivity with parameters} For a semialgebraic family of subsets of the plane with two marked points, take CAD with parameters first and the two plane coordinates last. Adapt it to membership and to the marks. Over a base cell every fiber is split into the same list of labeled cells. Retain the cells in the set. Join two if either meets the closure of the other \emph{in that fiber}. This is a fixed-variable test beyond the parameters. For cells \(C,D\) one test is \(\exists z\in C\,\forall\epsilon>0\,\exists w\in D:\,|z-w|<\epsilon\). Eliminate the extra variables separately for each pair.
+
+Refine the base by a common CAD for all these tests. The graph is fixed on each refined cell, so ordinary finite graph search suffices. Its components give the connected components of the fiber. Each cell is connected, and an incidence as above preserves connectedness of the union. Conversely, unions from distinct graph components are relatively closed by finiteness. Missing marks can be detected separately.
+
+\subhead{Deleting an interval} For a point on the section line in \(X_f\), delete all points on that line for which the intervening segment from this point lies in \(X_f\). This is a polynomial test with one segment parameter to eliminate. The connectivity procedure now decides if the mark separation holds. At the two marked offsets take zero. Otherwise the deleted intervals that separate the marks form a union in the line coordinate, one component per counted interval. A last CAD in that coordinate counts the components by scanning a stack.
+
+The input \(F\) can be expanded from the roots in \((n+2)^{O(n)}\) bit operations. All subsequent tests just described use \(O(n+1)\) real variables per call. The number of pairs of cells and the lengths of the combined base lists are polynomial in the preceding output sizes. This proves the claimed cost.
+
+\stage{An elementary estimate}{Interpolation between changes of sign}
+
+Fix an integer \(k\ge2\). Suppose \(h\) is smooth on \((a,b)\), \(|h|\le1\), and \(h^{(k)}\) and \(h^{(k+1)}\) each have constant sign, allowing identically zero. If \(d=\min(x-a,b-x)\), then
+\[
+                        |h^{(k)}(x)|\le 2^k(k/d)^k.              \tag{6}
+\]
+Indeed \(|h^{(k)}|\) is monotone. In the direction of larger magnitude take a \(k\)-th finite difference with spacing just below \(d/k\). Its absolute value is at most \(2^k\). The repeated mean value theorem gives (6) on passing to the limit.
+
+On a closed subinterval of width \(\ell\) and distance \(D\ge64\ell\) from the ends, interpolate in the affine coordinate \(w\in[0,1]\) at the \(k\) nodes \(w_i=i/(k+1)\), \(1\le i\le k\). The ordinary interpolation remainder and \(k!\ge(k/e)^k\) bound the error by
+\[
+                    (2e\ell/D)^k\le2^{-3k}.
+\]
+Writing \(\ell_i(w)\) for the Lagrange basis, we will also use
+\[
+ \sum_i|\ell_i(w)|\le\frac{(2(k+1))^{k-1}}{(k-1)!}\le 2^{5k}.
+                                                                    \tag{7}
+\]
+The bound follows by estimating each numerator by one and summing the reciprocal denominators. Coefficients and integrals of these polynomials are rational with polynomial bit cost in \(k\).
+
+\subhead{Mesh} In the coordinate \((x-a)/(b-a)\) keep the two end intervals of length \(2^{-4k}\) separate. For \(j=1,\ldots,4k-1\), divide \([2^{-j-1},2^{-j}]\) and its reflection at \(1/2\) into 64 equal intervals each. Every interior interval satisfies the required distance condition. This uses \(O(k)\) intervals regardless of how short the original interval was. For integration we can ignore the two ends. For approximation in the uniform norm we first change coordinates.
+
+\stage{Derivatives}{Cutting a family at the sign changes}
+
+Consider bounded semialgebraic functions on a common semialgebraic subset of \([0,1]^a\), given by quantifier-free graphs. All coefficients in the descriptions are rational. Write the last coordinate as \(s\), the others as \(z\). In one pass as in (5), now with \(M\) enlarged by \(k\), we may split their common domain into points and open intervals in \(s\) over cells in \(z\). On the intervals the functions are smooth in \(s\), and derivatives through order \(k+1\) have constant signs. It is also possible to compare the magnitudes of all the first derivatives and 1 there.
+
+To see this take a cylindrical decomposition for the graphs with output coordinate \(Y\) last. On a section giving a function there is a polynomial \(P(z,s,Y)\) which vanishes simply in \(Y\). One may take the appropriate derivative of a polynomial defining the section, since multiplicities are fixed on the cell. The implicit formula gives smoothness in \(s\) on an open fiber interval.
+
+At a simple root the \(j\)-th derivative for \(j\ge1\) is \(A_j/P_Y^{2j-1}\), where
+\[
+\begin{aligned}
+ \mathcal D&=P_Y\partial_s-P_s\partial_Y,\\
+ A_1&=-P_s,\\
+ A_{j+1}&=P_Y\mathcal D A_j-(2j-1)A_j\mathcal D P_Y.
+\end{aligned}                                                       \tag{8}
+\]
+This follows from the chain rule. Degrees are \(O((j+1)\deg P)\). Coefficient bit lengths are polynomial in \(j\) and the preceding description size. Indeed each step differentiates and multiplies by at most two fixed derivatives of \(P\), with a factor \(O(j)\). The logarithms of the term counts in dense multiplication are \(O((a+1)\log(2+(j+1)\deg P))\).
+
+Use these polynomials to write sign tests at the graph values. For pair comparisons use two graph values at a time. Eliminate those coordinates and refine the common decomposition by the full list of tests. No step requires all function values as simultaneous unknowns.
+
+\stage{Uniform approximation}{A common coordinate for many functions}
+
+\thm{Lemma} Given a finite list \(h_i\) of partial functions as in Section~11, with \(|h_i|\le1\), and an integer \(b\ge1\), one can partition the intersection of their domains into semialgebraic pieces. On each piece there is one semialgebraic map \(w\) into \([0,1]^a\) and rational polynomials \(P_i\) such that
+\[
+                        |h_i(x)-P_i(w(x))|\le2^{-b}              \tag{9}
+\]
+simultaneously. The pieces and graphs of the maps are given by quantifier-free formulas. The total bit cost is \((M+b)^{2^{O(a+1)}}\).
+
+\subhead{Last variable} Use \(k=b+4\). Apply Section~11 with the coordinate \(s\) itself included. On each open interval choose one function \(h_*\), possibly \(s\), with largest absolute first derivative throughout. This derivative has constant sign and magnitude at least one. Use the coordinate
+\[
+                   u=\frac{h_*(z,s)-A(z)}{B(z)-A(z)}
+\]
+where \(A,B\) are the one-sided limits from the left and right ends of the interval, respectively. It is an increasing bijection onto \((0,1)\). Every function \(H_i(z,u)\) in this coordinate has \(|\partial_u H_i|\le|B-A|\le2\). The graphs, end limits and inverse are semialgebraic. Limit tests use only a fixed number of extra variables. Compose using one graph at a time.
+
+\subhead{Refine in the new coordinate} Apply Section~11 again, this time in \(u\). On each open interval of fixed derivative signs use the mesh of Section~10. On the interior parts use the interpolants there. On each end part use one value at its midpoint. This last error is at most \(2\cdot2^{-4k}\) since the full \(u\)-range has length one. Thus the error before approximating the samples is at most \(2^{-3k}\). At a cut take the actual section value, also for the original point fibers. Mesh endpoints inside an open interval may be assigned to either adjacent formula.
+
+\stage{Induction}{Passing only individual roots to the next level}
+
+Over each base cell the samples are bounded semialgebraic functions of \(z\). They use the actual value at a section or a specified rational relative position in an interval. Apply the lemma recursively in \(a-1\) variables to all the samples for a single mesh part at once, with precision
+\[
+                          b'=b+5k+2.
+\]
+Use the resulting common coordinates in the base and append the affine coordinate on the chosen mesh part. For a constant part or section one may append zero. Substitute the sample polynomials in the interpolation formula. By (7) the resulting error is at most \(2^{-3k}+2^{5k-b'}\le2^{-b}\). At dimension zero approximate each scalar by bisection. This proves (9). We specify how to keep the recursive inputs small.
+
+\subhead{Root descriptions} Let \(H\ge 2\) dominate \(M,b\) at the current node. In \(M\) count a polynomial as one object, controlling its degree and the bit length of each coefficient separately. A list of \(H^C\) polynomials with degrees and coefficient bit lengths at most \(H^C\), for an absolute \(C\), will be called short in this proof. A bounded number of last-variable projections of a short list still gives a short list by the determinant bounds in Section~8, independently of the dimension. The full CAD can cost (5).
+
+Suppose a sample value \(Y\) on a given piece is specified by a formula from a short list with a bounded number of auxiliary variables beyond \(z,Y\). Keep the condition selecting this piece separate. Require the sample formula alone to give a unique value there. Eliminate by CAD with \(z,Y\) first. Over any base cell the graph, when functional, must use a section. Thus \(Y\) is a root of a polynomial in the short list at the \(Y\)-level, with a fixed vector of derivative signs there. These signs, including some nonzero derivative, specify at most one root for any \(z\).
+
+Refine the base for all the samples in the part. Pass to the child only the chosen root tests, with \(|Y|\le1\), as partial graphs. They agree with all samples on the refined base. Intersect the answer with that base on return.
+
+\stage{Induction cost}{Short formulas for the samples}
+
+To ensure the hypothesis of Section~13, implement both cuts of Section~12 in the original variable \(s\). For any pair of graph sections with values \(Y,Z\) use defining polynomials \(P(z,s,Y),Q(z,s,Z)\) simple in the respective outputs. Here \(Z=h_*\). Put
+\[
+  \mathcal L=P_YQ_Z\partial_s-P_sQ_Z\partial_Y-Q_sP_Y\partial_Z,
+                 \qquad T=-Q_sP_Y .
+\]
+On a selected interval the derivative with respect to \(Z\) is \(\mathcal L/T\). For the \(j\)-th derivative of \(Y\) with respect to \(Z\) the numerator over \(T^{2j-1}\) starts at \(-P_s Q_Z\) and obeys (8) with \((P_Y,\mathcal D)\) replaced by \((T,\mathcal L)\). For the derivative in the normalized coordinate multiply by \((B-A)^j\). The sign of \(B-A\) is known. The degree and bit analysis of (8) applies unchanged.
+
+Include the tests for all pairs and derivatives, projecting only the last two values to \((z,s)\) before completing the CAD. This produces a short list at \(s\), and every endpoint \(s_0,s_1\) has an individual root description as above. Normalize the pivot afresh on each final interval. Its limits \(A,B\) there are specified by one-sided limits of its original graph. Thus a relative mesh sample at rational \(\rho\) has a formula using these endpoints, limits and
+\[
+ s_0<s<s_1,\qquad h_*(z,s)=A+\rho(B-A),\qquad h_i(z,s)=Y .
+\]
+The graph and limit tests need only a bounded number of extra variables. For a point use its root and the original graph. No base cell description is needed in these tests. Before descending, compile the piece conditions and the graph of the appended coordinate at the parent into quantifier-free form, within the same cost.
+
+\subhead{Cost} The child input satisfies \(H'\le H^C\), including at most \(k\) samples per function. At depth \(j\) each node and its number of children cost at most \(H^{C^j 2^{O(a-j+1)}}\). The product over the depths is \(H^{2^{O(a+1)}}\). On return concatenate the coordinate graphs without further elimination. In the expansion, the number of products of basis polynomials is at most the product of the interpolation sizes along a branch. Even multiplying their denominators without cancellation fits the same bound.
+
+\stage{Parametric integration}{A semialgebraic approximation to an integral}
+
+\thm{Proposition} Let \(|h(x,s)|\le1\) have a quantifier-free rational semialgebraic graph of size \(M\) on \([0,1]^a\times[0,1]\). For \(b\ge1\) one can construct a quantifier-free rational semialgebraic graph of a function \(g\) satisfying
+\[
+             \sup_x\left|g(x)-\int_0^1 h(x,s)\,ds\right|\le 2^{-b}
+\]
+in \((M+b)^{2^{O(a+1)}}\) bit operations. The function can be clipped to \([-1,1]\). In particular one can iterate the procedure for a fixed number of integration variables.
+
+Take \(k=b+4\). Cut the \(s\) fibers by Section~11. Use Section~10 on each open interval, ignoring the two end parts. The omitted length is at most \(2\cdot2^{-4k}\) in total. The integrated interpolation error on the retained parts is at most \(2^{-3k}\). Sections have measure zero.
+
+On one base cell write the resulting quadrature as
+\[
+                 \sum_{\nu,i} \beta_i\, h_{\nu i}(x),\qquad
+       \beta_i=\int_0^1\ell_i(w)\,dw,\quad
+       h_{\nu i}(x)=|I_\nu(x)|\,h(x,s_{\nu i}(x)).
+\]
+Here \(I_\nu\) ranges over the retained mesh intervals and \(s_{\nu i}\) over their nodes. Each \(h_{\nu i}\) has magnitude at most one with a semialgebraic graph obtained separately in one pass. Put \(R=\#\{\nu\}\). For \(R>0\) use the lemma of Section~12 simultaneously for this list with precision \(b+5k+\ceil{\log_2 R}+3\). The extra error is at most \(2^{-b-3}\) by (7). For \(R=0\) take zero.
+
+On each resulting piece the sum is now one rational polynomial in the same \(a\) coordinates. Use its graph with that coordinate map and eliminate the coordinates in one pass. This last step is why a long sum of unrelated algebraic values does not introduce a long block of real variables.
+
+\stage{Evaluation}{Proving the bit bound}
+
+For admissible data with an accessible exit put
+\[
+             h(x,p,u,t)=\frac{c(f_x,p,u,t)}{n(1+u^2)}
+\]
+using Section~9 and the zero extension elsewhere. All variables range in \([-1,1]\). Change coordinates affinely to unit intervals. Then \(D(f_x,p)\) in (1) is \(4n\) times the integral of the new function over the unit square of the last two variables.
+
+Use the proposition twice with precision \(B=b+\ceil{\log_2(8n)}+4\), clipping the first output. Errors add on the unit square. Multiplying by \(4n\) gives a quantifier-free semialgebraic approximation \(G\) with
+\[
+                 |G(x,p)-D(f_x,p)|\le 8n\,2^{-B}\le 2^{-b-4}.
+\]
+It is uniform through every exceptional parameter. In particular with \(P(x)\) the nonempty set of accessible circle points, the number
+\[
+            W=\sup_{x\ {\rm admissible}}\ \inf_{p\in P(x)}G(x,p)
+\]
+satisfies \(|W-S(n)|\le 2^{-b-4}\). It is enough here to use all accessible exits.
+
+Test at rational \(q\) whether there exists an admissible \(x\) with \(G(x,p)\ge q\) for every \(p\in P(x)\). A positive answer implies \(W\ge q\) and a negative one implies \(W\le q\), even without attainment. Use bisection on \([-4n,4n]\) to width \(2^{-b-1}\), enlarge by \(2^{-b-4}\) at both ends and return the interval. Fixing a polynomial instead requires only the exit infimum. Rational real and imaginary parts of its coefficients suffice, using \(F\) directly.
+
+All uses of the proposition have \(a=O(n+1)\). A bounded number of such uses and passes of (5), followed by \(O(b+\log(n+1))\) tests with the same preceding data, fit the bound in Theorem~2. Neither the number of systems in (4) nor a bound for their number of components enters this estimate.\proofend
+
+\stage{An exact detour}{A boundary arc followed by a tangent}
+
+We now determine \(L(f)\) for the sextic of Section~7. In Cartesian coordinates put \(P(x,y)=5625F(x+iy)\). The calculation
+\[
+ P(x,y)=A(x)(A(x)-150)\quad(x^2+y^2=1),\qquad
+ A(x)=600x^3-20x^2-304x-5
+\]
+gives the relevant endpoint \(p=(a,v)\), where \(A(a)=0\), \(-.017<a<-.016\), \(v=\sqrt{1-a^2}\). All accessible exits have \(-.7<x\le a\). Indeed \(P(.4,y)>0\) for \(|y|\le1\), so the line blocks passage. On \([-1,-.7]\) and \((a,.4]\) one has \(A<0\) by monotonicity.
+
+The arithmetic details below are certified by \href{\src/review/tangent.py}{\texttt{tangent.py}} using rational intervals. For the line test it checks positive degree-12 Bernstein coefficients on \(0\le y\le1/2\) and \(1/2\le y\le1\), then uses symmetry. On \([-1,0]\times[0,.001]\), \(P_x<-748\) by the signs at \(y=0\) and absolute summation of the remaining terms. Here \(P(0,y)\le0\) and \(P(-.00002,y)>0\). Thus every allowed point at height \(y\) has first coordinate at least \(c(y)\), the unique zero in \([-.00002,0]\). On this smaller box the implicit derivative formulas give
+\[
+      c(0)=c'(0)=0,\qquad |c'|<.03,\qquad -30<c''<-28 .
+\]
+
+Let \(h\) solve \(c(h)+(v-h)c'(h)=a\) in \((.00056,.00057)\). The left side decreases strictly. The script brackets the root to width \(10^{-44}\) by checking the two signs with \(c\) enclosed by bisection. Follow \((c(y),y)\) from zero to \(q=(c(h),h)\), then the segment to \(p\). This segment lies in the disk by convexity. For \(P((1-t)q+tp)\), the degree-12 Bernstein coefficients with indices \(0,1,12\) vanish by incidence and tangency. All ten others are below \(-160\). This proves feasibility.
+
+\stage{An exact detour}{Minimality and certified length}
+
+By reflection we may assume an upper exit. Its height exceeds \(h\). For any partition \(0=y_0<\cdots<y_m=h\), take the successive first crossings of these heights. Their first coordinates \(X_i\) satisfy \(X_i\ge c(y_i)\). From \((X_m,h)\) the distance to the exit is at least the distance to \(p\). Indeed \(X_m v\ge c(h)v>ha\) by the interval check, so \(X_m x+h\sqrt{1-x^2}\) is increasing up to \(x=a\) on the allowed range.
+
+Join the reference points \((c(y_i),y_i)\), followed by \(p\), and write \(u_1,\ldots,u_{m+1}\) for the first coordinates of the unit chord directions. They decrease by concavity and tangency. Project each corresponding displacement of the crossing polygon, with \(p\) as its last vertex, on the reference direction. Summing these lower bounds for the lengths gives the reference length plus
+\[
+             \sum_{i=1}^{m} (u_i-u_{i+1})(X_i-c(y_i))\ \ge\ 0 .
+\]
+Taking the supremum over partitions proves
+\[
+ L(f)=\int_0^h\sqrt{1+c'(y)^2}\,dy+|p-q|,\qquad
+       0<L(f)-L_0<10^{-40},
+\]
+where \(L_0=1.0000000255934005384135371315161368607473\).
+
+\subhead{Precision check} Complexify the two variables of \(P\). On \(|x|\le.001,\ |y|\le.005\) absolute summation gives
+\[
+           |P+750x|<1/2,\qquad |P_x+750|<30,\qquad |P_y|<120.
+\]
+Rouché's theorem and simplicity extend \(c\) holomorphically to this \(y\)-disk, with \(|c'|<1/5\). The indicated square root is holomorphic there and bounded by 2. Compute the Taylor coefficients of \(c\) through degree 45 from \(P(c,y)=0\), then the square root through degree 44 by squaring. Integrate exactly, allowing \(2h(200h)^{45}/(1-200h)\) by Cauchy's estimate. The script adds the segment length using rational bounds for square roots. The calculation concerns this particular sextic.
+
+\subhead{Independent check} A second certificate, with node signs verified by the Legendre recurrence, uses a positive quadrature rule of order 72. Its error is at most \(4h(200h)^{144}/(1-200h)\). It gives \(0<L(f)-L_1<10^{-120}\), with \(L_1\) obtained by joining the lines below.
+\begin{center}
+\ttfamily\small
+1.0000000255934005384135371315161368607473\\
+\phantom{1.}9527461613739069816898219254779990791888\\
+\phantom{1.}0590706851287616120068302550168532929990
+\end{center}
+
+\stage{Scope and verification}{What can be checked separately}
+
+\subhead{Exact statement} The quantities above also apply to the definition in Formal Conjectures~[1], where length is the one-dimensional Hausdorff measure of a path image. A continuous path between different endpoints contains a simple arc between them. The length of an injective arc equals the one-dimensional Hausdorff measure of its image. See~[2, Section~1]. Both infima therefore agree and the uniform bound \(D\le\pi n\) from Section~3 makes the extended-real supremum finite.
+
+\subhead{Formal checks} The file \href{\src/lean/Critical.lean}{\texttt{Critical.lean}} verifies the following steps in Lean.
+\begin{itemize}
+\item \texttt{critical\_certificate} proves the existence of the active weights at a local maximum of a finite lower envelope in a finite-dimensional real inner product space. It gives distinct indices, positive weights and the bound \(r+1\) from Section~6.
+\item \texttt{critical\_arc} proves equality of the endpoint values along each differentiable arc of one system (4). It assumes the active equalities, the gradient identities and the two equations on the weights.
+\item \texttt{forward\_mean} and \texttt{derivative\_size} prove the finite-difference identity and derivative bound for every fitting stencil with the required derivative comparison. Section~10 takes the limit in the spacing.
+\item \texttt{value\_error} proves that a bounded uniform approximation with error \(\epsilon\) changes the supremum of the infima over nonempty exit sets by at most \(\epsilon\).
+\end{itemize}
+
+The geometric reduction, chart construction, definable finiteness and complexity analysis are written proofs. The general algorithm is specified mathematically. The code in \href{\src/review/tangent.py}{\texttt{tangent.py}} evaluates the particular sextic by the direct construction of Sections~17--18.
+
+\subhead{Reproduction} Run \texttt{python3 -I -S review/tangent.py} for the first 40 decimals. The independent \href{\src/review/tangent_check.py}{\texttt{tangent\_check.py}} certifies 120 by Horner evaluation and 72-point Gauss--Legendre quadrature. Its positive weights and exactness through degree 143 bound the error by twice the integrated uniform Taylor remainder bound in Section~18. See the \href{\src/review/README.md}{verification guide} for all checks and kernel replay.
+
+\stage{Background}{Related work and references}
+
+The fixed-input volume algorithm of Lairez, Mezzarobba and Safey El Din~[7] has almost linear cost in the precision for fixed defining polynomials. Here we need uniform approximation through a family of changing domains, with output that can be used in further quantifier elimination. The change to a largest-derivative coordinate in Section~12 has a direct precedent in Novikov and Zak~[8, equations (13)--(15)]. We use it with interpolation and individual algebraic root descriptions to control the bit cost of a long sum of samples.
+
+The series of Note~III gives \((n2^b)^{O(n)}\) cost for \(b\) bits after adjusting the accuracy there. The bound here improves the dependence on precision at fixed \(n\), at the price of a much larger exponent depending on the degree. Neither formula requires the separate growth results of Note~IV~[9].
+
+{\small
+[1] W. K. Hayman and E. F. Lingham, \href{https://arxiv.org/pdf/1809.07200#page=79}{\emph{Research Problems in Function Theory}}, Problem 4.22 and update, pp.~78--79. See also the \href{https://github.com/google-deepmind/formal-conjectures/blob/7f9b65c76dcfa68df420cf2418345bcdad40c19d/FormalConjectures/ErdosProblems/1120.lean}{Formal Conjectures formulation}.
+
+[2] J. Soriano with OpenAI Codex, \href{\repo/blob/6d0a02d45f30904713ddb1bb8a03cc97d8e367df/paper/detour.pdf}{\emph{The first detour and a value formula for polynomial lemniscates}}, Note III, version 1.2.0, December 2026.
+
+[3] R. Cluckers and D. J. Miller, \href{https://arxiv.org/abs/0911.4373}{\emph{Stability under integration of sums of products of real globally subanalytic functions and their logarithms}}, Theorem~1.3.
+
+[4] L. van den Dries, A. Macintyre and D. Marker, \href{https://annals.math.princeton.edu/1994/140-1/p05}{\emph{The elementary theory of restricted analytic fields with exponentiation}}, Ann. of Math. 140 (1994), 183--205, Corollary~5.13.
+
+[5] S. Basu, R. Pollack and M.-F. Roy, \href{https://www.math.purdue.edu/~sbasu/}{\emph{Algorithms in Real Algebraic Geometry}}, second edition, Springer, 2006, Chapters~11--14.
+
+[6] S. Basu, \href{https://arxiv.org/abs/1409.1534}{\emph{Algorithms in real algebraic geometry: a survey}}, Section~2.
+
+[7] P. Lairez, M. Mezzarobba and M. Safey El Din, \href{https://arxiv.org/abs/1904.11705}{\emph{Computing the volume of compact semi-algebraic sets}}, Theorem~1.
+
+[8] D. Novikov and B. Zak, \href{https://arxiv.org/pdf/2301.04953#page=24}{\emph{Fortifying the Yomdin--Gromov algebraic lemma}}, pp.~24--25.
+
+[9] J. Soriano with OpenAI Codex, \href{\repo/blob/9fd61578a439e4db4fe480ece36b0db4dcf273f4/paper/exponent.pdf}{\emph{A growth exponent for escape from polynomial lemniscates}}, Note~IV, version 1.3.0, December 2026.
+}
+
+\end{document}
