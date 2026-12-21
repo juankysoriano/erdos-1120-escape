@@ -8,6 +8,20 @@ Mathematical arguments, code, tests and writing by OpenAI Codex (GPT-6).
 
 Starting at zero, how far must we travel to reach the unit circle while keeping $|f(z)|\le 1$? Here $f$ is monic of degree $n$ and all its zeros are in the closed unit disk. Write $S(n)$ for the supremum of the shortest lengths and $S_{\mathbb T}(n)$ for the case with all zeros on the circle. This is [Erdős Problem 1120](https://www.erdosproblems.com/1120), originally [Problem 4.22 in Hayman's collection](https://arxiv.org/pdf/1809.07200#page=79).
 
+## External review · 21 December 2026
+
+[Erdős Problem a Day](https://erdosproblemaday.com/submissions) published five AI reviews. The original problem is open. The strongest external check so far concerns the uniform gap in [Note III](paper/detour.pdf).
+
+| Work | Review | What the reviewer established |
+|---|---|---|
+| I and II | [UNVERIFIED](https://erdosproblemaday.com/submission/apph67) | Reproduced the finite calculations and checked parts of the analytic argument. The full bounds remain to be checked. |
+| III | [PARTIAL](https://erdosproblemaday.com/submission/y9x9nd) | Independently verified $S(n)>1+10^{-6}$ **for every $n\ge6$** by exact real-root counts and the geometric deduction. Reran the quintic programs and read their reduction. Independent verification of the full quintic argument is outstanding. |
+| IV | [UNVERIFIED](https://erdosproblemaday.com/submission/hj5fxc) | The formal limit argument assumes analytic inputs. The reviewer did not verify those inputs. |
+| V | [UNVERIFIED](https://erdosproblemaday.com/submission/qqtevp) | Reproduced both certificates for the sextic example. The general theorems remain unchecked. The reviewer classifies the proposed formula and algorithm as progress on computability. |
+| VI and supplement | [UNVERIFIED](https://erdosproblemaday.com/submission/ap8s6m) | Reproduced the numerical bounds on gain and cost. The analytic implication and the computation of the exponent remain unchecked. |
+
+These reports distinguish a check of a numerical certificate from a review of the theorem using it. The reviewer did not rebuild the Lean project. Our [saved transcript](evidence/replay.txt) records the project's own checks.
+
 ## Note VI · Computing the exponent
 
 The [sixth article](paper/effective.pdf) gives a proof that the common growth exponent $\alpha$ in Note IV is **a computable real number**. For any positive rational tolerance we give searches that produce a rational lower and upper bound closer together than that tolerance. The searches can be extremely large. We also prove that a computable threshold exists beyond which the logarithmic growth rates are within a prescribed tolerance of $\alpha$. The latter proof uses a fixed absolute constant whose numerical value we have not determined.
@@ -34,7 +48,7 @@ Two programs certify a logarithmic gain above $0.82124$ and cost below $5.7223$ 
 
 ## Note V · Two formulas for the length
 
-The [fifth article](paper/value.pdf) proposes an exact answer to the **value question** in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/7f9b65c76dcfa68df420cf2418345bcdad40c19d/FormalConjectures/ErdosProblems/1120.lean). It gives a finite implicit formula for every degree and an independent algorithm to evaluate it. We welcome scrutiny of the proofs and of what the question requires. **The sharp growth rate up to constants remains open.** No acceptance of a solution is claimed.
+The [fifth article](paper/value.pdf) gives an implicit characterization for the **value question** in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/7f9b65c76dcfa68df420cf2418345bcdad40c19d/FormalConjectures/ErdosProblems/1120.lean). It proposes a finite set of critical values for every degree and a separate algorithm for arbitrary precision. We welcome scrutiny of both proofs. **The sharp growth rate up to constants remains open.** No acceptance of a solution is claimed.
 
 * **One polynomial.** A final straight segment approaching a free exit on the circle must be radial. Tracing that segment backwards leads to a tangency or a singular point. This leaves at most $4n^2+2n$ exits to test. The answer for each exit is an integral of an algebraically specified function of one variable.
 * **One degree.** Write $S(n)=\max(\{1\}\cup\mathcal V_n)$. Equations (3) and (4) specify the finite set of real output values $\mathcal V_n$ using only $n$. Simultaneous limits keep track of changes of topology. At most $2n+1$ active exits are needed in each critical equation. We prove finiteness of the output values without assuming that we can isolate all the solutions.
