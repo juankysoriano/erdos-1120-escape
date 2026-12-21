@@ -1,8 +1,28 @@
 # Reproducing the checks
 
-Use the repository root for the following commands. See [Note I](../paper/escape.pdf) and [Note II](../paper/banks.pdf) for the full written arguments. The checks are deliberately limited to parts that can be replayed independently.
+Use the repository root for the following commands. See [Note I](../paper/escape.pdf), [Note II](../paper/banks.pdf) and [Note III](../paper/detour.pdf) for the full written arguments. The checks are deliberately limited to parts that can be replayed independently.
 
-## Exact scalar comparisons
+## Note III · Exact finite coverage
+
+~~~sh
+python3 -I -S review/scalar.py
+python3 -I -S review/radial.py
+python3 -I -S review/blocks.py
+python3 -I -S review/check_radii.py
+python3 -I -S review/check_angles.py
+~~~
+
+[scalar.py](scalar.py) checks the scalar estimates by exact rational arithmetic. It converts polynomials of degree at most ten to Bernstein coefficients using eleven interpolation values and subdivides if necessary. It checks the trigonometric constants with Taylor bounds and rational bounds on $\pi$. The sextic example is also checked in Lean.
+
+[radial.py](radial.py) works with integer enclosures over closed boxes of real inputs. It covers ordered root moduli for the small-product case, including 2,647 leaves for quintics with second radius at most $0.83$. For the large-product case the program covers four angular coordinates after fixing one root by rotation. There are 576 leaves for $[0.805,0.95]$ and 5,053 leaves for $[0.95,1]$, including boxes excluded by the ordering or gap conditions. Every angular interval represents a continuum. Trial directions are used to find a certificate valid over an entire box. An unresolved box is a failure.
+
+[blocks.py](blocks.py) constructs the six rational polynomials of Section 2, transforms the squared modulus on four angular intervals to the Bernstein basis and verifies all 24 displayed integer margins. It checks the perturbation and excess constants for the uniform gap.
+
+[check_radii.py](check_radii.py) and [check_angles.py](check_angles.py) were written separately within the project to cross-check the quintic proof. They use the same mathematical reduction. The first uses exact rational boxes and a different traversal, including 2,007 leaves for degree five. The second starts from a small-angle enclosure with 27 double-angle steps. It uses prefix sums of monomial coefficients to bound polynomials by summation by parts on binary subintervals. Its angular cover has 446 and 1,129 leaves in the two ranges. These scripts provide a check against programming and rounding errors. They cannot detect every possible error in the shared mathematical argument.
+
+Sections 3–9 justify the bounds and the reduction to these boxes, including the case of four large roots, the convex decomposition and the nearly regular pentagons. When auditing a change, compare the code to the printed formulas as well as rerunning the programs. The reduction and the general integer algorithm of Sections 10–16 are written proofs. Section 17 gives exact small cases for the latter.
+
+## Notes I and II · Exact scalar comparisons
 
 ~~~sh
 python3 -I -S review/check.py
@@ -30,16 +50,17 @@ lake build
 python3 verify.py --fresh
 ~~~
 
-The last command reruns all three scripts, audits [29 declarations](../lean/Audit.lean), checks five negative controls and replays the audit module with its dependencies in a fresh kernel. See the [saved output](../evidence/replay.txt).
+The last command reruns all eight scripts, audits [41 declarations](../lean/Audit.lean), checks six negative controls and replays the audit module with its dependencies in a fresh kernel. See the [saved output](../evidence/replay.txt).
 
 - [Entropy.lean](../lean/Entropy.lean) treats two probability laws on a finite tree with four children at each split. The support hypothesis is one-sided and zero probabilities are allowed. The file proves the scalar Hellinger lower bound for relative entropy, the absolute log estimate, the chain identity from the leaf masses, and the expected variation estimate in Section 5. The theorem covers trees with leaves at different depths.
 - [Windows.lean](../lean/Windows.lean) defines maximum excess over the initial segments of a finite list. It proves attainment, the equivalence with a violating prefix, and the count bound for all bad starting positions in Section 6. Apply it also to the reversed list.
 - [Rates.lean](../lean/Rates.lean) checks selected exponent comparisons, the conversion from the assumed envelope to the derivative and dilatation bounds, the three-term value and the strict power comparison for the lower bound. The numerical envelope itself is checked in Python.
 - [Banks.lean](../lean/Banks.lean) checks the parameter choice in Note II and the existence of exponents that allow summation and absorption of a logarithm. Its diameter estimate uses square roots of areas as inputs and proves a finite telescoping version of the sum in Section 8, conditional on the loop inequalities. It checks the quartic implication, sampling margins, geometric error bound, transfer via an exact mean, convexity of the squared affine ratio, and the final rational exponent comparison.
+- [Sextic.lean](../lean/Sextic.lean) checks that the example in Section 2 of Note III is monic of degree six and that its roots are on the unit circle. It proves the failure of every radius via a squared modulus margin of at least one ten-millionth at one of three points. It does not formalize the deduction about the length.
 
-The first three mutations reduce the coefficient of terminal entropy in the variation bound, double the left side in the maximal inequality, and ask for the larger exponent $1/97$. Two further controls divide the diameter bound by four and increase the quartic gain threshold to $1.80$. All five are run on temporary copies, after compiling the unchanged sources. The verifier expects Lean to reject the modified proof in each case.
+The first three mutations reduce the coefficient of terminal entropy in the variation bound, double the left side in the maximal inequality, and ask for the larger exponent $1/97$. Two further controls divide the diameter bound by four and increase the quartic gain threshold to $1.80$. The sixth increases the squared modulus margin in Note III to one tenth. All six are run on temporary copies, after compiling the unchanged sources. The verifier expects Lean to reject the modified proof in each case.
 
-**Scope.** The main results of both notes depend on the written proofs. In particular, the local mass argument, the passage to a limiting Cauchy transform, the quasiconformal extension, the contour approximation and the geometry of the crossing are written proofs. In Note II, particular care is needed with the uniform constant in Section 1, the matched crosscuts in Sections 6–8, the buffer and logarithmic discretization in Sections 10–12, and the two boundary charts in Sections 19–21.
+**Scope.** The main results of all three notes depend on the written proofs. In particular, the local mass argument, the passage to a limiting Cauchy transform, the quasiconformal extension, the contour approximation and the geometry of the crossing are written proofs. In Note II, particular care is needed with the uniform constant in Section 1, the matched crosscuts in Sections 6–8, the buffer and logarithmic discretization in Sections 10–12, and the two boundary charts in Sections 19–21.
 
 ## Articles
 
@@ -48,6 +69,7 @@ From the repository root with Tectonic and the TeX Gyre Pagella fonts available,
 ~~~sh
 SOURCE_DATE_EPOCH=1797724800 tectonic --untrusted paper/escape.tex
 SOURCE_DATE_EPOCH=1797724800 tectonic --untrusted paper/banks.tex
+SOURCE_DATE_EPOCH=1797811200 tectonic --untrusted paper/detour.tex
 ~~~
 
-The title, theorem statements, attribution and verification scope are in [escape.tex](../paper/escape.tex) and [banks.tex](../paper/banks.tex). The [layout](../paper/layout.tex) is separate. A local rebuild with the same TeX resources reproduced both PDFs byte for byte. Different TeX distributions may produce different binary output.
+The title, theorem statements, attribution and verification scope are in [escape.tex](../paper/escape.tex), [banks.tex](../paper/banks.tex) and [detour.tex](../paper/detour.tex). The [layout](../paper/layout.tex) is separate. A local rebuild with the same TeX resources reproduced all three PDFs byte for byte. Different TeX distributions may produce different binary output.

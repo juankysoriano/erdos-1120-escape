@@ -16,6 +16,27 @@ PASS  strip 4, exact arcsine moments confirm all five bounds
 PASS  Bernstein bounds 0.352 < J < 2.241 and 0.215 < E2
 PASS  alternating series confirms chord sum in (5.742348, 5.742349)
 PASS  logarithmic gain > 0.582 by the exponential series
+All scalar comparisons verified, including the sextic obstruction.
+Radii 2 depth 4 leaves 10 {'sum': 7, 'Jensen': 3}
+Radii 3 depth 6 leaves 21 {'sum': 13, 'Jensen': 8}
+Radii 4 depth 13 leaves 149 {'sum': 130, 'Jensen': 19}
+Radii 5 depth 22 leaves 2647 {'sum': 1826, 'Jensen': 821}
+Angles from 161 / 200. Depth 27 leaves 576 {'root': 568, 'offset': 0, 'directions': 0, 'central': 0, 'empty': 8}
+Angles from 190 / 200. Depth 40 leaves 5053 {'root': 2454, 'offset': 1180, 'directions': 1087, 'central': 245, 'empty': 87}
+PASS  degree 6 block margins 28 93 129 21
+PASS  degree 7 block margins 55 2027 26 39
+PASS  degree 8 block margins 65 36 41 35
+PASS  degree 9 block margins 74 21 170 15
+PASS  degree 10 block margins 17 28 8 8
+PASS  degree 11 block margins 13 66 32 15
+PASS  common obstruction and inward perturbation in every degree >= 6
+independent scalar checks passed
+radii 2 6 [7, 2]
+radii 3 7 [9, 6]
+radii 4 20 [80, 17]
+radii 5 24 [1279, 728]
+161 depth 22 leaves 446 {'relative': 442, 'empty': 4}
+190 depth 33 leaves 1129 {'relative': 182, 'absolute': 600, 'angular hull': 275, 'empty': 7, 'regular': 65}
 'Escape.hellinger' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Escape.scalar' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Escape.one_split' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -45,11 +66,24 @@ PASS  logarithmic gain > 0.582 by the exponential series
 'Escape.Banks.wave_rate' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Escape.Banks.quartic_gain' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Escape.Banks.quadrature_error' depends on axioms: [propext, Classical.choice, Quot.sound]
-PASS  all 29 declarations from Audit use standard axioms only
+'Escape.Radial.quad_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Radial.sextic_spec' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Radial.quad_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Radial.sextic_roots' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Radial.quad_part' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Radial.sextic_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Radial.segment1' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Radial.segment2' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Radial.segment3' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Radial.segment4' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Radial.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Escape.Radial.no_safe_radius' depends on axioms: [propext, Classical.choice, Quot.sound]
+PASS  all 41 declarations from Audit use standard axioms only
 PASS  Lean rejected reducing the coefficient on terminal entropy
 PASS  Lean rejected doubling the maximal inequality
 PASS  Lean rejected claiming an exponent of 1/97
 PASS  Lean rejected dividing the loop estimate by four
 PASS  Lean rejected increasing the gain threshold from 1.79 to 1.80
+PASS  Lean rejected raising the squared modulus margin from one ten-millionth to a tenth
 replaying Audit with --fresh
 PASS  fresh kernel replay of Audit and its imports

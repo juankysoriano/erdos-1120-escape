@@ -3,28 +3,30 @@ message: >-
   Cite this release as a project led by Juan Soriano (@juankysoriano).
   OpenAI Codex (GPT-6) developed and wrote the mathematics, proof files,
   checks and articles. Please keep this contribution statement with the citation.
-title: "Two-sided estimates for escape from polynomial lemniscates"
+title: "The first detour and a value formula for polynomial lemniscates"
 type: software
 authors:
   - family-names: Soriano
     given-names: Juan
     website: "https://github.com/juankysoriano"
-version: "1.1.0"
-date-released: "2026-12-20"
+version: "1.2.0"
+date-released: "2026-12-21"
 repository-code: "https://github.com/juankysoriano/erdos-1120-escape"
-url: "https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.1.0"
+url: "https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.2.0"
 license: Apache-2.0
 abstract: >-
-  Partial progress on Erdős Problem 1120. The worst shortest escape
-  length has a lower exponent strictly above 1/10 and an upper exponent
-  strictly below 1 minus the reciprocal of the square root of two.
-  The written proofs include a geometric transfer theorem, with exact
-  numerical checks and supplementary Lean proofs of selected inequalities.
-  The articles and TeX are licensed separately under CC BY 4.0.
+  We determine when a safe radius always exists for a monic polynomial
+  with roots in the closed unit disk. The first degree at which a
+  detour can be necessary is six.
+  We give a convergent integer series for the worst escape length,
+  with a uniform truncation bound. The sharp growth order remains open.
+  Two earlier notes give lower and upper power bounds. The articles and
+  TeX are licensed separately under CC BY 4.0.
 keywords:
   - Erdős problems
   - polynomial lemniscates
   - complex analysis
   - quasiconformal mappings
   - integral means
+  - real algebraic geometry
   - Lean

@@ -6,6 +6,7 @@ import Entropy
 import Windows
 import Rates
 import Banks
+import Sextic
 
 #print axioms Escape.hellinger
 #print axioms Escape.scalar
@@ -36,3 +37,15 @@ import Banks
 #print axioms Escape.Banks.wave_rate
 #print axioms Escape.Banks.quartic_gain
 #print axioms Escape.Banks.quadrature_error
+#print axioms Escape.Radial.quad_spec
+#print axioms Escape.Radial.sextic_spec
+#print axioms Escape.Radial.quad_roots
+#print axioms Escape.Radial.sextic_roots
+#print axioms Escape.Radial.quad_part
+#print axioms Escape.Radial.sextic_value
+#print axioms Escape.Radial.segment1
+#print axioms Escape.Radial.segment2
+#print axioms Escape.Radial.segment3
+#print axioms Escape.Radial.segment4
+#print axioms Escape.Radial.obstruction
+#print axioms Escape.Radial.no_safe_radius

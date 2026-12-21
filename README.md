@@ -1,22 +1,53 @@
-# Two-sided estimates for escape from polynomial lemniscates
+# The first detour and a value formula for polynomial lemniscates
 
-**Juan Soriano ([@juankysoriano](https://github.com/juankysoriano)), project lead** · 20 December 2026
+**Juan Soriano ([@juankysoriano](https://github.com/juankysoriano)), project lead** · 21 December 2026
 
 Mathematical arguments, code, tests and writing by OpenAI Codex (GPT-6).
 
-[Note II](paper/banks.pdf) · [TeX](paper/banks.tex) · [Note I](paper/escape.pdf) · [Verification guide](review/README.md) · [Check output](evidence/replay.txt) · [Release](https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.1.0)
+[Note III](paper/detour.pdf) · [TeX](paper/detour.tex) · [Note II](paper/banks.pdf) · [Note I](paper/escape.pdf) · [Verification guide](review/README.md) · [Check output](evidence/replay.txt) · [Release](https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.2.0)
 
-Starting at zero, how far must we travel to reach the unit circle while keeping $|f(z)|\le 1$? Here $f$ is a monic polynomial of degree $n$ whose zeros all lie in the closed unit disk. Let $S(n)$ be the worst possible shortest length, and $S_{\mathbb T}(n)$ the same quantity with all zeros on the circle.
+Starting at zero, how far must we travel to reach the unit circle while keeping $|f(z)|\le 1$? Here $f$ is monic of degree $n$ and all its zeros are in the closed unit disk. Write $S(n)$ for the supremum of the shortest lengths and $S_{\mathbb T}(n)$ for the case with all zeros on the circle. This is [Erdős Problem 1120](https://www.erdosproblems.com/1120), originally [Problem 4.22 in Hayman's collection](https://arxiv.org/pdf/1809.07200#page=79).
 
-This is a **partial result** on [Erdős Problem 1120](https://www.erdosproblems.com/1120), originally [Problem 4.22 in Hayman's collection](https://arxiv.org/pdf/1809.07200#page=79). We give written proofs that for some absolute $\epsilon>0$ and all sufficiently large $n$,
+## Note III · The first detour
+
+**The first degree at which a detour can be necessary is six.** We prove
+
+$$
+S(n)=1\quad(0\le n\le 5), \qquad S(n)>1+10^{-6}\quad(n\ge6).
+$$
+
+[Pendyala](https://doi.org/10.2139/ssrn.6850818) reported a safe radius through degree three and an obstruction in degree six. [Přibil](https://doi.org/10.5281/zenodo.24794066) gave a computer-assisted proof in degree four. Our main step is the universal quintic case. We also give a common quantitative bound for all degrees from six onward. The first sextic
+
+$$
+f(z)=(z^2-5z/3+1)(z^2+4z/5+1)^2
+$$
+
+satisfies $L(f)\ge 1+10^{-20}$. The [Lean proof](lean/Sextic.lean) checks its roots and detects an obstruction on each ray at one of three radii. The length gap follows by a geometric argument.
+
+The stronger bound in the display follows from [six different blocks](review/blocks.py) of degrees 6 through 11. All six forbid the same arcs on three circles. Their products work in every degree from six, even after moving the roots strictly inside the disk.
+
+The quintic proof combines analysis with two exact programs, [scalar.py](review/scalar.py) and [radial.py](review/radial.py).
+
+## Note III · A uniform value formula
+
+Theorem 2 gives an absolutely convergent series for every $S(n)$ and a bound on the truncation error. For $n\ge1$ and positive even $m,M$ the paper specifies an integer $J(n,m,M)$ with
+
+$$
+\left|S(n)-\frac{\pi J(n,m,M)}{mM}\right|
+\le \frac{\pi^3 n}{6m^2}+\frac{2\pi n(2(2n+2)^2+4)}{M}.
+$$
+
+Each term is a finite calculation with polynomial arithmetic and trees. A shortest path follows the simple arc between the marks in every projection tree. Counting crossings gives the estimate, with an error bound that holds through the minimum over exits and the supremum over root configurations. The paper gives a proof of the algorithm and a bit bound of $(nmM)^{O(n)}$. There is no general software implementation of this calculation here.
+
+We use the same value as $W(n)$ in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1120.lean), including the Hausdorff length convention. **The sharp order of growth remains open.** The threshold and the effective value formula are preprint claims open to scrutiny. We make no claim of an accepted solution of the original problem.
+
+## Note II · Two-sided estimates
+
+The [second article](paper/banks.pdf) ([source](paper/banks.tex), [v1.1.0](https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.1.0)) gives, for some absolute $\epsilon>0$ and all sufficiently large $n$,
 
 $$
 n^{1/10}\ll(n/\log n)^{58/577}\ll S_{\mathbb T}(n)\le S(n)\ll n^{1-1/\sqrt{2}-\epsilon}.
 $$
-
-The estimates hold for ordinary rectifiable length and for one-dimensional Hausdorff measure of a path image, as in [Formal Conjectures](https://github.com/google-deepmind/formal-conjectures/blob/main/FormalConjectures/ErdosProblems/1120.lean). Neither the optimal exponent nor the exact worst length is determined.
-
-## Note II · Two-sided estimates
 
 **Following an inverse arc.** The two sides of the arc carry the same polynomial values in opposite orders. Matching values across the two sides gives short loops near the initial endpoint. The strict integral means estimate of [Binder, Ivrii, Prause and Smirnov](https://arxiv.org/abs/2610.23853v2) then yields an upper exponent strictly below $1-1/\sqrt 2$.
 
@@ -40,7 +71,7 @@ In a putative near extremizer, interpolation forces root mass near the occupied 
 
 [Pendyala](https://arxiv.org/abs/2606.19178) obtained lower and upper bounds of orders $\sqrt{\log n}$ and $n$. The November Plasma AI notes already give [a qualitative bound of $o(\sqrt n)$](https://github.com/plasma-ai/erdos/blob/5c555a89c6305fa110d3280c5e3561bfaff946da/wiki/theory/analysis/lemniscate_escape/L280_sub_square_root_escape/_index.md) and [growth by some positive power](https://github.com/plasma-ai/erdos/blob/5c555a89c6305fa110d3280c5e3561bfaff946da/wiki/theory/analysis/lemniscate_escape/L283_koch_channel_escape_power_bound/_index.md). See the [upper-bound notes](https://github.com/plasma-ai/erdos/blob/5c555a89c6305fa110d3280c5e3561bfaff946da/wiki/research/erdos_1120/inverse_fan_upper.md) for the stated power-saving target and the [lower-bound notes](https://github.com/plasma-ai/erdos/blob/5c555a89c6305fa110d3280c5e3561bfaff946da/wiki/research/erdos_1120/barrier_lower_route.md) for the earlier barrier and positive-charge approaches.
 
-We do not give a numerical value for the strict gain in the integral means exponent. Neither article gives an injectivity estimate for unrestricted rational functions.
+We do not give a numerical value for the strict gain in the integral means exponent. The first two notes do not give an injectivity estimate for unrestricted rational functions.
 
 ## Checks and limitations
 
@@ -50,15 +81,20 @@ Run from the root of a clean checkout with Python 3.10 or later and the pinned L
 python3 -I -S review/check.py
 python3 -I -S review/waves.py
 python3 -I -S review/moments.py
+python3 -I -S review/scalar.py
+python3 -I -S review/radial.py
+python3 -I -S review/blocks.py
+python3 -I -S review/check_radii.py
+python3 -I -S review/check_angles.py
 lake exe cache get
 lake build
 python3 verify.py --fresh
 ~~~
 
-The first three commands use only the Python standard library. The suite checks 650 rational intervals in Note I and 20 sets of angular samples in Note II. It audits 29 Lean declarations and tests five strengthened statements that the corresponding proofs must fail to establish. The [Lean files](lean/Audit.lean) cover selected inequalities, including the summation over scales and the quartic comparison. Both articles rely on written arguments for the analysis and the final theorems.
+The first eight commands use only the Python standard library. The suite checks 650 rational intervals in Note I and 20 sets of angular samples in Note II, and verifies the rational and integer certificates of Note III. It audits 41 Lean declarations and tests six strengthened statements that the corresponding proofs must fail to establish. The [Lean files](lean/Audit.lean) cover selected inequalities, including the summation over scales and the quartic comparison. All three articles rely on written arguments for the analysis and the final theorems.
 
 ## Contributions and citation
 
 Juan Soriano initiated and directs the project. OpenAI Codex (GPT-6) developed and wrote the mathematical arguments, the formal proofs, the checks and the articles. Separate Codex work contributed to the proofs and internal review. There is no claim of human verification, external endorsement or priority. Dated references and corrections are welcome.
 
-Please cite the [versioned release](https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.1.0) with this contribution statement. The articles, TeX and explanatory text are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The software is under [Apache-2.0](LICENSE). See [CITATION.cff](CITATION.cff) and [NOTICE](NOTICE).
+Please cite the [versioned release](https://github.com/juankysoriano/erdos-1120-escape/releases/tag/v1.2.0) with this contribution statement. The articles, TeX and explanatory text are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The software is under [Apache-2.0](LICENSE). See [CITATION.cff](CITATION.cff) and [NOTICE](NOTICE).

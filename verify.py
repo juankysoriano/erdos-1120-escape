@@ -1,4 +1,4 @@
-"""Reproduce the exact arithmetic and Lean checks in Notes I and II."""
+"""Reproduce the exact arithmetic and Lean checks in Notes I through III."""
 # Copyright 2026 Juan Soriano. SPDX-License-Identifier: Apache-2.0
 # Project led by Juan Soriano. Mathematics and code by OpenAI Codex (GPT-6).
 
@@ -41,6 +41,18 @@ AUDITS = {
         "Escape.Banks.wave_rate",
         "Escape.Banks.quartic_gain",
         "Escape.Banks.quadrature_error",
+        "Escape.Radial.quad_spec",
+        "Escape.Radial.sextic_spec",
+        "Escape.Radial.quad_roots",
+        "Escape.Radial.sextic_roots",
+        "Escape.Radial.quad_part",
+        "Escape.Radial.sextic_value",
+        "Escape.Radial.segment1",
+        "Escape.Radial.segment2",
+        "Escape.Radial.segment3",
+        "Escape.Radial.segment4",
+        "Escape.Radial.obstruction",
+        "Escape.Radial.no_safe_radius",
     }
 }
 AXIOMS = {"propext", "Classical.choice", "Quot.sound"}
@@ -108,6 +120,12 @@ def controls():
             "180/100 < (7/20)/r",
             "increasing the gain threshold from 1.79 to 1.80",
         ),
+        (
+            "Sextic",
+            "1 + 1/10000000 ≤ ‖sextic.eval",
+            "1 + 1/10 ≤ ‖sextic.eval",
+            "raising the squared modulus margin from one ten-millionth to a tenth",
+        ),
     ]
     checked = set()
     with tempfile.TemporaryDirectory() as d:
@@ -148,6 +166,11 @@ def main():
     print(run([sys.executable, "-I", "-S", "review/check.py"]).stdout.strip())
     print(run([sys.executable, "-I", "-S", "review/waves.py"]).stdout.strip())
     print(run([sys.executable, "-I", "-S", "review/moments.py"]).stdout.strip())
+    print(run([sys.executable, "-I", "-S", "review/scalar.py"]).stdout.strip())
+    print(run([sys.executable, "-I", "-S", "review/radial.py"]).stdout.strip())
+    print(run([sys.executable, "-I", "-S", "review/blocks.py"]).stdout.strip())
+    print(run([sys.executable, "-I", "-S", "review/check_radii.py"]).stdout.strip())
+    print(run([sys.executable, "-I", "-S", "review/check_angles.py"]).stdout.strip())
     check_lean()
     controls()
     if args.fresh:

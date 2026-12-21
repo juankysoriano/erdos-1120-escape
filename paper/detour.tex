@@ -1,0 +1,601 @@
+\input{layout.tex}
+\hypersetup{pdftitle={The first detour and a value formula for polynomial lemniscates}}
+\fancyfoot[L]{\footnotesize\color{muted}21 December 2026\quad v1.2.0\quad
+\href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0}}
+\newcommand{\shortname}{The first detour}
+\newcommand{\DD}{\mathbb D}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\re}{\operatorname{Re}}
+\newcommand{\im}{\operatorname{Im}}
+\newcommand{\argp}{\operatorname{Arg}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\detpage}[2]{\newpage\renewcommand{\shortname}{#1}\section{#2}}
+\newcommand{\src}{\repo/blob/v1.2.0}
+\begin{document}
+\startpaper{COMPLEX ANALYSIS\quad ·\quad NOTE III}{The first detour and a value formula\\for polynomial lemniscates}
+
+How far must we travel from \(0\) to the unit circle if we have to stay in \(\{|f|\le1\}\)? Here \(f\) is monic of degree \(n\), with all zeros in the closed unit disk. Denote the infimum of the lengths by \(L(f)\) and its supremum over these polynomials by \(S(n)\). Erdős asked about this length in Problem~4.22 of~[1].
+
+\thm{Theorem 1} The first degree in which a detour can be necessary is six. More precisely,
+\[
+ S(n)=1\quad(0\le n\le5),\qquad S(n)>1+10^{-6}\quad(n\ge6).
+\]
+In particular every admissible quintic has a direction \(u\) with \(|f(tu)|\le1\) for the entire interval \(0\le t\le1\). This part of the proof uses a finite computation with integers. For every \(n\ge6\) the displayed lower bound holds even with all roots required to be strictly inside the disk.
+
+\thm{Theorem 2} There is a finite integer calculation \(J(n,m,M)\), specified in Sections~10--16, such that for every \(n\ge1\) and positive even \(m,M\),
+\[
+ \left|S(n)-\frac{\pi J(n,m,M)}{mM}\right|
+ \le \frac{\pi^3 n}{6m^2}+
+           \frac{2\pi n\big(2(2n+2)^2+4\big)}{M}.
+\]
+It uses \((nmM)^{O(n)}\) bit operations. Section~10 gives the resulting absolutely convergent series for \(S(n)\). The calculation uses finite trees and polynomial arithmetic. It does not require an optimization oracle for paths, exit points or root configurations.
+
+\subhead{Scope} The formula provides values with a uniform error guarantee. The sharp order of growth in a familiar scale such as a power of \(n\) remains open. See Note~II~[5] for bounds. Both theorems use either ordinary rectifiable length or one-dimensional Hausdorff measure of a path image.
+
+\detpage{Radial access}{1\quad When length one is possible}
+
+Write \(\DD=\{|z|<1\}\), \(\TT=\{|z|=1\}\) and
+\[
+  X_f=\overline{\DD}\cap\{z:|f(z)|\le1\}.
+\]
+We can stop at first contact with \(\TT\), so the restriction to the closed disk is harmless. We call \(u\in\TT\) safe if the radius \([0,u]\) lies in \(X_f\). The origin always belongs to \(X_f\).
+
+\subhead{Earlier results} Pendyala~[2] asked for the first degree \(N^*\) admitting a polynomial without a safe radius. He reported safety through degree three and an example in degree six. Přibil~[3] subsequently gave a computer-assisted proof in degree four. These results leave \(N^*\in\{5,6\}\). We prove the quintic case and include proofs in all other degrees to make the classification independent of the status of the earlier computations.
+
+\subhead{Length conventions} A continuous path between different endpoints contains a simple arc between them. For instance, its image is a compact locally connected metric continuum by the Hahn--Mazurkiewicz theorem, so this follows from arcwise connectedness of Peano continua. The length of an injective arc equals the one-dimensional Hausdorff measure of its image. Indeed every subdivision contributes at most that measure by additivity on subarcs and the diameter bound for a connected set. In the other direction, covering by sufficiently short subarcs gives the reverse inequality. Thus minimizing the two notions gives the same answer.
+
+For any admissible \(f\), a rectifiable escape exists by Section~11. A minimum is attained by compactness, using parametrization at constant speed and lower semicontinuity of length under uniform convergence. Equality \(L(f)=1\) requires a straight radius by equality in the triangle inequality. Hence the absence of safe radii implies a strictly positive detour.
+
+\subhead{Proof plan} Section~2 gives the examples. For the upper bound put \(c=|f(0)|\). When \(c\le.805\), estimates along root directions usually suffice. We handle the remaining configurations by an endpoint estimate. When \(c\ge.805\), we replace the whole polynomial by a convex combination of polynomials whose zeros lie on one circle except for a single radial move. This reduces the difficult computation to four angles. A separate estimate handles nearly regular pentagons.
+
+Throughout, finite decimals denote exact rational numbers. The proof uses only exact arithmetic in its finite computations.
+
+\detpage{Obstructions}{2\quad Three test points on each radius}
+
+Consider the monic sextic
+\[
+ f(z)=(z^2-5z/3+1)(z^2+4z/5+1)^2 .
+\]
+All zeros lie on \(\TT\). For \(u\in\TT\), put \(x=\re u\). Multiplying \(z^2-2az+1\) at \(z=tu\) by \(\bar u\) gives squared modulus
+\[
+ B_a(x,t)=\big((1+t^2)x-2at\big)^2+(1-t^2)^2(1-x^2).
+\]
+The following table gives a \(t\) for which \(B_{5/6}(x,t) B_{-2/5}(x,t)^2\ge 1+10^{-7}\). The entries follow by expanding the difference in the degree-six Bernstein basis on each interval. All coefficients are positive. See the \href{\src/lean/Sextic.lean}{Lean proof} or \href{\src/review/scalar.py}{rational check}.
+\[
+\begin{array}{c|cccc}
+x&[-1,-.01]&[-.01,.70]&[.70,.95]&[.95,1]\\ \hline
+t&1/4000&1&1/2&1
+\end{array}
+\]
+
+If the exit is \(u\), then \(t=1\) is excluded. On the disk, \(|f'|\le 6\cdot2^5=192\). Every point of \(X_f\) is therefore at distance at least
+\((\sqrt{1+10^{-7}}-1)/192>2\cdot10^{-10}\) from \(tu\). The path crosses \(\re(z\bar u)=t\). If its transverse distance there is \(d\), its length is at least
+\(\sqrt{t^2+d^2}+\sqrt{(1-t)^2+d^2}\ge\sqrt{1+4d^2}>1+10^{-20}\).
+
+\subhead{All higher degrees} Fix \(n\ge7\), take \(w=1\) for odd \(n\) and \(w=(-1)^{n/2}\) otherwise. For small \(\epsilon>0\) use the monic polynomial
+\[
+ w\left[1+wz^n-\epsilon^6(z+wz^{n-1})
+       +\epsilon^3(z^2+wz^{n-2})-\epsilon(z^3+wz^{n-3})\right].
+\]
+Its roots are simple and on \(\TT\). Each simple root at \(\epsilon=0\) has exactly one nearby root, which must coincide with its reciprocal conjugate by symmetry.
+
+If safe directions persisted along \(\epsilon\downarrow0\), take a limit \(u\). The derivative at zero of the squared modulus requires \(\re u\ge0\). Testing at \(t=\epsilon^{5/2}\) and \(t=\epsilon\) gives \(\re u^2\le0\) and \(\re u^3\ge0\), respectively, by the leading terms of orders \(\epsilon^8\) and \(\epsilon^4\) in the bracket after its constant. Thus \(0\le x\le1/\sqrt2\) and \(4x^3-3x\ge0\), forcing \(u=\pm i\). But \(|1+wu^n|>1\), contradicting the endpoint test. All examples can be perturbed into the open disk, since having a safe direction is closed by compactness.
+
+\detpage{Obstructions}{2\quad A uniform gap in every degree from six}
+
+Here is a stronger construction using six polynomials with common forbidden arcs. Put \(Q_c=z^2-2cz+1\) and
+\[
+ F_d=(z-1)^p(z+1)^lQ_a^k Q_{-b}^m,\qquad 6\le d\le11.
+\]
+Use the first six entries after the degree in each row. The last four entries are certificates explained below.
+\[
+\begin{array}{c|rrrrrr|rrrr}
+ d&p&l&k&m&1000a&1000b&C_1&C_2&C_3&C_4\\ \hline
+ 6 &0&0&1&2&890&435&28&93&129&21\\
+ 7 &1&0&1&2&620&550&55&2027&26&39\\
+ 8 &1&1&1&2&720&350&65&36&41&35\\
+ 9 &1&0&1&3&825&430&74&21&170&15\\
+ 10&2&0&1&3&477&482&17&28&8&8\\
+ 11&0&1&2&3&825&375&13&66&32&15
+\end{array}
+\]
+
+Each block is monic of degree \(d\) with all roots on \(\TT\). For \(x=\re u\), \(|u|=1\), every block satisfies \(|F_d(tu)|^2>1+10^{-7}\) in all four columns
+\[
+\begin{array}{c|cccc}
+       &1&2&3&4\\ \hline
+ t&.001&1&.5&.5\\
+ x&[-1,-.020]&[-.065,.400]&[.395,.700]&[.700,1].
+\end{array}
+\]
+Indeed use the degree-\(d\) Bernstein coefficients on the indicated interval for
+\[
+ (1+t^2-2tx)^p(1+t^2+2tx)^l B_a(x,t)^k B_{-b}(x,t)^m-1 .
+\]
+The table gives the floor of their minimum times \(10^8\) in column one and \(10^3\) in each other column. See \href{\src/review/blocks.py}{blocks.py} and Section~9. Moving every root radially inward by \(10^{-16}\) changes each block by at most \(d2^{d-1}10^{-16}\) on the disk, by telescoping. Its squared modulus changes by at most \(11\cdot2^{22}10^{-16}<10^{-7}\).
+
+Write \(n=6j+d\), \(j\ge0\), \(6\le d\le11\), and take \(F_6^jF_d\), optionally moving the roots as above. The same arcs are forbidden for the product. A path through \(tu\) ending at \(v\in\TT\) has length at least
+\[
+ t+|v-tu|\ge1+t(1-\re(u\bar v))\ge1+\tfrac12t(\re u-\re v)^2 .
+\]
+For \(\re v<-.065\) use the crossing at \(t=.001\), where \(\re u>-.020\). Otherwise \(\re v>.400\) and at \(t=.5\) we have \(\re u<.395\). The excess in the two cases is bounded below by \(.001(.045)^2/2\) and \(.5(.005)^2/2\), respectively. Both exceed \(10^{-6}\).
+
+\detpage{Root directions}{3\quad A test on the moduli of the roots}
+
+Degree zero is immediate. In degree one take the direction of the root, arbitrary for the zero root. For \(2\le n\le5\) write
+\[
+ a_i=r_i u_i,\quad |u_i|=1,\quad 0\le r_1\le\cdots\le r_n\le1,\quad
+ f(z)=\prod_i(z-a_i).
+\]
+Choose any direction when \(r_i=0\). Set
+\[
+ S=\sum_i a_i,\quad D_i=\re(S\bar u_i),\quad
+ Q=\sum_i r_i^2,\quad A=n-Q,\quad c=\prod_i r_i .
+\]
+In Sections~3--5 assume \(c\le.805\), so \(A\ge1-c^2\ge .351975\).
+
+Fix \(i\) and abbreviate \(r=r_i\), \(D=D_i\), \(k=n-1\). The arithmetic-geometric mean inequality for the other squared distances gives
+\[
+ |f(tu_i)|\le |r-t|
+ \left(\frac{Q-r^2+2t(r-D)}{k}+t^2\right)^{k/2}.                 \tag{1}
+\]
+On \(r\le t\le1\) it suffices to check this at one. The bracket is convex and its value at zero is at most one. A sufficient condition is
+\[
+  2D\ge Q-\lambda(r),\qquad
+  \lambda(r)=4\big((1-r)^{-1/2}-1\big)-2r+r^2                 \tag{2}
+\]
+with \(\lambda(1)=+\infty\), since \(k((1-r)^{-2/k}-1)\) decreases in \(k\). This last monotonicity follows by convexity of the exponential. Also \(\lambda\) increases in \(r\) by differentiation.
+
+On \(0<t<r\), failure of the bound by one in (1) requires
+\[
+  2tD < g_n(t)-A-5t(1-r),\quad
+  g_n(t)=k+kt^2+2t-k(1-t)^{-2/k}.                              \tag{3}
+\]
+Indeed use the tangent inequality
+\[
+ k(r-t)^{-2/k}\ge k(1-t)^{-2/k}+2(1-r)(1-t)^{-1-2/k}
+\]
+and \(1-r^2\le2(1-r)\), \((1-t)^{-1-2/k}\ge1+1.5t\).
+
+\subhead{Scalar bounds} We have \(g_n\le g_{n+1}\) and \(g_4\le.075,\ g_5\le.35\). Moreover
+\[
+ \frac{g_n(t)-A}{2t}\le .20-.71A
+ \quad\text{if }A\ge .6222\text{ or }n\le4.                    \tag{4}
+\]
+For \(.6222\le A\le5\) use \(g_5\) and check the endpoints in \(A\) by linearity. These checks reduce to polynomials by isolating the negative power and squaring for \(g_5\) or cubing for \(g_4\). For smaller \(A\), use \((.075-A)/2\le.20-.71A\). Section~9 describes the certificates.
+
+\detpage{Radii}{4\quad The finite test for small constant term}
+
+Assume \(n\le4\) or \(r_2\le.83\). In the latter case \(A\ge 2(1-.83^2)=.6222\), so (4) applies throughout. Suppose none of the root directions is safe. By (1)--(4),
+\[
+ D_i<E_i=\max\left(\frac{Q-\lambda(r_i)}2,\
+                      .20-.71A-2.5(1-r_i)\right).
+\]
+With \(s=|S|\) and any suffix \(J\) of the ordered list, we obtain
+\[
+  s^2=\sum_i r_i D_i
+       \le \sum_{i\in J}r_iE_i+s\sum_{i\notin J}r_i.              \tag{5}
+\]
+If the constant term on the right plus one fourth of the squared linear coefficient is negative, (5) is impossible.
+
+\subhead{A second test} Otherwise use the whole list in (5) to bound \(s^2\). Put \(H=\max(0,2r_n-1)\). A safe radius exists if
+\[
+                       nH^2+2Hs+Q\le n.                        \tag{6}
+\]
+Indeed some \(u\in\TT\) satisfies \(|f(u)|\le1\) by the mean-zero property of \(\log|f|\) on the unit circle. For \(t\le H\), (6) bounds the mean squared distances by one. For \(t\ge H\), every distance is at most its endpoint value, since
+\[
+ |tu-a_i|^2-|u-a_i|^2=(t-1)(t+1-2\re(a_i\bar u))\le0 .
+\]
+This adapts the endpoint argument of Přibil~[3, Lemma~2].
+
+\subhead{Covering the boxes} Start with \([0,1]^n\), restricting the first two upper endpoints to \(.83\) for \(n=5\). On each box use upper endpoints to bound \(Q\), with the cap \(n-.351975\), and hence bound \(A\) from below. In (2) bound \(\lambda\) from below at the lower endpoint. For the upper bound on \(r_iE_i\) use the lower endpoint of \(r_i\) if the bound on \(E_i\) is negative.
+
+The function \texttt{radii} in \href{\src/review/radial.py}{radial.py} tries (5) for each suffix and then (6). Upon failure it bisects a longest side and trims the boxes by the ordering. The numbers of leaves are
+\[
+\begin{array}{c|rrrr}
+ n&2&3&4&5\\ \hline
+ \text{contradiction in (5)}&7&13&130&1826\\
+ \text{condition (6)}&3&8&19&821
+\end{array}
+\]
+Both halves contain the cut. Only sorted tuples need to be retained.
+
+\detpage{Four large roots}{5\quad The part with four large roots}
+
+It remains in the small-\(c\) case to treat \(n=5\) with at least four roots of modulus at least \(.83\). Call these roots large. If any large root has \(D_i\ge0\), its direction is safe. For \(t<r_i\) use (3) and \(g_5\le.35<A\). At the upper endpoint (1) is at most
+\[
+             (1-r_i)(2+r_i/2)^2
+                  \le .17(2+.83/2)^2 <1
+\]
+by monotonicity on this interval.
+
+Assume now \(D_i<0\) for each large root. Since \(\sum r_i D_i=s^2\) there are exactly four large roots, \(s>0\), and
+\[
+  \sum_{\mathrm{large}}r_i |D_i|\le r_1s-s^2\le .83^2/4.
+\]
+Use the direction of \(S\) as positive real axis. The large directions have negative real parts, and the sum of their absolute real parts is at most
+\[
+  \frac{r_1s-s^2}{.83s}\le1 .
+\]
+Two of them lie in the same closed half-plane above or below the axis, with absolute real parts summing to at most \(2/3\). To see this, assign any points on the axis to one side. In a split into pairs use the pair with smaller sum. Among at least three on one side take the two smallest absolute real parts.
+
+Take \(i,j\) to be such a pair with \(|D_i|\le |D_j|\). Both directions are within \(\arcsin(2/3)\) of the same imaginary semiaxis on the same side of it. Consequently
+\[
+ |D_i|\le.83/8<.105,\qquad x=\re(a_j\bar u_i)\ge.83\sqrt{1-4/9}>.60 .
+\]
+At \(t=1\) the bound (1) is at most
+\[
+  (1-r_i)\left(2-\frac{1-.83^2}4+\frac{r_i+.105}2\right)^2<1 ,
+\]
+again by monotonicity. For \(0<t<r_i\), (3) excludes \(t\le.1\), since \(g_5(t)+.21t\le.351975\) there. For \(.1\le t<r_i\), separate the factor at \(j\) and apply arithmetic-geometric mean to the other three. This gives
+\[
+ |f(tu_i)|^2\le (1-t)^2
+   \underbrace{(1+t^2-2xt)}_{Y}
+   \underbrace{\left(1+t^2+\frac{2(1+.105+x)t}3-\frac{1-.83^2}3\right)^3}_{Z^3}.
+\]
+At \(x=.60\) we have \(Z\ge Y\) and \((1-t)^2YZ^3<1\) by the polynomial checks of Section~9. As \(x\) increases, \(YZ^3\) decreases by differentiation. This completes the small-\(c\) argument.
+
+\detpage{Reflection}{6\quad Moving one root at a time}
+
+Assume \(.805\le c<1\). With \(f(0)=c\alpha\), \(|\alpha|=1\), put
+\[
+ f^*(z)=z^n\overline{f(1/\bar z)},\quad
+ g=\frac{f+\alpha f^*}{1+c},\qquad h=\frac{f-\alpha f^*}{1-c}.
+\]
+Both \(g,h\) are monic. All zeros of \(g\) are on \(\TT\), since \(|f|<|f^*|\) inside and \(|f|>|f^*|\) outside the circle. These inequalities follow by comparing factors, using at least one interior zero of \(f\).
+
+The ratio \(h/g\) has positive real part outside the disk and purely imaginary boundary values apart from finitely many points. At any pole \(v\), in the local coordinate \(z=v(1+\xi)\), the leading term \(C\xi^{-d}\) must have nonnegative real part in every direction \(-\pi/2<\arg\xi<\pi/2\). Thus \(d=1\) and \(C>0\). Subtracting \((C/2)(z+v)/(z-v)\) removes this pole and preserves imaginary boundary values. After all poles are removed the result is constant, imaginary on the circle and real at infinity, hence zero. Since \(h/g\) tends to one at infinity, we obtain
+\[
+ f(z)=\sum_{v:g(v)=0}p_v g_{v,c}(z),\qquad
+ g_{v,c}(z)=(z-cv)\frac{g(z)}{z-v},\qquad p_v\ge0,\quad\sum_v p_v=1.       \tag{7}
+\]
+Use distinct \(v\) and zero weights at removable poles. For \(c=1\) take \(g=f\). We seek a direction safe for every summand. We shall also use the identity
+\[
+ |g_{v,c}(z)|^2=c|g(z)|^2+
+       (1-c)(|z|^2-c)\left|\frac{g(z)}{z-v}\right|^2.            \tag{8}
+\]
+
+\subhead{Degrees two through four} Some root \(u\) of \(g\) satisfies \(|g(tu)|\le 1-t^n\). For two roots this is immediate. For three take a root with nonnegative projection of their sum and use (1). For four ordered arguments some two successive gaps sum to at most \(\pi\). At the middle root the cosines of the two gaps sum to a nonnegative number, so the two neighboring distances have product at most \(1+t^2\). The other two give at most \(1-t^2\). This last argument appears in~[3, Remark~1] following~[4].
+
+For \(t\le\sqrt c\) apply (8). For \(\sqrt c\le t\le1\) the largest product is obtained by moving \(u\), since \(|tu-u|\) is the smallest distance. Its value is at most \((t-c)(1+\cdots+t^{n-1})\le4(1-c)<1\), also at \(t=1\) by continuity.
+
+\detpage{Pentagons}{7\quad Certifying the unit pentagons}
+
+For \(n=5\), write \(v_1,\ldots,v_5\) for the unit roots of \(g\), counting multiplicities. Test the ranges \([.805,.95]\) and \([.95,1]\) separately. For any one direction it suffices to check both ends of a range, since each \(g_{v,c}\) is affine in \(c\).
+
+Use turns as angular units. Rotate a root to angle zero and order the remaining four angles. Take the first gap to be minimal and reflect if necessary so the next gap is at most the last. This convention covers coincidences. Subdivide the four remaining coordinates into boxes. Here are the two tests used on a box.
+
+\subhead{Directions relative to a root} Take the direction \(u\) at a specified angular offset from a chosen \(v_i\). Enclose \(x_j=\re(v_j\bar u)\) in \([l_j,h_j]\) by taking cosine bounds on the corresponding angle difference. For \(j=i\) use the exact offset. Replacing all \(x_j\) by \(l_j\) increases every squared distance, including that for the moved root. Write \(Y_j(t)=1-2l_jt+t^2\). The squared product with root \(j\) moved is bounded by
+\[
+ c\prod_iY_i(t)+(1-c)(t^2-c)\prod_{i\ne j}Y_i(t).               \tag{9}
+\]
+It suffices to check indices of the smallest and largest \(l_j\), which give the two extreme products of four factors. Each resulting polynomial must be at most one on \([0,1]\).
+
+\subhead{Fixed directions} For the second range only, allow a fixed direction, independent of the actual roots within the box. Recompute the cosine bounds. Check (9) at \(.95\) as before. At one, assume for this test that \(\sum_i x_i\ge0\). Put \(s=\sum l_i\) and choose \(j\) minimizing \(h_j\). Then
+\[
+ |g(tu)|^2\le
+ \prod_i Y_i(t)+2t\min(0,s)\prod_{i\ne j}(1-2h_it+t^2).            \tag{10}
+\]
+Indeed increase the \(l_i\) to \(x_i\) one at a time. Each unit increase decreases the product at rate at least \(2t\) times the smallest product of four lower bounds for the distances squared.
+
+Use this test if the successful fixed directions leave no circular gap larger than half a turn. For any actual pentagon at least one of them then has nonnegative projection of the sum of the roots, as required in (10). The only other acceptance rule, in the second range, is the following analytic estimate.
+
+\detpage{Nearly regular pentagons}{8\quad The central region}
+
+Rotation and multiplication by a unit scalar put \(g\) into the form
+\[
+  1-Az+Bz^2-\bar Bz^3+\bar A z^4-z^5 .
+\]
+Indeed the zeros are on \(\TT\), so the coefficient reversal is fixed up to phase. The notation \(A,B\) is local to this section. Put \(a=|A|\), \(b=|B|\) and suppose
+\[
+              a\le .04,\qquad b\le .12,\qquad c\ge .95.
+\]
+We have \(a=|\sum v_j|\) and \(2b\le a^2+|\sum v_j^2|\), which allow a box test without choosing a rotation.
+
+Among \(u_0^5=1\) take two successive directions with \(|\argp(Au_0)|\le72^\circ\). Their doubled arguments are \(144^\circ\) apart, so one of these directions has \(|\argp(Bu_0^2)|\ge72^\circ\). Use arbitrary phases for zero coefficients. After conjugation we may take \(\beta=\argp(Bu_0^2)\in[72^\circ,180^\circ]\). Set
+\[
+ u=u_0e^{i\eta},\qquad \eta=10^\circ\text{ if }\beta<105^\circ,
+          \quad \eta=0\text{ otherwise}.
+\]
+We claim \(|g(tu)|^2\le1\) throughout, and \(|g(tu)|^2\le.91\) on \([.97,1]\).
+
+\subhead{Two polynomial bounds} Write \(E=(a(t+t^4)+b(t^2+t^3))^2\). Expand around \(1-u^5t^5\) and bound the square of the remaining terms by \(E\). If \(\eta=0\), the difference \(|g(tu)|^2-1\) is at most
+\[
+ t^5(t^5-2)+E-.60at(1-t^3)(1-t^5)-.50bt^2(1-t)(1-t^5).
+\]
+Here \(\cos72^\circ>.30\) and \(\cos105^\circ<-.25\). For \(\eta=10^\circ\) the upper bound is
+\[
+\begin{aligned}
+ &t^5(t^5-1.28)+E+2at\big(-.138(1+t^8)+t^3(1+t^2)\big)\\
+ &\hspace{35mm}-2bt^2\big(.034(1+t^6)+.25t(1+t^4)\big).
+\end{aligned}
+\]
+Indeed \(\re u^5>.64,\ \re(Au)\ge.138a,\ \re(Bu^2)\le-.034b\) and \(\re(\bar Bu^3)=b\cos(\beta-30^\circ)\ge.25b\). Each bound is convex in \((a,b)\). The four corners suffice, checked as in Section~9.
+
+Now apply (8). For \(t\ge\sqrt c>.97\), the divided difference of \(g\) from a root is bounded by the maximum of \(|g'|\) in the disk, at most \(5(1+a+b)\le5.8\). Thus (8) gives at most \(.91+.05^2\cdot5.8^2<1\). Smaller \(t\) are immediate.
+
+\detpage{Exact checks}{9\quad Reproducing the radial proof}
+
+The script \href{\src/review/scalar.py}{scalar.py} verifies the scalar comparisons in Sections~2, 3, 5 and 8. For the polynomial checks it recovers power coefficients by Newton interpolation at eleven points on each interval. Every input has degree at most ten. If the polynomial after rescaling to \([0,1]\) is \(\sum c_jt^j\), its degree-ten Bernstein coefficients are
+\[
+ b_i=\sum_{j=0}^i c_j\binom ij\big/\binom{10}j .
+\]
+The polynomial lies between the smallest and largest \(b_i\) since the Bernstein basis is nonnegative and sums to one. For the six blocks, use the same formula with the actual degree in place of ten. Subdivide whenever the desired sign is inconclusive.
+
+\subhead{Angular arithmetic} The script \href{\src/review/radial.py}{radial.py} verifies Sections~4 and 7. It works with integer upper and lower bounds. For (9)--(10) it computes Bernstein coefficients directly, clearing denominators by \(2520\), and bisects by repeated averaging. Angles use \(200\cdot2^{20}\) ticks per turn, with real angles throughout the closed boxes. Only endpoints and test directions use integer ticks.
+
+For a cosine range take the endpoints and account for intervening multiples of half a turn. In the first quadrant the checker approximates the angle with \(\pi\) rounded down to fifteen decimal places, verified by the alternating series in Machin's formula. Cosines use scale \(10^{10}\). The argument error costs less than one unit. The Taylor sum through degree 22 loses less than eleven units to rounding of the nonconstant terms. The next term costs less than one, since \(10^{10}(8/5)^{24}<24!\). The checker allows fourteen.
+
+\subhead{Coverage} On each box the program tries offsets from root directions and from interval midpoints. Success must be certified for the entire box. If no test succeeds, bisect a longest side. Both halves are kept, subject to the gap restrictions of Section~7. An unresolved box stops the program with an error. Here are the complete leaf counts.
+\[
+\begin{array}{c|rrrrr}
+  c & \text{root}&\text{offset}&\text{fixed set}&\text{Section 8}&\text{empty}\\ \hline
+ {[.805,.95]}&568&0&0&0&8\\
+ {[.95,1]}&2454&1180&1087&245&87
+\end{array}
+\]
+This covers every unit pentagon and proves the common-direction assertion of Section~6. Together with the small-product argument and the examples in Section~2 this proves Theorem~1.\proofend
+
+\detpage{Values at every degree}{10\quad An integer formula for the escape length}
+
+We now turn to the value problem for general degree. This part is independent of the radial computations. It gives a sequence of integers specified entirely by finite algebraic operations, comparisons and graph traversal. To compute each integer one can use rational arithmetic throughout, representing a real algebraic number by a polynomial and an isolating interval.
+
+\subhead{Series} Write \(J_k(n)=J(n,2^k,4^k)\). Theorem~2 gives
+\[
+ \boxed{\displaystyle
+ S(n)=\pi\left[\frac{J_1(n)}8+
+   \sum_{k\ge1}\left(\frac{J_{k+1}(n)}{8^{k+1}}-\frac{J_k(n)}{8^k}\right)\right].}
+\]
+Indeed the error on stopping at \(J_k(n)\) is \(O(n^3/4^k)\). The series converges absolutely by the same estimate on successive differences. For \(n\ge1\) a single choice of parameters gives
+\[
+     S(n)=\frac{\pi J(n,2n,2n^4)}{4n^5}+O(1/n).
+\]
+Since \(S(n)\ge1\), this gives an asymptotic equivalent, albeit computationally expensive. Neither expression identifies a limiting power exponent.
+
+\subhead{How to obtain the integer} Use the \(m\) directions with arguments
+\[
+       \theta_j=(j+\tfrac12)\pi/m,\quad 0\le j<m ,
+\]
+and, normal to each direction, the \(M\) lines at signed offsets
+\[
+                t_i=(2i+1-M)/M,\qquad 0\le i<M .
+\]
+For a configuration of roots, collapse each connected interval in a line section of \(X_f\) to a point as the offset varies. This gives one forest per direction. For a marked exit, count how many of the sampled section intervals lie on the corresponding tree arcs from the origin. Take the least total count over a finite list of exits. Finally take the largest of these integers over the finite list of configurations in Section~15.
+
+\subhead{Context} Projection trees for real algebraic domains have an established literature~[6]. The use of all directions at once is related to the link between Euclidean and rectilinear shortest paths in simple polygons~[7]. Algorithms for two fixed endpoints and fixed algebraic obstacles are also known~[8]. Here both the extremal configuration and the exit have to be determined. The error bound must survive both optimizations.
+
+\detpage{Existence and components}{11\quad Sections of a lemniscate}
+
+First we verify that an exit exists for each \(f\). The existence result is due to Clunie and Netanyahu according to~[1]. We give details here to include singular cases. Put \(g=f^*=\prod(1-\bar a_i z)\), \(P=1-g\). On the closed disk \(|f|\le|g|\), and \(g\) has no interior zeros. If \(P\) is constant every radius works. Otherwise start a local inverse of \(P\) from zero along the positive real segment \([0,1]\). Continue the lift, choosing a forward branch at each critical point met. A polynomial has only finitely many critical values, and at each preimage the local analytic form is a constant plus a power in a conformal coordinate. This gives continuation and local rectifiability, even at a critical value.
+
+The lift cannot escape to infinity since \(P\) is proper. At a finite limiting parameter its cluster set is connected and lies in a finite fiber, hence consists of one point. The lift must reach the circle by value one at the latest, since \(P=1\) is impossible inside. Up to that time \(|g|=1-P\le1\), as required.
+
+\subhead{No holes} The complement of \(X_f\) in the plane is connected. Each component of \(\{|f|>1\}\) is unbounded by the maximum modulus principle. Each therefore meets the connected exterior of the closed disk. In particular every closed curve in \(X_f\) has winding number zero about every point of the complement.
+
+\subhead{Regular sections} In orthonormal coordinates \(u,v\) with first axis in one chosen direction, set
+\[
+ F(u,v)=|f(z)|^2-1,\qquad
+ B(u,v)=(u^2+v^2-1)F(u,v),\qquad D=2n+2 .
+\]
+For \(n\ge1\), \(B\) is monic of degree \(D\) in \(v\), of total degree \(D\). Use its square-free part, also with constant leading coefficient. The discriminant in \(v\) is a nonzero polynomial in \(u\) by Gauss's lemma. Its degree is at most \(2D^2\) by the Sylvester determinant.
+
+Each vertical section of \(X_f\) has at most \(n\) connected components. Indeed the inequality \(F\le0\) restricts to a monic polynomial inequality of degree \(2n\), with an isolated zero consuming multiplicity at least two. Intersecting with the disk cannot increase the count. At a regular offset the endpoints are simple roots of the square-free part.
+
+\detpage{Projection trees}{12\quad Building the forest}
+
+Take the ordered list of distinct offsets consisting of \(-1,1\), the real discriminant zeros in \([-1,1]\), and the offsets of the origin and a chosen exit. At each listed offset create a vertex for each nonempty component of the section, including points. In each open slab the real roots vary continuously in fixed order with no collisions. Section components form disjoint strips in fixed order. The signs in the intervening regions are constant. On each root branch, the vanishing factors of \(B\) are also fixed, by simplicity for the square-free part.
+
+Draw one edge per strip, of length the difference between the bounding offsets. Its two ends are the vertices where the strip lands. Indeed each endpoint function has a one-sided limit at either end of the slab. The cluster set is connected, bounded and contained in a finite set of roots of the limiting polynomial. The entire limiting interval belongs to \(X_f\) by closedness and so lies in one vertex. This constructs a graph with \(O(n^3)\) vertices and edges.
+
+\subhead{Projection and lifting} Map each section interval to its vertex or to the point of its edge at that offset. This map to the geometric graph is continuous, also at a listed offset by the landing property and finiteness of the strips. Conversely a walk in the graph along finitely many edges can be lifted by following interval midpoints and joining along vertex intervals. All these pieces are rectifiable. On an open slab the root branches are bounded semialgebraic functions, hence piecewise monotone with finitely many pieces~[9]. This bounds the variation of the midpoint function. We may prescribe the start and end within the marked vertices. Thus connectivity of the marks is a graph test.
+
+\subhead{Excluding cycles} If there were a simple cycle, lift it as above to a closed curve. At an interior offset of any cycle edge the corresponding line component is crossed exactly once by the lifted curve and the crossing is transverse, by the parametrization in \(u\). Choose points of the complement just below and above that interval, between it and the neighboring components if any. The winding indices of the curve at the chosen points differ by one in absolute value, by the single transverse crossing of the intervening segment. This contradicts Section~11. Thus the graph is a forest.
+
+For an accessible exit \(p\), write \(d_\theta(0,p)\) for the length of the unique simple tree arc between the marks. Each nonexceptional offset on this arc counts precisely the section intervals whose deletion separates the marks. Indeed projection forces passage through every point of the simple arc, and lifting the arc avoids every section interval off it.
+
+\detpage{Length from crossings}{13\quad Measuring a shortest path}
+
+Fix any accessible exit \(p\) and a shortest rectifiable path \(\gamma\) in \(X_f\) to \(p\), of length \(l\), parametrized by arclength. Existence follows as in Section~1, using lifting for a first rectifiable path. If two points of \(\gamma\) are in one section interval, the intervening part is the segment joining them, by minimality. Thus the projected walk in the tree has connected point preimages. It follows the simple arc between the marks with possible pauses. An excursion or backtracking would visit some point twice with a different value in between. Consequently for every \(\theta\) at once,
+\[
+ \Var(u_\theta\circ\gamma)=d_\theta(0,p)
+        =\int_{-1}^1 c_\theta(t)\,dt\le 2n,                       \tag{11}
+\]
+where \(u_\theta(z)=\re(e^{-i\theta}z)\) and \(c_\theta(t)\) counts the open edges of the arc spanning \(t\). This function takes values in \(\{0,\ldots,n\}\). Integrating the variation over \(0\le\theta<\pi\) gives \(2l\), by integration of the absolute projected velocity. Hence \(l\le\pi n\).
+
+\subhead{Angular error} Put \(h=\pi/(2m)\). For even \(m\),
+\[
+ \sin h\sum_{j=0}^{m-1}|\cos(\theta_j-\alpha)|
+       =\cos\big(\operatorname{dist}(\alpha,2h\mathbb Z)\big).
+\]
+For \(|\alpha|\le h\) take the signs as at zero. The sine terms cancel and \(2\sum_{j<m/2}\cos((2j+1)h)=1/\sin h\). Now use periodicity. Apply this to the unit tangent of \(\gamma\) almost everywhere and integrate. Thus \(\sin h\sum_j d_{\theta_j}(0,p)\) underestimates \(l\) by at most \(\pi n(1-\cos h)\le\pi^3 n/(8m^2)\).
+
+\subhead{Offset error} For one direction, \(c_\theta\) is constant on each interval between successive breakpoints, of which there are at most \(2D^2+4\). At most two of the \(M\) closed bins per breakpoint meet it. Thus midpoint integration costs at most \(4n(2D^2+4)/M\) per direction. Weighting by \(\sin h\) and summing gives the second error term in Theorem~2.
+
+Write \(C(f,p)=\sum_{j,i} c_{\theta_j}(t_i)\). Replacing its multiplier \(2\sin h/M\) by \(\pi/(mM)\) costs at most \(\pi^3 n/(24m^2)\), since \(C\le nmM\) and \(h-\sin h\le h^3/6\). Adding the three errors gives the claimed bound for \(l\) at a fixed pair \(f,p\).
+
+\detpage{Configurations}{14\quad A polynomial detecting exceptional data}
+
+We next reduce both optimizations to finite lists. Write \(x\in\RR^{2n}\) for the real and imaginary parts of the ordered zeros \(a_j\) of \(f\). The length \(L(f)\) is lower semicontinuous in \(x\). Indeed, pass to a subsequence realizing the lower limit and take shortest paths with constant speed on \([0,1]\). Their speeds are bounded by \(\pi n\). A further subsequence converges uniformly, by compactness, to an admissible path for the limiting polynomial. Length cannot increase on passage to this limit, by the subdivision formula.
+
+It follows that for the supremum of \(L\) we may restrict to the product \(U\) of open disks and even remove the zero set of any nonzero polynomial. We specify one such polynomial \(Q\in\mathbb Z[x]\). Take the product below, using squared moduli for complex factors and clearing constant denominators. A bar on a polynomial conjugates its coefficients.
+
+\subhead{Root and critical conditions} Include all \(1-|a_j|^2\). For \(n>1\) include
+\[
+           \prod_{f'(z)=0}\prod_{\bar f'(w)=0}(f(z)\bar f(w)-1),
+\]
+with multiplicities. This is polynomial by symmetry since the derivative has constant leading coefficient. It detects singularities of \(F=0\), where \(f'\) would vanish, and is nonzero for \(f(z)=z^n\).
+
+\subhead{The unit circle} Take the leading coefficient and the discriminant of \(f(z)f^*(z)-z^n\) of formal degree \(2n\), with \(f^*(z)=z^n\bar f(1/z)\). On the circle the expression equals \(z^n F\), so a tangency gives a multiple root. For a nonvanishing example take \(f=z^n-c\), \(0<c<1\). The circle polynomial is then a quadratic in \(z^n\) with distinct nonzero roots.
+
+\subhead{Sampled lines} For every \(w^{2m}=-1\) and every \(t_b\), include the discriminant in \(v\) of
+\[
+        (v^2+t_b^2-1)\big(f(w(t_b+iv))\bar f(w^{-1}(t_b-iv))-1\big).
+\]
+Take the product also with its conjugate in that unit, holding \(w\) fixed. The product is rational by symmetry in the \(w\)'s. These are precisely the sampled lines up to reversals. Nonvanishing follows by taking \(f=(z-a)^n\) for generic \(a\). Indeed the second factor then splits into quadratics \(|z-a|^2-\xi\) for \(\xi^n=1\). Repeated roots or contact with the first factor require one of finitely many distance equalities.
+
+\detpage{Configurations}{14\quad Exit arcs and stability}
+
+Call the connected components of \(U\cap\{Q\ne0\}\) chambers. In any chamber, the curve \(F=0\) is smooth and meets the circle and every sampled line transversely whenever they intersect. No point lies on all three. No sampled line contains the origin, since \(M\) is even. Also \(F(0)<0\).
+
+\subhead{Which exits to count} Cut the unit circle at its intersections with all sampled lines and with \(F=0\), retaining distinct points. For each open arc with \(F<0\), choose one representative. Keep it only if it is accessible from the origin in \(X_f\). Any two points in the same arc can be joined in that arc, avoiding every sampled line. Thus accessibility and every sampled separation count are constant on the arc, by Section~12. All sampled offsets are regular for both marks.
+
+Every accessible exit is a limit of accessible points in these open arcs. At a cut where \(F<0\) one may approach along either side. Where \(F=0\), transversality gives an incident arc with \(F<0\). Appending the short circular arc changes intrinsic distance by at most its length. This proves that the list is nonempty and the infimum of distances over the open arcs is \(L(f)\). Consequently the integer
+\[
+             I(f)=\min_{\text{retained representatives }p}C(f,p)
+\]
+approximates \(L(f)\) after scaling by \(\pi/(mM)\), with the same error as in Theorem~2. Only the count needs to be constant along the arc.
+
+\subhead{Motion in a chamber} Join two root configurations by a polygonal path in the chamber. Along each segment, fix one family of parallel sampled lines. We may transport the domains by a smooth flow preserving the unit circle and those lines and fixing the origin. Indeed, near \(F=0\) solve
+\[
+                         \nabla F\cdot V=-\partial_t F
+\]
+for the plane velocity, with \(t\) the time parameter. Near any fixed boundary present impose tangency to it as well. These two equations are independent near each crossing. Off the moving curve one can use zero velocity. A partition of unity in space and time combines the local choices, with support in a large disk and away from zero. The resulting flow preserves the required signs and incidences.
+
+The circle zeros vary in fixed cyclic order relative to all the fixed cuts. Follow a representative continuously in its moving arc. For each family, it and the image under that flow stay on the same allowed arc cut by that family alone. They can therefore be joined avoiding its lines. This preserves accessibility and every count. Thus \(I\) is constant on each chamber.
+
+\detpage{Finite sampling}{15\quad One point in each chamber}
+
+Put \(q=2n\), \(d=\deg Q\), \(s=2d+1\), \(N=s^q\). In this section we specify the finite list of configurations, without needing to identify their chambers. For \(\tau>0\) consider the polynomial and its critical equations
+\[
+ V_\tau=Q^2-\tau\sum_{\nu=1}^q x_\nu^{s+1},\qquad
+ x_\nu^s=\frac{\partial_\nu(Q^2)}{(s+1)\tau}\quad(1\le\nu\le q).       \tag{12}
+\]
+The right sides have degree less than \(s\) in the \(x\)'s. Use (12) to reduce powers until all exponents are below \(s\). The remainder is unique by induction on total degree. When two different powers can be reduced in one monomial, replacing both distinguished powers, in either order, gives a common polynomial of lower degree. The two first choices therefore have equal final remainders. This also shows that any monomial multiple of a defining relation reduces to zero.
+
+Thus the \(N\) monomials with exponents below \(s\) form a basis modulo the equations. Multiplying each basis element by a polynomial \(A\) and reducing gives the columns of an \(N\times N\) matrix \(M_A\). At any complex solution the row of basis evaluations is a nonzero left eigenvector of \(M_A\) with eigenvalue \(A(x)\).
+
+\subhead{Choosing a single rational parameter} Initially keep \(\tau\) symbolic. Clear integer and \(\tau\) denominators in
+\[
+                              \det(YI_N-M_{Q^2}).
+\]
+Let \(H(Y)\in\mathbb Z[Y]\) be the coefficient of the lowest power of \(\tau\) with nonzero polynomial coefficient. The maximum \(b\) of \(Q^2\) on the closure of any chamber is a positive root of \(H\).
+
+Indeed the chamber is bounded, and on its boundary \(Q=0\) by the root factors and continuity. For sufficiently small positive \(\tau\) a maximizer of \(V_\tau\) on that closure is interior, since the correction in (12) is bounded by \(q\tau\). Its value of \(Q^2\) tends to \(b\) and is an eigenvalue by (12). Divide out the common power of \(\tau\) and pass to the limit to get \(H(b)=0\).
+
+By the Cauchy root bound on the reciprocal polynomial after removing zero roots, \(b\ge 1/(1+\|H\|_\infty)\), where the norm denotes maximum coefficient magnitude. Set
+\[
+                           \tau=\frac1{2q(1+\|H\|_\infty)}.
+\]
+Now \(b-q\tau>0\) for every chamber. Each therefore contains a solution of (12) for this same rational \(\tau\).
+
+\detpage{Finite sampling}{15\quad Computing the list and the integer}
+
+At the rational value of \(\tau\) just chosen, the matrices \(M_{x_\nu}\) commute. They can be put in upper triangular form simultaneously over \(\CC\). Indeed, successive restrictions to eigenspaces give a common eigenvector, and one proceeds by induction on the quotient. Each diagonal tuple satisfies (12), by taking diagonal entries in the matrix identities.
+
+Conversely, every solution occurs as such a tuple. If it differed from all of them, choose a linear polynomial taking a different value there from its value at each tuple. Its multiplication matrix has only the diagonal values as eigenvalues, contradicting evaluation. Hence the number of distinct solutions is at most \(N\), even in the presence of multiplicities.
+
+\subhead{Separation} For integers \(0\le k\le qN^2\), use the forms
+\[
+                        A_k=x_1+kx_2+\cdots+k^{q-1}x_q .
+\]
+Any pair of distinct tuples collides at most \(q-1\) times. Thus at least one of the tested forms separates all distinct solutions. Take the smallest \(k\) maximizing the degree of the square-free part of the characteristic polynomial of \(M_{A_k}\). This degree counts the distinct projected values, so the chosen form separates.
+
+\subhead{Recovery} For each coordinate put
+\[
+              P_\nu(Y,T)=\det(YI_N-M_{A_k}-T M_{x_\nu}).
+\]
+For every distinct real root \(y\) of the common polynomial \(P_\nu(Y,0)\), with multiplicity \(r\), take
+\[
+          x_\nu=-\frac{\partial_Y^{r-1}\partial_T P_\nu(y,0)}
+                            {\partial_Y^rP_\nu(y,0)}.             \tag{13}
+\]
+To see this, group the \(r\) identical factors \(Y-y-Tx_\nu\) from the triangular form. The remaining product is nonzero at \((y,0)\), and its derivatives do not contribute to these two values. The tuple is real by conjugation and separation. This enumerates every real solution. Discard points outside \(U\) or with \(Q=0\).
+
+\subhead{The final maximum} Define \(J(n,m,M)\) to be the largest \(I(f)\) on this nonempty finite list. Every chamber occurs and has constant \(I\). By Section~14 the supremum of \(L\) on their union equals \(S(n)\). The uniform error bound of Section~13 therefore gives exactly the estimate of Theorem~2. It remains to justify the cost.
+
+\detpage{Cost of the formula}{16\quad Bit complexity}
+
+Write \(R=nmM\). We justify the bound \(R^{O(n)}\) in the ordinary bit model. It is an upper bound for a finite algorithm. Its size makes direct use of the formula unattractive for numerical work.
+
+\subhead{Producing \(Q\)} The degree \(d\) and maximum coefficient bit length of \(Q\) are polynomial in \(R\). For the critical factor take two successive resultants in the two derivative-root variables. For the circle polynomial \(P\) take the resultant of \(P,P'\) in formal degrees, equal up to sign to the leading coefficient times the discriminant. This avoids division at singular grid nodes. The line polynomials are monic, so their discriminants also use Sylvester determinants. Substitute \(w^{-1}=-w^{2m-1}\) and use a resultant with \(w^{2m}+1\) for the product over \(w\). Constant divisions can be retained as common denominators. These computations use a bounded number of nested determinant stages of polynomial order, together with products of polynomially many factors. Each stage increases degrees at most by the product length or determinant order. The same estimate for coefficient bit lengths follows by bounding the sum of absolute coefficients, adding a log factorial for a determinant expansion.
+
+One can compute the dense polynomial by interpolation on an integer grid in \(q\) variables with polynomially many nodes per coordinate. At each node these same resultants use only a bounded number of other indeterminates. Evaluation and interpolation with rational arithmetic therefore cost \(R^{O(n)}\) bits of work in total. The determinant expansion just used to bound heights is unnecessary for evaluation.
+
+\subhead{Matrices} Reducing the products defining the multiplication matrices requires monomials of degree at most \(q(s-1)+2d\). There are \(\binom{qs+2d}{q}=R^{O(n)}\) such monomials. Compute their remainders in increasing total degree. Each reduction lowers total degree and introduces at most one more inverse power of \(\tau\). Thus the degree in \(\tau^{-1}\) is \(O(qs)\). At each level use another factor of \(s+1\) in a common denominator. The sum of absolute coefficients grows by at most a factor of \(s+1+\sum_\nu\|\partial_\nu Q^2\|_1\) per level, using coefficient sums for the norms. This gives polynomial bit lengths in \(R\).
+
+The remaining symbolic determinants have at most two indeterminates and order \(N=R^{O(n)}\). Their degrees and coefficient bit lengths are \(R^{O(n)}\) by the same bounds. This includes the bit length of the chosen rational \(\tau\). Interpolation, substitution, the search over \(k\) and univariate square-free computations all have polynomial cost in these bounds~[9].
+
+\detpage{Cost of the formula}{16\quad Algebraic operations for a sample}
+
+There is a useful distinction between the number of roots of \(f\) and the number of algebraic coordinates needed in one comparison. All \(2n\) real root coordinates in (13) use the same algebraic number \(y\). Substitute their rational expressions, clearing denominators and tracking signs. Even substitution into the dense \(Q\) costs \(R^{O(n)}\), since degrees add under products and all expressions are now univariate.
+
+\subhead{Choosing exits} Parametrize the circle minus \(-1\) by
+\[
+                        z=(1+it)/(1-it),\qquad t\in\RR .
+\]
+Add \(-1\) as an auxiliary cut for selecting representatives. Isolate and order all finite cut parameters from Section~14. Use a rational parameter between successive ones and on each outer interval. This may duplicate a count within an open arc and does not change the minimum. The number of cuts is \(O(n+mM)\). Test the sign of \(F\) and construct the forests of Section~12 to decide accessibility and count separating intervals.
+
+\subhead{Incidences} Isolate the exceptional offsets, deduplicate them and use a rational interior offset per slab. In each section isolate the ordered real roots of the boundary polynomial and use signs on and between them. To determine a strip's landing at a listed offset, choose rational separators between the distinct roots there. For each separator \(v_0\) the equation \(B(u,v_0)=0\) has only finitely many solutions, since the polynomial is monic in \(u\). Choose a rational offset inside the slab closer to the end than all such interior solutions. Each ordered branch now lies between the same separators as its limiting root, allowing also the two exterior ranges. Hence the landing vertex is determined. This handles collisions at slab ends without estimating one-sided limits numerically.
+
+\subhead{Size of the tests} All remaining operations involve root isolation, ordering and sign tests in fixed dimension~[9]. In addition to \(y\), one needs at a time only a bounded number of directions, offsets and section or circle coordinates. Different lists can be merged by pairwise comparisons. The degrees and coefficient bit lengths stay within \(R^{O(n)}\), since the number of successive algebraic extension steps in an individual test is bounded absolutely. Rational separators also have polynomial bit length in these bounds by root separation. The number of tests is polynomial in the list and forest sizes, so the claimed bit bound follows.\proofend
+
+\detpage{Checks on the formula}{17\quad Two exact evaluations}
+
+To illustrate the counting rule, take any \(p=e^{i\alpha}\) on an open exit arc of Section~14. Define
+\[
+ R(\alpha)=\sum_{j=0}^{m-1}
+       \left\lfloor \frac M2|\cos(\theta_j-\alpha)|+\frac12\right\rfloor.
+\]
+There are no ties. This counts the sampled lines strictly between the two marks. Every such line contributes at least once to the marked tree arc, by the intermediate value theorem on that arc. Hence \(C(f,p)\ge R(\alpha)\). Equality holds if a path in \(X_f\) to \(p\) meets just those lines, each in a single point, by the separation description in Section~12.
+
+\subhead{Linear polynomials} Here \(X_f\) is convex, so equality always holds. For a root \(a\in\DD\) with \(a\ne0\) the allowed circle arc has angular width \(2\arccos(|a|/2)>2\pi/3\). As \(R\) has period \(\pi/m\), every such arc attains the global minimum over non-ties. In particular
+\[
+                         J(1,2,M)=M/2.
+\]
+Indeed the two terms round nonnegative coordinates of a vector of length \(M/2\) to their nearest integers. Their sum exceeds \(M/2-1\) by the triangle inequality and strict rounding errors. A vector along one axis gives equality with \(M/2\).
+
+\subhead{A family through degree five} For every positive integer \(r\),
+\[
+             J(n,6r,2)=4r\qquad (1\le n\le5).                  \tag{14}
+\]
+Here \(R(\alpha)\) counts directions with \(|\cos(\theta_j-\alpha)|>1/2\). Modulo \(\pi\) these form an interval of length \(2\pi/3\), containing exactly \(4r\) grid points away from ties.
+
+For each sampled configuration take a safe endpoint \(u\) by Theorem~1. If \(u\) lies on no sampled line, append a short allowed arc to a nearby representative point off the cuts. No further line is met. If \(u\) lies on sampled lines, then \(F(u)<0\) by Section~14. In a sufficiently small neighborhood follow the radius only to \((1-\delta)u\) and join this point by a segment to a nearby circle point off all cuts. This segment stays in \(X_f\) by convexity of the disk and strict negativity of \(F\) nearby. The lines through \(u\) have the origin and \((1-\delta)u\) on the same side. All other lines miss this neighborhood. In both cases the path realizes equality, proving (14).
+
+\detpage{Scope and sources}{18\quad Scope and verification}
+
+\subhead{What is determined} In the \href{https://github.com/google-deepmind/formal-conjectures/blob/7f9b65c76dcfa68df420cf2418345bcdad40c19d/FormalConjectures/ErdosProblems/1120.lean}{Formal Conjectures formulation} the quantity \(W(n)\) uses one-dimensional Hausdorff measure and is allowed to be infinite. By Sections~1 and 11--13 it equals the finite number \(S(n)\). Theorem~1 answers the threshold question of~[2]. The series in Section~10 determines \(W(n)\) in the sense of computable real numbers. Given \(n\) and a positive rational tolerance, increase \(k\) until the error bound fits half the tolerance, using \(\pi<4\). Compute \(J_k(n)\) and approximate the final multiple of \(\pi\) within the rest of the tolerance.
+
+For comparison, a limiting construction by finite chains for a fixed polynomial appears in~[10]. Here the truncation bound is uniform before taking the supremum and the calculation also optimizes the configuration. The formula leaves the growth question of identifying a simple sharp order for large \(n\). The separate divergence question in Formal Conjectures already follows from earlier work discussed in~[5].
+
+\subhead{Checks and their limits} To repeat the finite computations in Theorem~1, from the \href{\repo/tree/v1.2.0}{release directory} run
+\begin{verbatim}
+python3 -I -S review/scalar.py
+python3 -I -S review/radial.py
+python3 -I -S review/blocks.py
+\end{verbatim}
+The programs use only the Python standard library. The repository includes two further scripts that repeat the quintic coverage by different interval and polynomial tests. The \href{\src/review/README.md}{verification guide} gives the Lean commands. The \href{\src/lean/Sextic.lean}{sextic formalization} checks the polynomial, its roots, and the obstruction at one of three radii on every ray. The conversion to a length gap is a written argument. The quintic proof combines analysis with the first two exact computations. The last program checks the six blocks for the uniform gap. Theorem~2 is a mathematical algorithm with a written proof. Its general implementation is outside this note.
+
+\subhead{Contributions} Juan Soriano (\href{https://github.com/juankysoriano}{@juankysoriano}) initiated and directs the project and maintains the repository. OpenAI Codex (GPT-6) developed the mathematical arguments, wrote the programs, formalization and manuscript, and performed the internal checks. Separate AI sessions were used for critical review. This is a preprint.
+
+\info{The article and its source are under CC BY 4.0. Original code is under Apache 2.0. The links on the following page identify the earlier claims and techniques used in this note.}
+
+\detpage{Sources}{References}
+
+\subhead{The polynomial problem}
+
+[1] W. K. Hayman and E. F. Lingham, \href{https://arxiv.org/abs/1809.07200}{\emph{Research Problems in Function Theory}}, new edition, Problem 4.22. See also the \href{https://google-deepmind.github.io/formal-conjectures/src/FormalConjectures/ErdosProblems/\%C2\%AB1120\%C2\%BB/}{value formulation and variants}.
+
+[2] V. S. Pendyala, \href{https://doi.org/10.2139/ssrn.6850818}{\emph{Radial Access for Polynomial Lemniscates. The Cubic Theorem and a Degree-Six Obstruction}}, SSRN 6850818, 2026. We refer to the results announced in the abstract.
+
+[3] T. Přibil, \href{https://doi.org/10.5281/zenodo.24794066}{\emph{Every monic quartic with all zeros in the closed unit disc has a safe radius}}, preprint, version 1, 3 December 2026. The author credits Claude (Anthropic). See Lemma 2 and the discussion of the unit-circle case.
+
+[4] V. S. Pendyala, \href{https://arxiv.org/abs/2606.24875}{\emph{A Degree-Four Lemniscate Path Theorem}}, 2026, proof of Lemma~1.
+
+[5] J. Soriano with OpenAI Codex, \href{\repo/blob/d0dd709148fd39cbe45ea447de545dc2839229c4/paper/banks.pdf}{\emph{Two-sided estimates for escape from polynomial lemniscates}}, Note II, version 1.1.0, 20 December 2026.
+
+\subhead{Projection, geometry and algorithms}
+
+[6] A. Bodin, P. Popescu-Pampu and M.-S. Sorea, \href{https://arxiv.org/abs/2207.06871}{\emph{Poincaré-Reeb graphs of real algebraic domains}}, arXiv:2207.06871.
+
+[7] S. W. Bae, M. Korman, J. S. B. Mitchell, Y. Okamoto, V. Polishchuk and H. Wang, \href{https://doi.org/10.4230/LIPIcs.STACS.2016.14}{\emph{Computing the \(L_1\) Geodesic Diameter and Center of a Polygonal Domain}}, STACS 2016, Lemma~2.
+
+[8] T. Krick, A. O. Slissenko, P. Solernó and J. Heintz, \href{https://www.mathnet.ru/php/archive.phtml?jrnid=znsl&option_lang=eng&paperid=4951&wshow=paper}{\emph{Construction of a shortest path around semi-algebraic obstacles in the plane}}, Zap. Nauchn. Sem. LOMI 192 (1991), 163--173. English translation, J. Math. Sci. 70 (1994), 1944--1949.
+
+[9] S. Basu, R. Pollack and M.-F. Roy, \href{https://doi.org/10.1007/978-3-662-05355-3}{\emph{Algorithms in Real Algebraic Geometry}}, Springer. See the treatments of univariate real roots, sign determination and cylindrical decomposition.
+
+[10] CGandGameEngineLearner/goldbach-proofs, \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/7682}{pull request 7682} and \href{https://github.com/CGandGameEngineLearner/goldbach-proofs/issues/7714}{issue 7714}, on a finite-chain approach for a fixed polynomial.
+
+\end{document}
